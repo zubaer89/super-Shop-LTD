@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madaripur Super Shop — Online Grocery &amp; Daily Essentials</title>
+  <meta name="description" content="Madaripur Super Shop by Md Zubaer Molla — 416+ authentic groceries, beauty, baby care, household &amp; electronics in BDT with WhatsApp ordering (01571389569)." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'DM Sans', 'Noto Sans Bengali', system-ui, sans-serif; background: #FAFAF8; color: #141816; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Slim Promo Strip -->
+  <div id="promo-bar" class="bg-[#0F5132] text-white text-xs">
+    <div class="max-w-[1360px] mx-auto px-4 py-1.5 flex items-center justify-between gap-3">
+      <p class="truncate font-medium">Same-day delivery in Madaripur · Nationwide Bangladesh courier · WhatsApp Order: <span class="tabular-nums font-semibold">01571389569</span></p>
+      <button onclick="document.getElementById('promo-bar').remove()" class="px-1.5 text-white/80 hover:text-white" aria-label="Dismiss">&times;</button>
+    </div>
+  </div>
+
+  <!-- 3-Zone Top Header -->
+  <header class="sticky top-0 z-40 border-b border-black/10 bg-[#FAFAF8]/95 backdrop-blur-md">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+      <button onclick="showHome()" class="font-display text-lg sm:text-xl font-bold tracking-tight text-[#141816] hover:text-[#0F5132] whitespace-nowrap shrink-0">Madaripur Super Shop</button>
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#464E49]">
+        <button onclick="showHome()" class="hover:text-[#0F5132] whitespace-nowrap">Home</button>
+        <button onclick="goCatalog()" class="hover:text-[#0F5132] whitespace-nowrap">Catalog</button>
+        <button onclick="goCategories()" class="hover:text-[#0F5132] whitespace-nowrap">Categories</button>
+        <button onclick="openInfo('delivery')" class="hover:text-[#0F5132] whitespace-nowrap">Delivery</button>
+        <button onclick="openInfo('contact')" class="hover:text-[#0F5132] whitespace-nowrap">Contact</button>
+      </nav>
+      <button onclick="toggleCart(true)" class="inline-flex h-10 items-center gap-2 rounded-lg bg-[#0F5132] px-4 text-sm font-semibold text-white hover:bg-[#0B3E26] whitespace-nowrap shrink-0">
+        <span>Bag (<span id="header-cart-count" class="tabular-nums">0</span>)</span>
+        <span id="header-cart-total" class="tabular-nums hidden sm:inline"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Storefront -->
+  <main id="storefront-view" class="flex-1">
+    <!-- Hero Section -->
+    <section class="border-b border-black/10 bg-[#FAFAF8]">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 py-8 lg:py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-7 flex flex-col justify-center">
+            <p class="text-xs font-medium text-[#5B635E] mb-3">Madaripur, Bangladesh · Proprietor: Md Zubaer Molla · 416 Unique Items</p>
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold leading-tight tracking-tight text-[#141816]">Every daily essential for Madaripur homes, delivered fresh.</h1>
+            <p class="mt-4 max-w-2xl text-base text-[#4B524E]">Shop authentic groceries, rice, cooking oils, Unilever personal care, baby essentials, kitchenware, stationery &amp; electronics in Bangladeshi Taka (৳ BDT) with direct WhatsApp checkout.</p>
+
+            <!-- Large Search Bar -->
+            <form onsubmit="event.preventDefault(); goCatalog();" class="relative mt-6 max-w-2xl flex items-center">
+              <input id="hero-search" type="text" oninput="syncSearch(this.value)" placeholder="Search 416+ products by name, brand (Unilever, PRAN, ACI) or category..." class="h-12 w-full rounded-xl border border-black/15 bg-white pl-4 pr-28 text-sm text-[#141816] outline-none focus:border-[#0F5132]" />
+              <button type="submit" class="absolute right-1.5 h-9 rounded-lg bg-[#0F5132] px-4 text-sm font-semibold text-white hover:bg-[#0B3E26]">Search</button>
+            </form>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <button onclick="goCatalog()" class="h-11 rounded-lg bg-[#0F5132] px-6 text-sm font-semibold text-white hover:bg-[#0B3E26]">Browse All 416 Products</button>
+              <a href="https://wa.me/8801571389569?text=Hello%20Madaripur%20Super%20Shop%2C%20I%20would%20like%20to%20order." target="_blank" rel="noopener noreferrer" class="inline-flex h-11 items-center rounded-lg border border-black/15 bg-white px-5 text-sm font-semibold text-[#141816] hover:bg-[#F3F2EE]">WhatsApp: 01571389569</a>
+            </div>
+          </div>
+
+          <!-- Storefront Hero Photo -->
+          <div class="lg:col-span-5">
+            <div class="relative h-full min-h-[260px] sm:min-h-[340px] overflow-hidden rounded-2xl border border-black/10 bg-[#0F5132]">
+              <img id="hero-store-img" src="https://ais-pre-4nm6kmpqg43bvbatcpo466-511233823101.asia-east1.run.app/assets/aistudio/images_566ececd.jpeg" alt="Madaripur Super Shop Aisles" class="h-full w-full object-cover" onerror="renderHeroFallback(this)" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5 text-white">
+                <p class="text-xs text-white/80">In-Store Aisles &amp; Weekly Value Offers</p>
+                <p class="font-display text-base font-bold">Madaripur Super Shop · Bangladesh</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Trust Strip -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 border-t border-black/10 pt-6 text-xs">
+          <div><p class="text-sm font-semibold">100% Genuine Brands</p><p class="text-[#5B635E]">Unilever, PRAN, ACI, Fresh, Nestle &amp; more</p></div>
+          <div><p class="text-sm font-semibold">Fast Madaripur Delivery</p><p class="text-[#5B635E]">Same-day town delivery · Free over ৳ 2,000</p></div>
+          <div><p class="text-sm font-semibold">WhatsApp Order Support</p><p class="text-[#5B635E] tabular-nums">Direct confirmation on 01571389569</p></div>
+          <div><p class="text-sm font-semibold">Cash on Delivery</p><p class="text-[#5B635E]">Transparent BDT pricing with itemized receipt</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16 Categories Menu -->
+    <section id="categories-section" class="border-b border-black/10 bg-white py-10">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-[#141816]">Shop by Department (16 Categories)</h2>
+            <p class="text-sm text-[#5B635E]">Click any category to explore brand sub-categories &amp; authentic products.</p>
+          </div>
+          <button onclick="selectCategory('All')" class="text-xs font-semibold text-[#0F5132] underline">Show All Categories</button>
+        </div>
+        <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Catalog Workbench -->
+    <section id="catalog-section" class="py-10 bg-[#FAFAF8]">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-black/10 pb-5">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-[#141816]">Super Shop Product Catalog</h2>
+            <p class="text-sm text-[#5B635E]">Showing <span id="result-count" class="tabular-nums font-semibold text-[#141816]">416</span> unique products in Bangladeshi Taka (৳ BDT)</p>
+          </div>
+          <div id="showcase-tabs" class="flex flex-wrap gap-1 rounded-xl bg-[#ECEAE4] p-1"></div>
+        </div>
+
+        <!-- Filters -->
+        <div class="mt-5 rounded-xl border border-black/10 bg-white p-4 space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <input id="catalog-search" type="text" oninput="syncSearch(this.value)" placeholder="Filter by product name, brand, or weight..." class="md:col-span-5 h-10 rounded-lg border border-black/15 bg-[#FAFAF8] px-3.5 text-sm outline-none focus:border-[#0F5132]" />
+            <select id="category-select" onchange="selectCategory(this.value)" class="md:col-span-4 h-10 rounded-lg border border-black/15 bg-[#FAFAF8] px-3 text-sm font-medium outline-none focus:border-[#0F5132]"></select>
+            <select id="sort-select" onchange="setSort(this.value)" class="md:col-span-3 h-10 rounded-lg border border-black/15 bg-[#FAFAF8] px-3 text-sm font-medium outline-none focus:border-[#0F5132]">
+              <option value="featured">Sort: Featured Order</option>
+              <option value="price-asc">Price: Low to High (৳)</option>
+              <option value="price-desc">Price: High to Low (৳)</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+          <div class="border-t border-black/5 pt-3">
+            <div class="flex items-center justify-between mb-2">
+              <span id="brand-heading" class="text-xs font-semibold text-[#5B635E]">Brands (Sub-Categories):</span>
+              <button onclick="resetFilters()" class="text-xs font-semibold text-[#0F5132] hover:underline">Reset filters</button>
+            </div>
+            <div id="brand-chips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+        <!-- Pagination -->
+        <div id="pagination-bar" class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-black/10 pt-5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Info Page Container -->
+  <section id="info-view" class="hidden flex-1 py-10 bg-[#FAFAF8]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <button onclick="showHome()" class="mb-5 rounded-lg border border-black/15 bg-white px-4 py-2 text-xs font-semibold hover:bg-[#F3F2EE]">&larr; Back to Storefront</button>
+      <div id="info-content" class="rounded-2xl border border-black/10 bg-white p-6 sm:p-10"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#141816] text-white border-t border-black/10">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <h3 class="font-display text-lg font-bold">Madaripur Super Shop</h3>
+        <p class="mt-2 text-sm text-white/75">Online &amp; neighborhood super shop in Bangladesh offering 416+ authentic essentials in BDT.</p>
+        <p class="mt-3 text-xs text-white/80">Owner: Md Zubaer Molla</p>
+        <p class="text-xs text-white/80 tabular-nums">Contact / WhatsApp: 01571389569</p>
+        <p class="text-xs text-white/80">Puran Bazar Main Road, Madaripur-7900</p>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-white/60">Departments</h4>
+        <ul class="mt-3 space-y-1.5 text-sm text-white/80">
+          <li><button onclick="jumpCat('Grocery &amp; Daily Needs')" class="hover:text-white">Grocery &amp; Daily Needs</button></li>
+          <li><button onclick="jumpCat('Rice, Flour &amp; Pulses')" class="hover:text-white">Rice, Flour &amp; Pulses</button></li>
+          <li><button onclick="jumpCat('Oil &amp; Spices')" class="hover:text-white">Oil &amp; Spices</button></li>
+          <li><button onclick="jumpCat('Cosmetics &amp; Beauty')" class="hover:text-white">Cosmetics &amp; Beauty</button></li>
+          <li><button onclick="jumpCat('Personal Care')" class="hover:text-white">Personal Care</button></li>
+          <li><button onclick="jumpCat('Baby Care')" class="hover:text-white">Baby Care</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-white/60">Policies &amp; Support</h4>
+        <ul class="mt-3 space-y-1.5 text-sm text-white/80">
+          <li><button onclick="openInfo('about')" class="hover:text-white">About Us</button></li>
+          <li><button onclick="openInfo('contact')" class="hover:text-white">Contact Us</button></li>
+          <li><button onclick="openInfo('delivery')" class="hover:text-white">Delivery Information</button></li>
+          <li><button onclick="openInfo('returns')" class="hover:text-white">Return &amp; Refund Policy</button></li>
+          <li><button onclick="openInfo('privacy')" class="hover:text-white">Privacy Policy</button></li>
+          <li><button onclick="openInfo('support')" class="hover:text-white">Customer Support</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-white/60">Connect With Us</h4>
+        <div class="mt-3 space-y-2.5">
+          <a href="https://wa.me/8801571389569" target="_blank" rel="noopener noreferrer" class="flex h-10 items-center justify-center rounded-lg bg-[#0F5132] text-xs font-semibold hover:bg-[#146C43]">WhatsApp: 01571389569</a>
+          <div class="rounded-xl border border-white/15 bg-white/5 p-3">
+            <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
+              <span>Facebook Page</span>
+              <button type="button" onclick="toggleFbEdit()" class="text-[11px] text-white/70 hover:text-white">Edit Link</button>
+            </div>
+            <a id="fb-link" href="https://www.facebook.com/MadaripurSuperShop" target="_blank" rel="noopener noreferrer" class="block truncate rounded bg-white/10 px-2.5 py-1.5 text-xs hover:bg-white/15">facebook.com/MadaripurSuperShop</a>
+            <form id="fb-edit-form" onsubmit="saveFacebook(event)" class="hidden mt-2 flex gap-1.5">
+              <input id="fb-input" type="text" placeholder="facebook.com/YourPage" class="h-8 flex-1 min-w-0 rounded bg-white/10 border border-white/20 px-2 text-xs text-white placeholder:text-white/50 outline-none" />
+              <button type="submit" class="h-8 rounded bg-[#0F5132] px-2.5 text-xs font-semibold text-white">Save</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-xs text-white/60">
+      &copy; 2026 Madaripur Super Shop · Proprietor: Md Zubaer Molla · Bangladesh · Currency: ৳ BDT
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/50" onclick="toggleCart(false)">
+    <aside class="w-full max-w-md bg-white h-full flex flex-col shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-black/10 px-5 py-4">
+        <h2 class="font-display text-lg font-bold">Shopping Bag (<span id="drawer-count" class="tabular-nums">0</span>)</h2>
+        <div class="flex items-center gap-3">
+          <button onclick="clearCart()" class="text-xs text-[#5B635E] hover:text-red-700">Clear all</button>
+          <button onclick="toggleCart(false)" class="h-8 w-8 rounded-lg border border-black/10 text-lg">&times;</button>
+        </div>
+      </div>
+      <div id="cart-items-wrap" class="flex-1 overflow-y-auto px-5 py-3"></div>
+      <div id="cart-footer" class="border-t border-black/10 bg-[#FAFAF8] p-5 space-y-3"></div>
+    </aside>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="pdp-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4" onclick="closeModal('pdp-modal')">
+    <div id="pdp-body" class="relative w-full max-w-2xl rounded-2xl bg-white overflow-hidden shadow-2xl" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- WhatsApp Checkout Modal -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4" onclick="closeModal('checkout-modal')">
+    <div id="checkout-body" class="relative w-full max-w-2xl max-h-[92vh] flex flex-col rounded-2xl bg-white overflow-hidden shadow-2xl" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- Embedded Catalog Data (416 Unique Products) -->
+  <script id="catalog-data" type="text/plain">
+mss-001|0|Knorr Classic Chicken Corn Soup|Unilever|65|31g Pack|pouch|#15803D|#EAB308|bowl|Knorr|Featured|4.7
+mss-002|0|Knorr Thai Vegetable Soup|Unilever|65|28g Pack|pouch|#B91C1C|#F97316|bowl|Knorr|Featured|4.9
+mss-003|0|Horlicks Classic Malt Health Drink Jar|Unilever|495|500g Jar|jar|#1D4ED8|#F59E0B|wheat|Horlicks|Featured|4.6
+mss-004|0|Horlicks Junior Stage 1 Vanilla|Unilever|540|500g Jar|jar|#0284C7|#FDE047|star|Horlicks|Best Selling|4.8
+mss-005|0|Boost Energy Malt Nutrition Jar|Unilever|460|500g Jar|jar|#DC2626|#FACC15|bolt|Boost|Best Selling|4.5
+mss-006|0|ACI Pure Vacuum Evaporated Salt|ACI|42|1kg Pack|pouch|#0284C7|#E0F2FE|crystal|ACI PURE|Best Selling|4.7
+mss-007|0|ACI Nutrilife Brown Sugar|ACI|165|1kg Pack|pouch|#78350F|#D97706|cane|Nutrilife|New Arrival|4.9
+mss-008|0|Fresh Refined White Sugar|Fresh|142|1kg Pack|pouch|#059669|#A7F3D0|crystal|Fresh|New Arrival|4.6
+mss-009|0|Fresh Semolina (Suji) Premium|Fresh|65|500g Pack|pouch|#D97706|#FEF3C7|wheat|Fresh|New Arrival|4.8
+mss-010|0|Teer Refined Crystal Sugar|Teer|140|1kg Pack|pouch|#EA580C|#FFEDD5|crystal|TEER|Standard|4.5
+mss-011|0|Teer Whole Wheat Puffed Muri|Teer|78|500g Pack|pouch|#92400E|#FDE68A|grain|TEER|Standard|4.7
+mss-012|0|PRAN Vermicelli Shemai Classic|PRAN|55|200g Pack|pouch|#DC2626|#FACC15|noodles|PRAN|Standard|4.9
+mss-013|0|PRAN Laccha Shemai Ghee Roasted|PRAN|80|200g Box|box|#B45309|#FDE047|bowl|PRAN|Standard|4.6
+mss-014|0|PRAN Mustard Honey Natural Jar|PRAN|340|400g Jar|jar|#D97706|#FEF08A|honey|PRAN|Standard|4.8
+mss-015|0|PRAN Tomato Ketchup Bottle|PRAN|165|475g Bottle|bottle|#B91C1C|#EF4444|tomato|PRAN|Standard|4.5
+mss-016|0|PRAN Tamarind Sauce Bottle|PRAN|145|350g Bottle|bottle|#7C2D12|#EA580C|drop|PRAN|Standard|4.7
+mss-017|0|PRAN Instant Chicken Noodles 8-Pack|PRAN|180|496g Pack|chips_pouch|#DC2626|#F59E0B|noodles|PRAN|Standard|4.9
+mss-018|0|Cocola Egg Noodles Family Pack|Cocola|95|360g Pack|chips_pouch|#EA580C|#FDE047|noodles|COCOLA|Standard|4.6
+mss-019|0|Nestle Maggi 2-Minute Masala Noodles 8-Pack|Nestle|185|496g Pack|chips_pouch|#CA8A04|#DC2626|noodles|Maggi|Standard|4.8
+mss-020|0|Nestle Maggi Magic Masala Cubes|Nestle|70|48g Box|box|#DC2626|#FACC15|spice|Maggi|Standard|4.5
+mss-021|0|Nestle Nido Fortigrow Full Cream Milk Powder|Nestle|820|700g Pouch|pouch|#EAB308|#1D4ED8|milk|NIDO|Standard|4.7
+mss-022|0|Bashundhara Instant Noodles Masala 8-Pack|Bashundhara|175|496g Pack|chips_pouch|#991B1B|#F59E0B|noodles|Bashundhara|Standard|4.9
+mss-023|0|Bashundhara Lachha Shemai|Bashundhara|75|200g Pack|pouch|#B91C1C|#FDE047|bowl|Bashundhara|Standard|4.6
+mss-024|0|Sajeeb Tomato Sauce Glass Bottle|Sajeeb|150|450g Bottle|bottle|#DC2626|#FCA5A5|tomato|Sajeeb|Standard|4.8
+mss-025|0|Sajeeb Custard Powder Vanilla|Sajeeb|135|200g Box|box|#CA8A04|#FEF08A|bowl|Sajeeb|Standard|4.5
+mss-026|0|Dabur Pure Sundarban Honey|Dabur|395|400g Jar|jar|#B45309|#FBBF24|honey|Dabur|Standard|4.7
+mss-027|1|ACI Pure Miniket Premium Rice|ACI|395|5kg Bag|rice_sack|#15803D|#BBF7D0|rice|ACI PURE|Featured|4.9
+mss-028|1|ACI Pure Nazirshail Aromatic Rice|ACI|425|5kg Bag|rice_sack|#0369A1|#BAE6FD|rice|ACI PURE|Featured|4.6
+mss-029|1|ACI Pure Chinigura Polao Rice|ACI|165|1kg Pack|pouch|#047857|#A7F3D0|rice|ACI PURE|Featured|4.8
+mss-030|1|ACI Pure Atta Whole Wheat Flour|ACI|115|2kg Pack|pouch|#92400E|#FDE68A|wheat|ACI PURE|Best Selling|4.5
+mss-031|1|ACI Pure Maida Refined Flour|ACI|135|2kg Pack|pouch|#0284C7|#E0F2FE|wheat|ACI PURE|Best Selling|4.7
+mss-032|1|Fresh Premium Miniket Rice|Fresh|390|5kg Bag|rice_sack|#008848|#D1FAE5|rice|Fresh|Best Selling|4.9
+mss-033|1|Fresh Aromatic Kalijira Polao Rice|Fresh|170|1kg Pack|pouch|#065F46|#A7F3D0|rice|Fresh|New Arrival|4.6
+mss-034|1|Fresh Whole Wheat Chakki Atta|Fresh|118|2kg Pack|pouch|#B45309|#FEF3C7|wheat|Fresh|New Arrival|4.8
+mss-035|1|Fresh Super Fine Maida Flour|Fresh|138|2kg Pack|pouch|#059669|#ECFDF5|wheat|Fresh|New Arrival|4.5
+mss-036|1|Fresh Red Masoor Dal (Deshi)|Fresh|158|1kg Pack|pouch|#EA580C|#FED7AA|grain|Fresh|Standard|4.7
+mss-037|1|Teer Premium Miniket Rice|Teer|385|5kg Bag|rice_sack|#D97706|#FEF3C7|rice|TEER|Standard|4.9
+mss-038|1|Teer Whole Wheat Atta|Teer|112|2kg Pack|pouch|#B45309|#FDE68A|wheat|TEER|Standard|4.6
+mss-039|1|Teer Refined Maida Flour|Teer|132|2kg Pack|pouch|#EA580C|#FFEDD5|wheat|TEER|Standard|4.8
+mss-040|1|Teer Deshi Masoor Dal|Teer|155|1kg Pack|pouch|#DC2626|#FEE2E2|grain|TEER|Standard|4.5
+mss-041|1|Teer Mug Dal Golden Roasted|Teer|178|1kg Pack|pouch|#CA8A04|#FEF9C3|grain|TEER|Standard|4.7
+mss-042|1|PRAN Chinigura Aromatic Rice|PRAN|168|1kg Pack|pouch|#DC2626|#FEE2E2|rice|PRAN|Standard|4.9
+mss-043|1|PRAN Premium Basmati Rice|PRAN|340|1kg Bag|rice_sack|#881337|#FFE4E6|rice|PRAN|Standard|4.6
+mss-044|1|PRAN Masoor Dal Deshi Small Grain|PRAN|160|1kg Pack|pouch|#C2410C|#FFEDD5|grain|PRAN|Standard|4.8
+mss-045|1|PRAN Chola Boot Whole Chickpeas|PRAN|130|1kg Pack|pouch|#B45309|#FEF3C7|grain|PRAN|Standard|4.5
+mss-046|1|PRAN Kheshari Dal Cleaned|PRAN|115|1kg Pack|pouch|#CA8A04|#FEF08A|grain|PRAN|Standard|4.7
+mss-047|1|Bashundhara Atta Whole Grain|Bashundhara|116|2kg Pack|pouch|#991B1B|#FEE2E2|wheat|Bashundhara|Standard|4.9
+mss-048|1|Bashundhara Maida Fine Flour|Bashundhara|136|2kg Pack|pouch|#B91C1C|#FECACA|wheat|Bashundhara|Standard|4.6
+mss-049|1|Bashundhara Basmati Rice Export Quality|Bashundhara|355|1kg Bag|rice_sack|#7F1D1D|#FEE2E2|rice|Bashundhara|Standard|4.8
+mss-050|1|Radhuni Besan Gram Flour|Radhuni|95|500g Pack|pouch|#D97706|#FEF3C7|grain|Radhuni|Standard|4.5
+mss-051|1|Radhuni Rice Powder (Chaler Gura)|Radhuni|110|500g Pack|pouch|#78350F|#FDE68A|rice|Radhuni|Standard|4.7
+mss-052|1|ACI Nutrilife Oats Rolled Grain|ACI|320|500g Jar|jar|#0D9488|#CCFBF1|wheat|Nutrilife|Standard|4.9
+mss-053|2|Rupchanda Fortified Soybean Oil|Rupchanda|875|5L Bottle|oil_gallon|#EAB308|#B91C1C|oil|Rupchanda|Featured|4.6
+mss-054|2|Rupchanda Soybean Oil 2 Liter|Rupchanda|358|2L Bottle|oil_gallon|#CA8A04|#DC2626|oil|Rupchanda|Featured|4.8
+mss-055|2|Rupchanda Pure Mustard Oil|Rupchanda|325|1L Bottle|bottle|#D97706|#78350F|oil|Rupchanda|Featured|4.5
+mss-056|2|Teer Fortified Soybean Oil|Teer|870|5L Bottle|oil_gallon|#EA580C|#1D4ED8|oil|TEER|Best Selling|4.7
+mss-057|2|Teer Soybean Oil 1 Liter|Teer|178|1L Bottle|bottle|#F59E0B|#EA580C|oil|TEER|Best Selling|4.9
+mss-058|2|Fresh Super Fortified Soybean Oil|Fresh|872|5L Bottle|oil_gallon|#16A34A|#FACC15|oil|Fresh|Best Selling|4.6
+mss-059|2|Fresh Soybean Oil 2 Liter|Fresh|356|2L Bottle|oil_gallon|#008848|#FDE047|oil|Fresh|New Arrival|4.8
+mss-060|2|Bashundhara Fortified Soybean Oil|Bashundhara|868|5L Bottle|oil_gallon|#DC2626|#FACC15|oil|Bashundhara|New Arrival|4.5
+mss-061|2|ACI Pure Rice Bran Oil|ACI|940|5L Bottle|oil_gallon|#0F62FE|#FACC15|oil|ACI PURE|New Arrival|4.7
+mss-062|2|ACI Pure Ghani Mustard Oil|ACI|340|1L Bottle|bottle|#CA8A04|#15803D|oil|ACI PURE|Standard|4.9
+mss-063|2|Radhuni Turmeric Powder (Holud)|Radhuni|120|200g Pack|box|#CA8A04|#FEF08A|spice|Radhuni|Standard|4.6
+mss-064|2|Radhuni Red Chili Powder (Morich)|Radhuni|145|200g Pack|box|#B91C1C|#FCA5A5|chili|Radhuni|Standard|4.8
+mss-065|2|Radhuni Cumin Powder (Jeera)|Radhuni|245|200g Pack|box|#78350F|#FDE68A|spice|Radhuni|Standard|4.5
+mss-066|2|Radhuni Coriander Powder (Dhonia)|Radhuni|95|200g Pack|box|#4D7C0F|#D9F99D|leaf|Radhuni|Standard|4.7
+mss-067|2|Radhuni Biryani Masala Mix|Radhuni|72|40g Box|box|#9A3412|#FDBA74|bowl|Radhuni|Standard|4.9
+mss-068|2|Radhuni Beef Curry Masala|Radhuni|68|40g Box|box|#7F1D1D|#FCA5A5|bowl|Radhuni|Standard|4.6
+mss-069|2|Radhuni Tehari Masala Mix|Radhuni|70|45g Box|box|#B45309|#FDE68A|bowl|Radhuni|Standard|4.8
+mss-070|2|Radhuni Haleem Mix Classic|Radhuni|85|200g Box|box|#C2410C|#FED7AA|bowl|Radhuni|Standard|4.5
+mss-071|2|PRAN Pure Mustard Oil 500ml|PRAN|175|500ml Bottle|bottle|#D97706|#991B1B|oil|PRAN|Standard|4.7
+mss-072|2|PRAN Turmeric Powder Pouch|PRAN|115|200g Pack|pouch|#EAB308|#DC2626|spice|PRAN|Standard|4.9
+mss-073|2|PRAN Chili Powder Pouch|PRAN|140|200g Pack|pouch|#DC2626|#7F1D1D|chili|PRAN|Standard|4.6
+mss-074|2|PRAN Whole Black Pepper Jar|PRAN|220|100g Jar|jar|#1E293B|#94A3B8|spice|PRAN|Standard|4.8
+mss-075|2|PRAN Green Cardamom Whole|PRAN|290|50g Pack|pouch|#15803D|#BBF7D0|leaf|PRAN|Standard|4.5
+mss-076|2|ACI Pure Cinnamon Sticks|ACI|165|100g Pack|pouch|#7C2D12|#FDBA74|spice|ACI PURE|Standard|4.7
+mss-077|2|ACI Pure Garam Masala Mix|ACI|88|50g Box|box|#92400E|#FDE68A|spice|ACI PURE|Standard|4.9
+mss-078|2|Aarong Dairy Pure Cow Ghee|Aarong Dairy|790|400g Jar|jar|#CA8A04|#FEF08A|oil|Aarong|Standard|4.6
+mss-079|3|Olympic Energy Plus Biscuit|Olympic|25|115g Pack|chips_pouch|#DC2626|#FACC15|biscuit|Olympic|Featured|4.8
+mss-080|3|Olympic Nutty Peanut Biscuit|Olympic|45|150g Pack|chips_pouch|#B45309|#FDE68A|biscuit|Olympic|Featured|4.5
+mss-081|3|Olympic Lexxus Cream Crackers|Olympic|70|225g Box|box|#0284C7|#BAE6FD|biscuit|Olympic|Featured|4.7
+mss-082|3|Olympic Foodie Toast Biscuit|Olympic|65|250g Pack|pouch|#D97706|#FEF3C7|biscuit|Olympic|Best Selling|4.9
+mss-083|3|Olympic Tip Salted Crackers|Olympic|35|100g Pack|chips_pouch|#0D9488|#99F6E4|biscuit|Olympic|Best Selling|4.6
+mss-084|3|Haque Milk Marie Biscuit|Haque|40|180g Pack|chips_pouch|#2563EB|#DBEAFE|biscuit|HAQUE|Best Selling|4.8
+mss-085|3|Haque Bourbone Chocolate Cream|Haque|55|160g Pack|chips_pouch|#78350F|#FDE68A|choco|HAQUE|New Arrival|4.5
+mss-086|3|Haque Mr. Cookie Butter|Haque|35|120g Pack|chips_pouch|#D97706|#FEF08A|biscuit|HAQUE|New Arrival|4.7
+mss-087|3|Haque Dry Cake Family Tin|Haque|240|350g Box|box|#B45309|#FED7AA|cake|HAQUE|New Arrival|4.9
+mss-088|3|PRAN Potata Spicy Biscuit|PRAN|30|100g Pack|chips_pouch|#DC2626|#FDBA74|biscuit|PRAN|Standard|4.6
+mss-089|3|PRAN Jhalkmuri Masala Chanachur|PRAN|85|300g Pack|pouch|#EA580C|#FDE047|bowl|PRAN|Standard|4.8
+mss-090|3|PRAN Fried Dal Salted Snack|PRAN|50|150g Pack|chips_pouch|#CA8A04|#FEF08A|grain|PRAN|Standard|4.5
+mss-091|3|PRAN Potato Crackers Classic|PRAN|20|25g Pack|chips_pouch|#E11D48|#FECDD3|biscuit|PRAN|Standard|4.7
+mss-092|3|PRAN All Time Butter Toast|PRAN|75|240g Pack|pouch|#D97706|#FEF3C7|cake|All Time|Standard|4.9
+mss-093|3|PRAN All Time Milk Bread Loaf|PRAN|65|300g Pack|pouch|#2563EB|#DBEAFE|cake|All Time|Standard|4.6
+mss-094|3|Dan Cake Butter Layer Cake|Dan Cake|180|250g Box|box|#CA8A04|#FEF08A|cake|Dan Cake|Standard|4.8
+mss-095|3|Dan Cake Chocolate Chip Muffin Pack|Dan Cake|160|200g Box|box|#78350F|#FDBA74|cake|Dan Cake|Standard|4.5
+mss-096|3|Dan Cake Classic Vanilla Pound Cake|Dan Cake|195|280g Box|box|#D97706|#FEF3C7|cake|Dan Cake|Standard|4.7
+mss-097|3|PepsiCo Lay’s Classic Salted Chips|PepsiCo|60|52g Pack|chips_pouch|#EAB308|#DC2626|chips|Lay's|Standard|4.9
+mss-098|3|PepsiCo Lay’s Spanish Tomato Tango|PepsiCo|60|52g Pack|chips_pouch|#DC2626|#FACC15|chips|Lay's|Standard|4.6
+mss-099|3|PepsiCo Kurkure Masala Munch|PepsiCo|45|70g Pack|chips_pouch|#EA580C|#FDE047|chips|Kurkure|Standard|4.8
+mss-100|3|PepsiCo Doritos Nacho Cheese|PepsiCo|95|66g Pack|chips_pouch|#B91C1C|#F97316|chips|Doritos|Standard|4.5
+mss-101|3|ACI Fun Cake Chocolate Sponge|ACI|120|200g Box|box|#7C2D12|#FDBA74|cake|ACI FUN|Standard|4.7
+mss-102|3|ACI Pure Jhal Chanachur|ACI|80|300g Pack|pouch|#0F62FE|#FACC15|bowl|ACI PURE|Standard|4.9
+mss-103|3|Cocola Champion Cream Biscuit|Cocola|45|140g Pack|chips_pouch|#DC2626|#FDE047|biscuit|COCOLA|Standard|4.6
+mss-104|3|Nestle Koko Krunch Breakfast Cereal|Nestle|340|330g Box|box|#78350F|#FACC15|bowl|Nestle|Standard|4.8
+mss-105|4|Cadbury Dairy Milk Silk Chocolate Bar|Cadbury|240|150g Bar|chocolate_bar|#5B21B6|#C084FC|choco|Cadbury|Featured|4.5
+mss-106|4|Cadbury Dairy Milk Roast Almond|Cadbury|260|143g Bar|chocolate_bar|#4C1D95|#FBBF24|choco|Cadbury|Featured|4.7
+mss-107|4|Cadbury Dairy Milk Fruit & Nut|Cadbury|250|138g Bar|chocolate_bar|#6D28D9|#F472B6|choco|Cadbury|Featured|4.9
+mss-108|4|Cadbury 5 Star Caramel Bar|Cadbury|45|40g Bar|chocolate_bar|#CA8A04|#78350F|choco|5 Star|Best Selling|4.6
+mss-109|4|Cadbury Gems Chocolate Candies|Cadbury|50|42g Pouch|chips_pouch|#6D28D9|#FACC15|candy|Gems|Best Selling|4.8
+mss-110|4|Cadbury Oreo Chocolate Creme|Cadbury|145|120g Pack|chips_pouch|#1D4ED8|#E0F2FE|biscuit|OREO|Best Selling|4.5
+mss-111|4|Mars Snickers Peanut Caramel Bar|Mars|85|50g Bar|chocolate_bar|#451A03|#DC2626|choco|SNICKERS|New Arrival|4.7
+mss-112|4|Mars Galaxy Smooth Milk Chocolate|Mars|190|110g Bar|chocolate_bar|#78350F|#FDE68A|choco|Galaxy|New Arrival|4.9
+mss-113|4|Mars Twix Caramel Cookie Bar|Mars|90|50g Bar|chocolate_bar|#B45309|#DC2626|choco|TWIX|New Arrival|4.6
+mss-114|4|Mars Bounty Coconut Chocolate Bar|Mars|95|57g Bar|chocolate_bar|#0284C7|#E0F2FE|choco|BOUNTY|Standard|4.8
+mss-115|4|Mars M&M’s Milk Chocolate Bag|Mars|165|90g Pouch|chips_pouch|#78350F|#FACC15|candy|m&m|Standard|4.5
+mss-116|4|Ferrero Rocher Hazelnut Gift Box 16pc|Ferrero|980|200g Box|box|#B45309|#FEF08A|choco|FERRERO|Standard|4.7
+mss-117|4|Ferrero Nutella Hazelnut Spread|Ferrero|590|350g Jar|jar|#451A03|#DC2626|choco|nutella|Standard|4.9
+mss-118|4|Ferrero Kinder Joy Boys Surprise Egg|Ferrero|110|20g Pack|box|#0284C7|#EA580C|candy|Kinder|Standard|4.6
+mss-119|4|Ferrero Kinder Bueno Milk Hazelnut|Ferrero|165|43g Bar|chocolate_bar|#92400E|#DC2626|choco|Kinder|Standard|4.8
+mss-120|4|Nestle KitKat 4-Finger Crisp Wafer|Nestle|95|41.5g Bar|chocolate_bar|#DC2626|#FEE2E2|choco|KitKat|Standard|4.5
+mss-121|4|Nestle KitKat Chunky Dark|Nestle|115|40g Bar|chocolate_bar|#450A0A|#DC2626|choco|KitKat|Standard|4.7
+mss-122|4|Nestle Crunch Milk Chocolate|Nestle|180|100g Bar|chocolate_bar|#1D4ED8|#FACC15|choco|CRUNCH|Standard|4.9
+mss-123|4|Nestle Polo Peppermint Roll|Nestle|35|34g Pack|tube|#059669|#D1FAE5|candy|POLO|Standard|4.6
+mss-124|4|PRAN Treat Dark Chocolate Bar|PRAN|65|50g Bar|chocolate_bar|#451A03|#D97706|choco|TREAT|Standard|4.8
+mss-125|4|PRAN Choco Bean Candy Jar|PRAN|160|250g Jar|jar|#DC2626|#FACC15|candy|PRAN|Standard|4.5
+mss-126|4|PRAN Mango Candy Family Pack|PRAN|95|200g Pouch|pouch|#EAB308|#16A34A|mango|PRAN|Standard|4.7
+mss-127|4|PRAN Litchi Juice Jelly Cup Box|PRAN|140|300g Jar|jar|#E11D48|#FFE4E6|candy|PRAN|Standard|4.9
+mss-128|4|PRAN Mint Cool Drop Jar|PRAN|110|220g Jar|jar|#0D9488|#CCFBF1|candy|PRAN|Standard|4.6
+mss-129|4|Olympic Chocolate Wafer Bar|Olympic|30|40g Pack|chocolate_bar|#78350F|#F59E0B|choco|Olympic|Standard|4.8
+mss-130|4|Haque Choco Pie 6-Pack|Haque|145|180g Box|box|#B91C1C|#FEF08A|cake|HAQUE|Standard|4.5
+mss-131|5|Coca-Cola Classic Sparkle 1.25L|Coca-Cola|85|1.25L Bottle|soda_bottle|#DC2626|#291509|wave|Coca-Cola|Featured|4.7
+mss-132|5|Coca-Cola Zero Sugar PET|Coca-Cola|75|1L Bottle|soda_bottle|#18181B|#DC2626|wave|Coca-Cola Zero|Featured|4.9
+mss-133|5|Coca-Cola Sprite Lemon-Lime|Coca-Cola|85|1.25L Bottle|soda_bottle|#16A34A|#D1FAE5|lemon|Sprite|Featured|4.6
+mss-134|5|Coca-Cola Fanta Orange Fizz|Coca-Cola|80|1L Bottle|soda_bottle|#EA580C|#FDBA74|orange|Fanta|Best Selling|4.8
+mss-135|5|Coca-Cola Kinley Drinking Water|Coca-Cola|35|1.5L Bottle|soda_bottle|#0284C7|#E0F2FE|drop|Kinley|Best Selling|4.5
+mss-136|5|PepsiCo Pepsi Cola 1.25L|PepsiCo|80|1.25L Bottle|soda_bottle|#1D4ED8|#291509|wave|PEPSI|Best Selling|4.7
+mss-137|5|PepsiCo 7Up Crisp Lemon|PepsiCo|80|1.25L Bottle|soda_bottle|#15803D|#BBF7D0|lemon|7UP|New Arrival|4.9
+mss-138|5|PepsiCo Mountain Dew Citrus|PepsiCo|75|1L Bottle|soda_bottle|#65A30D|#ECFCCB|bolt|Mtn Dew|New Arrival|4.6
+mss-139|5|PepsiCo Aquafina Pure Water|PepsiCo|35|1.5L Bottle|soda_bottle|#0EA5E9|#F0F9FF|drop|Aquafina|New Arrival|4.8
+mss-140|5|PepsiCo Slice Mango Nectar|PepsiCo|90|1L Bottle|soda_bottle|#D97706|#FDE047|mango|Slice|Standard|4.5
+mss-141|5|PRAN Frooto Mango Fruit Drink|PRAN|85|1L Bottle|soda_bottle|#EA580C|#FACC15|mango|FROOTO|Standard|4.7
+mss-142|5|PRAN Frooto Litchi Drink Pack|PRAN|45|250ml Carton|carton|#E11D48|#FECDD3|drop|FROOTO|Standard|4.9
+mss-143|5|PRAN Drinko Lychee with Nata de Coco|PRAN|40|250ml Bottle|soda_bottle|#DB2777|#FCE7F3|drop|DRINKO|Standard|4.6
+mss-144|5|PRAN Lassi Yogurt Drink Mango|PRAN|45|250ml Bottle|soda_bottle|#CA8A04|#FEF9C3|milk|PRAN|Standard|4.8
+mss-145|5|PRAN Mum Pure Drinking Water 2L|PRAN|40|2L Bottle|soda_bottle|#0284C7|#E0F2FE|drop|MUM|Standard|4.5
+mss-146|5|Shezan Mango Juice Tetra Pack|Shezan|135|1L Carton|carton|#EA580C|#FDE047|mango|SHEZAN|Standard|4.7
+mss-147|5|Shezan Red Grape Fruit Juice|Shezan|165|1L Carton|carton|#7E22CE|#E9D5FF|drop|SHEZAN|Standard|4.9
+mss-148|5|Frutika Apple Pure Fruit Juice|Frutika|150|1L Carton|carton|#16A34A|#DCFCE7|leaf|Frutika|Standard|4.6
+mss-149|5|Frutika Red Guava Juice|Frutika|145|1L Carton|carton|#E11D48|#FFE4E6|leaf|Frutika|Standard|4.8
+mss-150|5|Ispahani Mirzapore Best Leaf Tea|Ispahani|235|400g Pack|box|#047857|#FACC15|tea|Mirzapore|Standard|4.5
+mss-151|5|Ispahani Mirzapore Tea Bags 50s|Ispahani|160|100g Box|box|#065F46|#FDE047|tea|Mirzapore|Standard|4.7
+mss-152|5|Ispahani Blender’s Choice Green Tea|Ispahani|195|100g Box|box|#16A34A|#BBF7D0|leaf|Ispahani|Standard|4.9
+mss-153|5|Kazi & Kazi Organic Black Tea|Kazi & Kazi|240|100g Box|box|#14532D|#D9F99D|tea|Kazi & Kazi|Standard|4.6
+mss-154|5|Kazi & Kazi Tulsi Herbal Tea|Kazi & Kazi|220|40g Box|box|#15803D|#A7F3D0|leaf|Kazi & Kazi|Standard|4.8
+mss-155|5|Nestle Nescafe Classic Coffee Jar|Nestle|520|200g Jar|jar|#451A03|#DC2626|tea|NESCAFE|Standard|4.5
+mss-156|5|Nestle Milo Active-Go Chocolate Drink|Nestle|410|400g Pouch|pouch|#15803D|#78350F|bolt|MILO|Standard|4.7
+mss-157|6|Aarong Dairy Pasteurized Liquid Milk|Aarong Dairy|95|1L Carton|carton|#059669|#ECFDF5|milk|Aarong|Featured|4.9
+mss-158|6|Aarong Dairy UHT Full Cream Milk|Aarong Dairy|105|1L Carton|carton|#047857|#D1FAE5|milk|Aarong|Featured|4.6
+mss-159|6|Aarong Dairy Plain Sour Yogurt (Tok Doi)|Aarong Dairy|160|500g Jar|jar|#0D9488|#F0FDFA|bowl|Aarong|Featured|4.8
+mss-160|6|Aarong Dairy Sweet Yogurt (Mishti Doi)|Aarong Dairy|180|500g Jar|jar|#D97706|#FEF3C7|bowl|Aarong|Best Selling|4.5
+mss-161|6|Aarong Dairy Salted Pasteurized Butter|Aarong Dairy|265|200g Box|box|#CA8A04|#FEF9C3|milk|Aarong|Best Selling|4.7
+mss-162|6|Aarong Dairy Mozzarella Cheese Block|Aarong Dairy|320|200g Pack|box|#EAB308|#FEF08A|milk|Aarong|Best Selling|4.9
+mss-163|6|Milk Vita Fresh Pasteurized Milk|Milk Vita|90|1L Carton|carton|#2563EB|#EFF6FF|milk|Milk Vita|New Arrival|4.6
+mss-164|6|Milk Vita Pure Salted Butter|Milk Vita|250|200g Box|box|#1D4ED8|#FEF08A|milk|Milk Vita|New Arrival|4.8
+mss-165|6|Milk Vita Chocolate Flavored Milk|Milk Vita|35|200ml Carton|carton|#78350F|#FDE68A|choco|Milk Vita|New Arrival|4.5
+mss-166|6|PRAN UHT Fresh Liquid Milk|PRAN|98|1L Carton|carton|#DC2626|#EFF6FF|milk|PRAN Dairy|Standard|4.7
+mss-167|6|PRAN Dairy Cheddar Cheese Slices|PRAN|280|200g Pack|box|#CA8A04|#FEF08A|milk|PRAN Dairy|Standard|4.9
+mss-168|6|PRAN Frozen French Fries Straight Cut|PRAN|240|750g Pack|pouch|#EAB308|#DC2626|chips|PRAN|Standard|4.6
+mss-169|6|PRAN Frozen Green Peas|PRAN|145|400g Pack|pouch|#16A34A|#DCFCE7|leaf|PRAN|Standard|4.8
+mss-170|6|Igloo Vanilla Ice Cream Tub|Igloo|390|1L Box|jar|#DB2777|#FCE7F3|icecream|Igloo|Standard|4.5
+mss-171|6|Igloo Chocolate Crunch Ice Cream|Igloo|430|1L Box|jar|#78350F|#FDE68A|icecream|Igloo|Standard|4.7
+mss-172|6|Igloo Mango Sorbet Tub|Igloo|410|1L Box|jar|#EA580C|#FEF08A|icecream|Igloo|Standard|4.9
+mss-173|6|Igloo Kulfi Malai Stick 4-Pack|Igloo|220|260ml Box|box|#CA8A04|#FCE7F3|icecream|Igloo|Standard|4.6
+mss-174|6|Kazi Farms Kitchen Chicken Nuggets|Kazi Farms|310|400g Pack|pouch|#EA580C|#FDE047|bowl|Kazi Farms|Standard|4.8
+mss-175|6|Kazi Farms Kitchen Chicken Sausage|Kazi Farms|260|340g Pack|pouch|#DC2626|#FED7AA|bowl|Kazi Farms|Standard|4.5
+mss-176|6|Kazi Farms Kitchen Crispy Chicken Strips|Kazi Farms|330|350g Pack|pouch|#D97706|#FEF3C7|bowl|Kazi Farms|Standard|4.7
+mss-177|6|Kazi Farms Kitchen Plain Paratha 10-Pack|Kazi Farms|165|650g Pack|pouch|#CA8A04|#FEF9C3|wheat|Kazi Farms|Standard|4.9
+mss-178|6|Kazi Farms Kitchen Vegetable Singara|Kazi Farms|175|400g Pack|pouch|#15803D|#DCFCE7|bowl|Kazi Farms|Standard|4.6
+mss-179|6|Kazi Farms Fresh Brown Eggs 12-Pack|Kazi Farms|165|12 Pcs Box|box|#B45309|#FEF3C7|egg|Kazi Farms|Standard|4.8
+mss-180|6|Fresh Full Cream Milk Powder|Fresh|780|1kg Pouch|pouch|#008848|#EFF6FF|milk|Fresh|Standard|4.5
+mss-181|6|Fresh Frozen Aloo Paratha 10-Pack|Fresh|190|700g Pack|pouch|#0D9488|#FEF3C7|wheat|Fresh|Standard|4.7
+mss-182|6|Nestle Everyday Dairy Whitener|Nestle|540|500g Pouch|pouch|#0284C7|#E0F2FE|milk|Everyday|Standard|4.9
+mss-183|7|Pond’s Bright Beauty Spot-Less Glow Cream|Unilever|290|50g Jar|jar|#EC4899|#FCE7F3|sparkle|POND'S|Featured|4.6
+mss-184|7|Pond’s Pure Detox Activated Charcoal Face Wash|Unilever|265|100g Tube|tube|#18181B|#E4E4E7|drop|POND'S|Featured|4.8
+mss-185|7|Pond’s Age Miracle Wrinkle Corrector Day Cream|Unilever|680|50g Jar|jar|#BE123C|#FECDD3|sparkle|POND'S|Featured|4.5
+mss-186|7|Glow & Lovely Advanced Multi Vitamin Cream|Unilever|210|80g Tube|tube|#DB2777|#FCE7F3|sparkle|Glow&Lovely|Best Selling|4.7
+mss-187|7|Vaseline Healthy Bright Daily Lotion|Unilever|395|400ml Bottle|pump|#F472B6|#FCE7F3|drop|Vaseline|Best Selling|4.9
+mss-188|7|Vaseline Pure Petroleum Jelly Original|Unilever|145|100ml Jar|jar|#1D4ED8|#DBEAFE|shield|Vaseline|Best Selling|4.6
+mss-189|7|Lakme Sun Expert SPF 50 PA+++ Gel|Unilever|490|100ml Tube|tube|#EAB308|#FEF9C3|sun|LAKME|New Arrival|4.8
+mss-190|7|Lakme Rose Powder Soft Pink Compact|Unilever|280|40g Jar|jar|#F43F5E|#FFE4E6|flower|LAKME|New Arrival|4.5
+mss-191|7|Garnier Vitamin C Brightening Serum|Garnier|590|30ml Bottle|pump|#EAB308|#FEF9C3|lemon|GARNIER|New Arrival|4.7
+mss-192|7|Garnier Micellar Cleansing Water Pink|Garnier|450|400ml Bottle|bottle|#EC4899|#FCE7F3|drop|GARNIER|Standard|4.9
+mss-193|7|Garnier Light Complete Lemon Face Wash|Garnier|260|100ml Tube|tube|#CA8A04|#FEF08A|lemon|GARNIER|Standard|4.6
+mss-194|7|Garnier Men Turbo Bright Charcoal Wash|Garnier|280|100g Tube|tube|#334155|#E2E8F0|bolt|GARNIER MEN|Standard|4.8
+mss-195|7|L’Oreal Paris Glycolic Bright Night Cream|L'Oreal|890|50ml Jar|jar|#EC4899|#FCE7F3|sparkle|L'OREAL|Standard|4.5
+mss-196|7|L’Oreal Paris Revitalift Hyaluronic Acid Serum|L'Oreal|950|30ml Bottle|pump|#7C3AED|#EDE9FE|drop|L'OREAL|Standard|4.7
+mss-197|7|L’Oreal Paris Elvive Extraordinary Oil|L'Oreal|780|100ml Bottle|pump|#D97706|#FEF3C7|oil|L'OREAL|Standard|4.9
+mss-198|7|L’Oreal Paris True Match Liquid Foundation|L'Oreal|1150|30ml Bottle|pump|#B45309|#FDE68A|sparkle|L'OREAL|Standard|4.6
+mss-199|7|Nivea Soft Light Moisturizing Cream|Nivea|340|200ml Jar|jar|#2563EB|#EFF6FF|drop|NIVEA|Standard|4.8
+mss-200|7|Nivea Creme Blue Tin Classic|Nivea|260|150ml Can|tin_can|#1E3A8A|#DBEAFE|drop|NIVEA|Standard|4.5
+mss-201|7|Nivea Lip Care Strawberry Shine|Nivea|220|4.8g Tube|tube|#E11D48|#FFE4E6|heart|NIVEA|Standard|4.7
+mss-202|7|Nivea Body Milk Nourishing Lotion|Nivea|460|400ml Bottle|bottle|#1E40AF|#DBEAFE|milk|NIVEA|Standard|4.9
+mss-203|7|Himalaya Purifying Neem Face Wash|Himalaya|235|150ml Tube|tube|#16A34A|#DCFCE7|leaf|Himalaya|Standard|4.6
+mss-204|7|Himalaya Cocoa Butter Intensive Lip Balm|Himalaya|135|10g Tube|tube|#78350F|#FEF3C7|drop|Himalaya|Standard|4.8
+mss-205|7|Himalaya Almond & Rose Soap Pack|Himalaya|180|3x100g Box|soap_bar|#EC4899|#FCE7F3|flower|Himalaya|Standard|4.5
+mss-206|7|Marico Parachute SkinPure Aloe Vera Gel|Marico|240|150ml Jar|jar|#16A34A|#DCFCE7|leaf|SkinPure|Standard|4.7
+mss-207|7|Marico Bio-Oil Skincare Scar & Stretch Oil|Marico|690|60ml Bottle|bottle|#EA580C|#FFEDD5|drop|Bio-Oil|Standard|4.9
+mss-208|7|Square Meril Milk & Rose Lip Gel|Square|60|15g Jar|jar|#F43F5E|#FFE4E6|flower|Meril|Standard|4.6
+mss-209|8|Lux Velvet Touch Jasmine & Almond Soap|Unilever|65|150g Bar|soap_bar|#DB2777|#FCE7F3|flower|LUX|Featured|4.8
+mss-210|8|Lifebuoy Total 10 Germ Protection Soap|Unilever|58|150g Bar|soap_bar|#DC2626|#FEE2E2|shield|Lifebuoy|Featured|4.5
+mss-211|8|Lifebuoy Handwash Total 10 Refill|Unilever|185|750ml Pouch|pouch|#DC2626|#FEE2E2|shield|Lifebuoy|Featured|4.7
+mss-212|8|Dove Cream Beauty Bathing Bar|Unilever|115|100g Bar|soap_bar|#0284C7|#F0F9FF|dove|Dove|Best Selling|4.9
+mss-213|8|Dove Intense Repair Shampoo|Unilever|420|340ml Bottle|pump|#1D4ED8|#EFF6FF|dove|Dove|Best Selling|4.6
+mss-214|8|Sunsilk Black Shine Shampoo|Unilever|360|340ml Bottle|bottle|#18181B|#E4E4E7|wave|sunsilk|Best Selling|4.8
+mss-215|8|Sunsilk Thick & Long Pink Shampoo|Unilever|360|340ml Bottle|bottle|#DB2777|#FCE7F3|wave|sunsilk|New Arrival|4.5
+mss-216|8|Clear Complete Active Care Anti-Dandruff|Unilever|395|330ml Bottle|bottle|#0284C7|#E0F2FE|shield|CLEAR|New Arrival|4.7
+mss-217|8|Tresemme Keratin Smooth Shampoo|Unilever|690|580ml Bottle|pump|#991B1B|#18181B|sparkle|TRESemme|New Arrival|4.9
+mss-218|8|Closeup Everfresh Red Hot Gel Toothpaste|Unilever|135|150g Tube|tube|#DC2626|#FEE2E2|sparkle|closeup|Standard|4.6
+mss-219|8|Pepsodent Germicheck Toothpaste Value Pack|Unilever|145|200g Tube|tube|#2563EB|#DBEAFE|shield|Pepsodent|Standard|4.8
+mss-220|8|Axe Dark Temptation Body Spray|Unilever|385|150ml Spray|spray|#18181B|#78350F|bolt|AXE|Standard|4.5
+mss-221|8|Rexona Men Ice Cool Roll-On|Unilever|235|50ml Bottle|bottle|#0284C7|#E0F2FE|drop|Rexona|Standard|4.7
+mss-222|8|Reckitt Dettol Original Antiseptic Soap|Reckitt|65|125g Bar|soap_bar|#15803D|#DCFCE7|shield|Dettol|Standard|4.9
+mss-223|8|Reckitt Dettol Skincare Handwash Pump|Reckitt|145|200ml Pump|pump|#EC4899|#FCE7F3|shield|Dettol|Standard|4.6
+mss-224|8|Reckitt Dettol Cool Menthol Body Wash|Reckitt|320|250ml Bottle|bottle|#0D9488|#CCFBF1|shield|Dettol|Standard|4.8
+mss-225|8|Reckitt Veet Silk & Fresh Hair Removal Cream|Reckitt|280|100g Tube|tube|#EC4899|#FCE7F3|flower|Veet|Standard|4.5
+mss-226|8|Marico Parachute Advansed Coconut Hair Oil|Marico|210|300ml Bottle|bottle|#0284C7|#E0F2FE|drop|Parachute|Standard|4.7
+mss-227|8|Marico Parachute Beliphool Light Hair Oil|Marico|195|200ml Bottle|bottle|#16A34A|#DCFCE7|flower|Beliphool|Standard|4.9
+mss-228|8|Marico Studio X Men Hair Gel Strong Hold|Marico|180|150g Jar|jar|#18181B|#94A3B8|bolt|Studio X|Standard|4.6
+mss-229|8|Marico Set Wet Cool Hold Hair Wax|Marico|210|75g Jar|jar|#0EA5E9|#E0F2FE|wave|Set Wet|Standard|4.8
+mss-230|8|Square Sepnil Hand Sanitizer Gel|Square|110|200ml Pump|pump|#059669|#D1FAE5|shield|Sepnil|Standard|4.5
+mss-231|8|Square Senora Confidence Sanitary Pad 16s|Square|165|16 Pads Box|box|#7C3AED|#EDE9FE|flower|Senora|Standard|4.7
+mss-232|8|ACI Savlon Antiseptic Liquid|ACI|190|500ml Bottle|bottle|#EA580C|#FFEDD5|shield|Savlon|Standard|4.9
+mss-233|8|ACI Freedom Ultra Sanitary Napkin|ACI|155|14 Pads Box|box|#DB2777|#FCE7F3|flower|Freedom|Standard|4.6
+mss-234|8|Nivea Men Deep Impact Deodorant Spray|Nivea|395|150ml Spray|spray|#1E3A8A|#DBEAFE|bolt|NIVEA MEN|Standard|4.8
+mss-235|9|Johnson & Johnson Baby Lotion Pink Bottle|Johnson & Johnson|440|300ml Bottle|pump|#EC4899|#FCE7F3|heart|Johnson's|Featured|4.5
+mss-236|9|Johnson & Johnson Top-to-Toe Baby Wash|Johnson & Johnson|480|300ml Pump|pump|#EAB308|#FEF9C3|drop|Johnson's|Featured|4.7
+mss-237|9|Johnson & Johnson Pure Baby Powder|Johnson & Johnson|290|200g Bottle|bottle|#0EA5E9|#F0F9FF|cloud|Johnson's|Featured|4.9
+mss-238|9|Johnson & Johnson No More Tears Shampoo|Johnson & Johnson|420|300ml Bottle|bottle|#CA8A04|#FEF08A|drop|Johnson's|Best Selling|4.6
+mss-239|9|Johnson & Johnson Baby Massage Oil|Johnson & Johnson|390|200ml Bottle|bottle|#EC4899|#FCE7F3|heart|Johnson's|Best Selling|4.8
+mss-240|9|Johnson & Johnson Extra Sensitive Wipes|Johnson & Johnson|295|72 Wipes Pack|pouch|#0284C7|#E0F2FE|cloud|Johnson's|Best Selling|4.5
+mss-241|9|Pampers Active Baby Pants Medium 48s|Pampers|1290|48 Diapers Bag|diaper_pack|#0D9488|#CCFBF1|heart|Pampers|New Arrival|4.7
+mss-242|9|Pampers Active Baby Pants Large 42s|Pampers|1320|42 Diapers Bag|diaper_pack|#059669|#D1FAE5|heart|Pampers|New Arrival|4.9
+mss-243|9|Pampers Premium Care Newborn S-44|Pampers|1350|44 Diapers Bag|diaper_pack|#0284C7|#E0F2FE|cloud|Pampers|New Arrival|4.6
+mss-244|9|Pampers Fresh Clean Baby Wipes|Pampers|310|80 Wipes Pack|pouch|#0D9488|#CCFBF1|drop|Pampers|Standard|4.8
+mss-245|9|Bashundhara Diapant Baby Diaper Large 36s|Bashundhara|890|36 Diapers Bag|diaper_pack|#2563EB|#DBEAFE|heart|Diapant|Standard|4.5
+mss-246|9|Bashundhara Diapant Extra Large 32s|Bashundhara|910|32 Diapers Bag|diaper_pack|#1D4ED8|#DBEAFE|star|Diapant|Standard|4.7
+mss-247|9|Bashundhara Baby Soft Wet Wipes 80s|Bashundhara|195|80 Wipes Pack|pouch|#0EA5E9|#E0F2FE|cloud|Bashundhara|Standard|4.9
+mss-248|9|ACI Twinkle Baby Diaper Pants Medium 40s|ACI|920|40 Diapers Bag|diaper_pack|#0F62FE|#DBEAFE|star|Twinkle|Standard|4.6
+mss-249|9|ACI Twinkle Baby Wipes Fragrance-Free|ACI|180|80 Wipes Pack|pouch|#0284C7|#E0F2FE|cloud|Twinkle|Standard|4.8
+mss-250|9|Nestle Cerelac Wheat Apple Stage 1|Nestle|430|350g Box|box|#0284C7|#FEF08A|bowl|CERELAC|Standard|4.5
+mss-251|9|Nestle Cerelac Rice & Mixed Vegetables|Nestle|450|350g Box|box|#16A34A|#FEF08A|bowl|CERELAC|Standard|4.7
+mss-252|9|Nestle Lactogen 1 Infant Formula Tin|Nestle|860|400g Can|tin_can|#0EA5E9|#E0F2FE|milk|LACTOGEN|Standard|4.9
+mss-253|9|Nestle NAN Pro 2 Follow-Up Formula|Nestle|1090|400g Can|tin_can|#1E40AF|#FDE68A|milk|NAN PRO|Standard|4.6
+mss-254|9|Himalaya Gentle Baby Bath Cleanser|Himalaya|380|200ml Bottle|pump|#16A34A|#DCFCE7|leaf|Himalaya Baby|Standard|4.8
+mss-255|9|Himalaya Diaper Rash Cream Almond|Himalaya|240|50g Tube|tube|#059669|#D1FAE5|heart|Himalaya Baby|Standard|4.5
+mss-256|9|Himalaya Baby Massage Olive Oil|Himalaya|340|200ml Bottle|bottle|#65A30D|#ECFCCB|oil|Himalaya Baby|Standard|4.7
+mss-257|9|Square Meril Baby Olive Oil Pure|Square|260|100ml Bottle|bottle|#16A34A|#FEF08A|oil|Meril Baby|Standard|4.9
+mss-258|9|Square Meril Baby Lotion Vitamin E|Square|220|200ml Bottle|bottle|#EC4899|#FCE7F3|heart|Meril Baby|Standard|4.6
+mss-259|9|Square Meril Baby Soap Chamomile|Square|85|75g Bar|soap_bar|#0EA5E9|#E0F2FE|flower|Meril Baby|Standard|4.8
+mss-260|9|RFL Cute Baby Feeding Bottle BPA Free|RFL|260|250ml Bottle|bottle|#EC4899|#FCE7F3|milk|RFL Cute|Standard|4.5
+mss-261|10|Bashundhara Facial Tissue Box 120x2 Ply|Bashundhara|95|120 Pulls Box|box|#DC2626|#FEE2E2|cloud|Bashundhara|Featured|4.7
+mss-262|10|Bashundhara Toilet Tissue White 4-Roll|Bashundhara|120|4 Rolls Pack|pouch|#0284C7|#E0F2FE|cloud|Bashundhara|Featured|4.9
+mss-263|10|Bashundhara Kitchen Towel 2-Roll Jumbo|Bashundhara|145|2 Rolls Pack|pouch|#16A34A|#DCFCE7|leaf|Bashundhara|Featured|4.6
+mss-264|10|Bashundhara Pocket Tissue 6-Pack|Bashundhara|65|6 Packs|pouch|#E11D48|#FFE4E6|cloud|Bashundhara|Best Selling|4.8
+mss-265|10|Bashundhara Paper Napkin 100s|Bashundhara|65|100 Sheets Pack|pouch|#B91C1C|#FEE2E2|cloud|Bashundhara|Best Selling|4.5
+mss-266|10|Fresh Soft Facial Tissue Box 150s|Fresh|105|150 Pulls Box|box|#008848|#D1FAE5|cloud|Fresh|Best Selling|4.7
+mss-267|10|Fresh Toilet Tissue Soft 4-Roll|Fresh|115|4 Rolls Pack|pouch|#059669|#ECFDF5|cloud|Fresh|New Arrival|4.9
+mss-268|10|Fresh Heavy Duty Kitchen Foil Roll|Fresh|190|30ft Box|box|#475569|#E2E8F0|sparkle|Fresh|New Arrival|4.6
+mss-269|10|Fresh Food Grade Cling Wrap|Fresh|155|30m Box|box|#0D9488|#CCFBF1|sparkle|Fresh|New Arrival|4.8
+mss-270|10|Good Knight Gold Flash Liquid Vaporizer|Good Knight|195|Machine + 45ml|box|#DC2626|#FACC15|bolt|Good Knight|Standard|4.5
+mss-271|10|Good Knight Gold Flash Refill Twin Pack|Good Knight|190|2x45ml Box|box|#B91C1C|#FDE047|bolt|Good Knight|Standard|4.7
+mss-272|10|Good Knight Power Activ+ Mosquito Coil|Good Knight|65|10 Coils Box|box|#7F1D1D|#FCA5A5|shield|Good Knight|Standard|4.9
+mss-273|10|ACI Aerosol Crawling & Flying Insect Killer|ACI|340|475ml Spray|spray|#DC2626|#FACC15|bolt|ACI Aerosol|Standard|4.6
+mss-274|10|ACI Black Fighter Mosquito Spray|ACI|320|400ml Spray|spray|#18181B|#EF4444|shield|Black Fighter|Standard|4.8
+mss-275|10|ACI Angelic Air Freshener Lavender|ACI|210|300ml Spray|spray|#7C3AED|#EDE9FE|flower|Angelic|Standard|4.5
+mss-276|10|ACI Angelic Gel Air Freshener Rose|ACI|165|180g Jar|jar|#EC4899|#FCE7F3|flower|Angelic|Standard|4.7
+mss-277|10|Reckitt Air Wick Morning Jasmine Spray|Reckitt|280|245ml Spray|spray|#0D9488|#CCFBF1|flower|Air Wick|Standard|4.9
+mss-278|10|Reckitt Mortein Power Booster Spray|Reckitt|360|425ml Spray|spray|#DC2626|#FDE047|bolt|Mortein|Standard|4.6
+mss-279|10|RFL Pedal Dustbin 12 Liter Grey|RFL|490|12L Bin|tin_can|#475569|#CBD5E1|home|RFL|Standard|4.8
+mss-280|10|RFL Heavy Duty Laundry Basket|RFL|420|35L Basket|box|#0284C7|#BAE6FD|home|RFL|Standard|4.5
+mss-281|10|RFL Plastic Cloth Hanger 12-Pack|RFL|260|12 Pcs Pack|box|#E11D48|#FECDD3|home|RFL|Standard|4.7
+mss-282|10|RFL Bathroom Bucket 20 Liter with Lid|RFL|340|20L Bucket|tin_can|#0D9488|#99F6E4|drop|RFL|Standard|4.9
+mss-283|10|RFL Heavy Duty Plastic Mug 1.5L|RFL|75|1.5L Mug|tin_can|#2563EB|#DBEAFE|drop|RFL|Standard|4.6
+mss-284|10|RFL Garbage Disposal Bags Roll 30s|RFL|135|30 Bags Roll|pouch|#18181B|#D4D4D8|home|RFL|Standard|4.8
+mss-285|10|Unilever Pureit Classic Water Filter Kit|Unilever|990|Germkill Kit|box|#0284C7|#E0F2FE|drop|Pureit|Standard|4.5
+mss-286|10|Square Finis Cockroach & Ant Chalk|Square|45|2 Sticks Box|box|#047857|#D1FAE5|shield|Finis|Standard|4.7
+mss-287|11|Surf Excel Easy Wash Detergent Powder|Unilever|215|1kg Pack|pouch|#0284C7|#FACC15|sparkle|Surf excel|Featured|4.9
+mss-288|11|Surf Excel Matic Top Load Liquid|Unilever|395|1L Bottle|bottle|#1D4ED8|#FACC15|drop|Surf excel|Featured|4.6
+mss-289|11|Wheel Clean & Fresh Lemon Detergent|Unilever|145|1kg Pack|pouch|#16A34A|#FDE047|lemon|Wheel|Featured|4.8
+mss-290|11|Rin Power White Detergent Powder|Unilever|175|1kg Pack|pouch|#2563EB|#E0F2FE|sparkle|Rin|Best Selling|4.5
+mss-291|11|Comfort Morning Fresh Fabric Conditioner|Unilever|290|800ml Bottle|bottle|#0EA5E9|#E0F2FE|flower|Comfort|Best Selling|4.7
+mss-292|11|Vim Dishwash Liquid Lemon Power|Unilever|165|500ml Bottle|bottle|#EAB308|#15803D|lemon|Vim|Best Selling|4.9
+mss-293|11|Vim Dishwash Bar Triple Action|Unilever|42|300g Bar|soap_bar|#CA8A04|#16A34A|lemon|Vim|New Arrival|4.6
+mss-294|11|Domex Thick Toilet Cleaner Original|Unilever|175|750ml Bottle|toilet_cleaner|#1E3A8A|#DBEAFE|shield|Domex|New Arrival|4.8
+mss-295|11|Reckitt Harpic Power Plus Toilet Cleaner|Reckitt|195|750ml Bottle|toilet_cleaner|#DC2626|#2563EB|shield|HARPIC|New Arrival|4.5
+mss-296|11|Reckitt Harpic Bathroom Cleaner Floral|Reckitt|210|500ml Bottle|toilet_cleaner|#EC4899|#FCE7F3|flower|HARPIC|Standard|4.7
+mss-297|11|Reckitt Lizol Disinfectant Floor Cleaner|Reckitt|295|1L Bottle|bottle|#16A34A|#FEF08A|shield|Lizol|Standard|4.9
+mss-298|11|Reckitt Dettol Surface Disinfectant Liquid|Reckitt|340|1L Bottle|bottle|#15803D|#DCFCE7|shield|Dettol|Standard|4.6
+mss-299|11|Reckitt Colin Glass & Shiny Surface Spray|Reckitt|185|500ml Spray|trigger_spray|#0EA5E9|#E0F2FE|sparkle|Colin|Standard|4.8
+mss-300|11|ACI Savlon Floor Cleaner Pine Fresh|ACI|245|1L Bottle|bottle|#059669|#D1FAE5|leaf|Savlon|Standard|4.5
+mss-301|11|ACI Clean Glass & Mirror Cleaner|ACI|160|500ml Spray|trigger_spray|#0284C7|#E0F2FE|sparkle|ACI Clean|Standard|4.7
+mss-302|11|ACI Shine Liquid Detergent|ACI|290|1L Bottle|bottle|#0F62FE|#DBEAFE|drop|ACI Shine|Standard|4.9
+mss-303|11|Square Chaka Super White Ball Soap|Square|38|130g Bar|soap_bar|#0284C7|#E0F2FE|sparkle|Chaka|Standard|4.6
+mss-304|11|Square Chaka Advanced Washing Powder|Square|155|1kg Pack|pouch|#1D4ED8|#FACC15|sparkle|Chaka|Standard|4.8
+mss-305|11|Square Sepnil Floor Disinfectant|Square|240|1L Bottle|bottle|#047857|#D1FAE5|shield|Sepnil|Standard|4.5
+mss-306|11|RFL Spin Mop & Bucket Set 360|RFL|1350|Full Set|cookware|#E11D48|#FECDD3|mop|RFL|Standard|4.7
+mss-307|11|RFL Long Handle Floor Broom|RFL|240|1 Pc|tube|#0D9488|#CCFBF1|home|RFL|Standard|4.9
+mss-308|11|RFL Rubber Bathroom Wiper Squeegee|RFL|185|1 Pc|tube|#2563EB|#DBEAFE|home|RFL|Standard|4.6
+mss-309|11|RFL Microfiber Dusting Cloth 3-Pack|RFL|190|3 Pcs Pack|pouch|#16A34A|#DCFCE7|sparkle|RFL|Standard|4.8
+mss-310|11|RFL Heavy Duty Scouring Pad 6-Pack|RFL|95|6 Pcs Pack|pouch|#CA8A04|#FEF9C3|sparkle|RFL|Standard|4.5
+mss-311|11|PRAN Power Dishwash Liquid Lime|PRAN|140|500ml Bottle|bottle|#65A30D|#ECFCCB|lemon|PRAN|Standard|4.7
+mss-312|11|Fresh Clean Toilet Brush with Holder|Fresh|195|1 Set|tin_can|#475569|#E2E8F0|home|Fresh|Standard|4.9
+mss-313|12|Kiam Non-Stick Fry Pan 24cm|Kiam|980|24cm Pan|cookware|#18181B|#94A3B8|frypan|KIAM|Featured|4.6
+mss-314|12|Kiam Hard Anodized Karai with Lid|Kiam|1450|26cm Pot|cookware|#334155|#CBD5E1|pot|KIAM|Featured|4.8
+mss-315|12|Kiam Pressure Cooker 5 Liter|Kiam|2450|5L Cooker|cookware|#64748B|#E2E8F0|cooker|KIAM|Featured|4.5
+mss-316|12|Kiam Stainless Steel Saucepan 18cm|Kiam|820|18cm Pan|cookware|#475569|#E2E8F0|frypan|KIAM|Best Selling|4.7
+mss-317|12|Kiam Non-Stick Tawa Flat Roti Pan|Kiam|790|26cm Tawa|cookware|#1E293B|#94A3B8|frypan|KIAM|Best Selling|4.9
+mss-318|12|RFL Airtight Food Storage Container 4-Set|RFL|520|4 Pcs Set|box|#0284C7|#E0F2FE|home|RFL|Best Selling|4.6
+mss-319|12|RFL Spice Rack 6-Jar Set|RFL|460|6 Jars Set|jar|#E11D48|#FFE4E6|spice|RFL|New Arrival|4.8
+mss-320|12|RFL Heavy Duty Cutting Board|RFL|260|Medium Board|box|#16A34A|#DCFCE7|leaf|RFL|New Arrival|4.5
+mss-321|12|RFL Stainless Steel Kitchen Knife Set 3pc|RFL|380|3 Pcs Set|box|#334155|#E2E8F0|sparkle|RFL|New Arrival|4.7
+mss-322|12|RFL Silicone Cooking Spatula & Brush|RFL|195|2 Pcs Set|tube|#EA580C|#FED7AA|home|RFL|Standard|4.9
+mss-323|12|RFL Insulated Hot Pot Casserole 2.5L|RFL|790|2.5L Pot|cookware|#B91C1C|#FECACA|pot|RFL|Standard|4.6
+mss-324|12|RFL Plastic Vegetable Strainer Basket|RFL|165|1 Pc|box|#0D9488|#CCFBF1|home|RFL|Standard|4.8
+mss-325|12|RFL Dinner Plate Melamine 6-Piece Set|RFL|840|6 Plates|box|#059669|#D1FAE5|bowl|RFL|Standard|4.5
+mss-326|12|RFL Crystal Water Jug 2 Liter|RFL|240|2L Jug|bottle|#0EA5E9|#E0F2FE|drop|RFL|Standard|4.7
+mss-327|12|RFL Oil Dispenser Bottle 1000ml|RFL|180|1L Bottle|bottle|#CA8A04|#FEF08A|oil|RFL|Standard|4.9
+mss-328|12|RFL Vacuum Insulated Flask 1 Liter|RFL|950|1L Flask|bottle|#475569|#E2E8F0|tea|RFL|Standard|4.6
+mss-329|12|Miyako Electric Kettle 1.8 Liter|Miyako|1290|1.8L Kettle|cookware|#334155|#E2E8F0|kettle|MIYAKO|Standard|4.8
+mss-330|12|Miyako Multi-Purpose Mixer Grinder 750W|Miyako|3650|3-Jar Set|cookware|#1E293B|#94A3B8|blender|MIYAKO|Standard|4.5
+mss-331|12|Miyako Electric Rice Cooker 2.8L|Miyako|2890|2.8L Cooker|cookware|#475569|#F1F5F9|pot|MIYAKO|Standard|4.7
+mss-332|12|Miyako Hand Blender Stainless Steel|Miyako|1490|1 Pc|tube|#0F172A|#CBD5E1|bolt|MIYAKO|Standard|4.9
+mss-333|12|Walton Electric Kettle Rapid Boil 1.5L|Walton|1350|1.5L Kettle|cookware|#0284C7|#E0F2FE|kettle|WALTON|Standard|4.6
+mss-334|12|Walton Rice Cooker 2.2 Liter|Walton|2750|2.2L Cooker|cookware|#0369A1|#BAE6FD|pot|WALTON|Standard|4.8
+mss-335|12|Walton Blender & Juicer 2-in-1|Walton|3150|2-Jar Set|cookware|#0C4A6E|#E0F2FE|blender|WALTON|Standard|4.5
+mss-336|12|Bashundhara Aluminum Foil Baking Tray 5s|Bashundhara|210|5 Pcs Pack|box|#64748B|#F1F5F9|sparkle|Bashundhara|Standard|4.7
+mss-337|12|Fresh Parchment Baking Paper Roll|Fresh|175|10m Box|box|#D97706|#FEF3C7|cake|Fresh|Standard|4.9
+mss-338|12|Kiam Tea Strainer Stainless Steel|Kiam|120|1 Pc|tube|#475569|#E2E8F0|tea|KIAM|Standard|4.6
+mss-339|13|Matador Hi-School Ballpoint Pen 12-Pack|Matador|72|12 Pens Box|stationery|#2563EB|#DBEAFE|pens|MATADOR|Featured|4.8
+mss-340|13|Matador All-Time Ballpoint Pen 10-Pack|Matador|60|10 Pens Box|stationery|#DC2626|#FEE2E2|pens|MATADOR|Featured|4.5
+mss-341|13|Matador Pinpoint Gel Pen Black 12s|Matador|140|12 Pens Box|stationery|#18181B|#E4E4E7|pens|MATADOR|Featured|4.7
+mss-342|13|Matador Orbit Permanent Marker 6-Pack|Matador|180|6 Markers Box|stationery|#0F172A|#CBD5E1|pens|MATADOR|Best Selling|4.9
+mss-343|13|Matador Whiteboard Marker Assorted 4s|Matador|140|4 Markers Pack|stationery|#0284C7|#E0F2FE|pens|MATADOR|Best Selling|4.6
+mss-344|13|Matador Highlighters Pastel 4-Pack|Matador|160|4 Pcs Pack|stationery|#EAB308|#FEF9C3|pens|MATADOR|Best Selling|4.8
+mss-345|13|Matador Geometry Box Precision Metal|Matador|195|1 Set Box|box|#EA580C|#FFEDD5|star|MATADOR|New Arrival|4.5
+mss-346|13|Matador Rubber Eraser Dust-Free 10-Pack|Matador|90|10 Pcs Box|box|#0D9488|#CCFBF1|sparkle|MATADOR|New Arrival|4.7
+mss-347|13|Matador Wooden 2B Pencil 12-Pack|Matador|145|12 Pencils Box|stationery|#D97706|#FEF3C7|pens|MATADOR|New Arrival|4.9
+mss-348|13|Matador Stapler No.10 Compact Metal|Matador|165|1 Pc Box|box|#334155|#E2E8F0|home|MATADOR|Standard|4.6
+mss-349|13|Matador Glue Stick 25g Pack of 2|Matador|95|2 Pcs Pack|tube|#EA580C|#FFEDD5|drop|MATADOR|Standard|4.8
+mss-350|13|Matador Transparent Tape 1-Inch 6-Roll|Matador|150|6 Rolls Pack|tin_can|#64748B|#F1F5F9|sparkle|MATADOR|Standard|4.5
+mss-351|13|Bashundhara A4 Printing Paper 80 GSM|Bashundhara|540|500 Sheets Ream|box|#B91C1C|#FEE2E2|paper|Bashundhara|Standard|4.7
+mss-352|13|Bashundhara A4 Paper 70 GSM Office Pack|Bashundhara|475|500 Sheets Ream|box|#DC2626|#FECACA|paper|Bashundhara|Standard|4.9
+mss-353|13|Bashundhara Khata Exercise Notebook 160pg|Bashundhara|75|1 Notebook|stationery|#0284C7|#E0F2FE|notebook|Bashundhara|Standard|4.6
+mss-354|13|Bashundhara Hardbound Register Book 300pg|Bashundhara|220|1 Register|stationery|#7F1D1D|#FEE2E2|notebook|Bashundhara|Standard|4.8
+mss-355|13|Bashundhara Sticky Notes Yellow 3x3 4-Pad|Bashundhara|120|400 Sheets|box|#EAB308|#FEF9C3|paper|Bashundhara|Standard|4.5
+mss-356|13|Faber-Castell Colour Pencils 24 Shades|Faber-Castell|420|24 Pencils Box|stationery|#16A34A|#DCFCE7|pens|Faber-Castell|Standard|4.7
+mss-357|13|Faber-Castell Oil Pastels 25 Shades|Faber-Castell|290|25 Crayons Box|stationery|#059669|#D1FAE5|pens|Faber-Castell|Standard|4.9
+mss-358|13|Faber-Castell Tri-Grip Graphite Pencil 12s|Faber-Castell|190|12 Pencils Box|stationery|#15803D|#DCFCE7|pens|Faber-Castell|Standard|4.6
+mss-359|13|Faber-Castell Correction Pen Metal Tip|Faber-Castell|75|7ml Pen|tube|#166534|#DCFCE7|sparkle|Faber-Castell|Standard|4.8
+mss-360|13|Faber-Castell Fine Liner 0.4mm Set of 6|Faber-Castell|490|6 Pens Pack|stationery|#14532D|#BBF7D0|pens|Faber-Castell|Standard|4.5
+mss-361|13|RFL Clear File Document Folder 12-Pack|RFL|260|12 Folders|box|#0284C7|#E0F2FE|paper|RFL|Standard|4.7
+mss-362|13|RFL Plastic Scale Ruler 30cm 5-Pack|RFL|95|5 Pcs Pack|stationery|#0EA5E9|#E0F2FE|pens|RFL|Standard|4.9
+mss-363|13|RFL Exam Clipboard Transparent Heavy|RFL|145|1 Board|stationery|#475569|#E2E8F0|notebook|RFL|Standard|4.6
+mss-364|13|Walton Scientific Calculator FX-991 Style|Walton|980|1 Unit Box|tech_gadget|#0F172A|#CBD5E1|calculator|WALTON|Standard|4.8
+mss-365|14|Anker PowerPort III 20W USB-C Fast Charger|Anker|1250|20W Adapter|tech_gadget|#0F172A|#E2E8F0|charger|ANKER|Featured|4.5
+mss-366|14|Anker PowerLine III USB-C to USB-C Cable|Anker|690|1.8m Cable|tech_gadget|#1E293B|#94A3B8|cable|ANKER|Featured|4.7
+mss-367|14|Anker Soundcore R50i Wireless Earbuds|Anker|2190|TWS Earbuds|tech_gadget|#0284C7|#E0F2FE|earbuds|soundcore|Featured|4.9
+mss-368|14|Anker PowerCore 10000mAh Power Bank|Anker|2450|10000mAh|tech_gadget|#18181B|#38BDF8|powerbank|ANKER|Best Selling|4.6
+mss-369|14|Anker 312 25W Super Fast Wall Charger|Anker|1490|25W Adapter|tech_gadget|#334155|#E2E8F0|charger|ANKER|Best Selling|4.8
+mss-370|14|Baseus 30W Dual Port Car Charger|Baseus|950|30W Car Plug|tech_gadget|#27272A|#FACC15|charger|Baseus|Best Selling|4.5
+mss-371|14|Baseus Cafule Braided Type-C Cable 2m|Baseus|450|2m Cable|tech_gadget|#DC2626|#18181B|cable|Baseus|New Arrival|4.7
+mss-372|14|Baseus Bowie WM02 True Wireless Earbuds|Baseus|1950|TWS Earbuds|tech_gadget|#3F3F46|#F4F4F5|earbuds|Baseus|New Arrival|4.9
+mss-373|14|Baseus Bipow 20000mAh Digital Power Bank|Baseus|2690|20000mAh|tech_gadget|#18181B|#A1A1AA|powerbank|Baseus|New Arrival|4.6
+mss-374|14|Baseus Magnetic Foldable Desk Phone Stand|Baseus|680|Aluminum Stand|tech_gadget|#52525B|#E4E4E7|stand|Baseus|Standard|4.8
+mss-375|14|Baseus 4-in-1 USB 3.0 Hub Adapter|Baseus|890|4-Port Hub|tech_gadget|#3F3F46|#D4D4D8|cable|Baseus|Standard|4.5
+mss-376|14|Walton 12W LED Daylight Bulb 3-Pack|Walton|540|3 Bulbs Box|tech_gadget|#0284C7|#FEF08A|bulb|WALTON|Standard|4.7
+mss-377|14|Walton 15W Emergency Rechargeable LED Bulb|Walton|490|1 Bulb Box|tech_gadget|#0369A1|#FEF9C3|bulb|WALTON|Standard|4.9
+mss-378|14|Walton 4-Socket Extension Power Strip 3m|Walton|690|4-Port Strip|tech_gadget|#0C4A6E|#E0F2FE|strip|WALTON|Standard|4.6
+mss-379|14|Walton AA Alkaline Batteries 4-Pack|Walton|160|4 Cells Pack|pouch|#0284C7|#FACC15|bolt|WALTON|Standard|4.8
+mss-380|14|Walton AAA Alkaline Batteries 4-Pack|Walton|150|4 Cells Pack|pouch|#0EA5E9|#FDE047|bolt|WALTON|Standard|4.5
+mss-381|14|Walton Wired Optical Mouse Silent Click|Walton|390|USB Mouse|tech_gadget|#1E293B|#38BDF8|mouse|WALTON|Standard|4.7
+mss-382|14|Walton Stereo Wired Earphone with Mic|Walton|350|3.5mm Audio|tech_gadget|#0F172A|#94A3B8|cable|WALTON|Standard|4.9
+mss-383|14|Walton Mini USB Rechargeable Desk Fan|Walton|990|Portable Fan|tech_gadget|#0284C7|#BAE6FD|fan|WALTON|Standard|4.6
+mss-384|14|RFL Multi-Plug 3-Pin Surge Protector|RFL|320|1 Adapter|tech_gadget|#E11D48|#FFE4E6|strip|RFL|Standard|4.8
+mss-385|14|RFL 5-Yard Heavy Extension Cord Reel|RFL|780|5 Yard Reel|tech_gadget|#B91C1C|#FECACA|strip|RFL|Standard|4.5
+mss-386|14|RFL 18W LED Tube Light 4-Feet|RFL|420|18W Tube|tech_gadget|#0284C7|#FEF9C3|bulb|RFL|Standard|4.7
+mss-387|14|Miyako Rechargeable Mosquito Bat Racket|Miyako|490|1 Unit|tech_gadget|#DC2626|#FEE2E2|bolt|MIYAKO|Standard|4.9
+mss-388|14|Miyako LED Emergency Torch Light|Miyako|550|Rechargeable|tech_gadget|#1E293B|#FEF08A|bulb|MIYAKO|Standard|4.6
+mss-389|14|Anker USB-C to Lightning Braided Cable|Anker|1150|1m Cable|tech_gadget|#0F172A|#E2E8F0|cable|ANKER|Standard|4.8
+mss-390|14|Baseus OTG USB-C to USB-A Adapter|Baseus|290|Mini Adapter|tech_gadget|#3F3F46|#E4E4E7|charger|Baseus|Standard|4.5
+mss-391|15|Whiskas Adult Ocean Fish Dry Cat Food|Whiskas|690|1.2kg Pack|pet_bag|#7E22CE|#F3E8FF|cat|whiskas|Featured|4.7
+mss-392|15|Whiskas Kitten Ocean Fish & Milk|Whiskas|650|1.1kg Pack|pet_bag|#9333EA|#FAF5FF|cat|whiskas|Featured|4.9
+mss-393|15|Whiskas Tuna Adult Wet Cat Food Pouch|Whiskas|85|80g Pouch|pouch|#6B21A8|#E9D5FF|cat|whiskas|Featured|4.6
+mss-394|15|Whiskas Mackerel Wet Cat Food 6-Pack|Whiskas|480|6x80g Box|box|#7E22CE|#F3E8FF|cat|whiskas|Best Selling|4.8
+mss-395|15|Whiskas Chicken in Gravy Kitten Pouch|Whiskas|85|80g Pouch|pouch|#A855F7|#F3E8FF|cat|whiskas|Best Selling|4.5
+mss-396|15|Whiskas Temptations Salmon Cat Treats|Whiskas|240|75g Pouch|pouch|#C026D3|#FAE8FF|cat|Temptations|Best Selling|4.7
+mss-397|15|Me-O Adult Tuna Dry Cat Food|Me-O|620|1.2kg Pack|pet_bag|#0284C7|#E0F2FE|cat|Me-O|New Arrival|4.9
+mss-398|15|Me-O Persian Anti-Hairball Cat Food|Me-O|680|1.1kg Pack|pet_bag|#0369A1|#BAE6FD|cat|Me-O|New Arrival|4.6
+mss-399|15|Me-O Kitten Ocean Fish Formula|Me-O|590|1.1kg Pack|pet_bag|#0EA5E9|#E0F2FE|cat|Me-O|New Arrival|4.8
+mss-400|15|Me-O Creamy Cat Treats Salmon 4-Stick|Me-O|195|60g Pack|pouch|#EC4899|#FCE7F3|cat|Me-O|Standard|4.5
+mss-401|15|Me-O Sardine in Jelly Canned Cat Food|Me-O|185|400g Can|tin_can|#0284C7|#BAE6FD|cat|Me-O|Standard|4.7
+mss-402|15|Me-O Bentonite Clumping Cat Litter Lemon|Me-O|540|5L Bag|pet_bag|#CA8A04|#FEF9C3|lemon|Me-O|Standard|4.9
+mss-403|15|Pedigree Adult Chicken & Vegetables|Pedigree|790|1.5kg Pack|pet_bag|#CA8A04|#FEF08A|dog|Pedigree|Standard|4.6
+mss-404|15|Pedigree Puppy Milk & Chicken Formula|Pedigree|760|1.2kg Pack|pet_bag|#EAB308|#FEF9C3|dog|Pedigree|Standard|4.8
+mss-405|15|Pedigree Adult Chicken & Liver Chunks|Pedigree|110|130g Pouch|pouch|#B45309|#FDE68A|dog|Pedigree|Standard|4.5
+mss-406|15|Pedigree Dentastix Medium Dog Oral Care|Pedigree|340|180g Pack|pouch|#16A34A|#DCFCE7|dog|Dentastix|Standard|4.7
+mss-407|15|Pedigree Meat Jerky Smoky Beef Treats|Pedigree|260|80g Pouch|pouch|#DC2626|#FEE2E2|dog|Pedigree|Standard|4.9
+mss-408|15|Mars Sheba Rich Tuna & Pumpkin Cat Food|Mars|120|70g Pouch|pouch|#18181B|#FBBF24|cat|SHEBA|Standard|4.6
+mss-409|15|Mars Cesar Classic Lamb Dog Tray|Mars|190|100g Box|box|#B91C1C|#FDE68A|dog|Cesar|Standard|4.8
+mss-410|15|Himalaya Erina-EP Anti-Tick Pet Shampoo|Himalaya|420|200ml Bottle|bottle|#16A34A|#DCFCE7|paw|Himalaya|Standard|4.5
+mss-411|15|Himalaya FurGlow Skin & Coat Supplement|Himalaya|490|200ml Bottle|bottle|#15803D|#BBF7D0|paw|Himalaya|Standard|4.7
+mss-412|15|RFL Non-Slip Dual Pet Feeding Bowl|RFL|260|Twin Bowl|box|#0284C7|#E0F2FE|paw|RFL Pets|Standard|4.9
+mss-413|15|RFL Pet Litter Scoop & Tray Set|RFL|490|1 Tray Set|box|#0D9488|#CCFBF1|paw|RFL Pets|Standard|4.6
+mss-414|15|RFL Adjustable Nylon Pet Collar & Leash|RFL|290|1 Set|pouch|#DC2626|#FEE2E2|paw|RFL Pets|Standard|4.8
+mss-415|15|RFL Pet Grooming Deshedding Brush|RFL|240|1 Brush|tube|#E11D48|#FFE4E6|paw|RFL Pets|Standard|4.5
+mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C3AED|#EDE9FE|flower|Me-O|Standard|4.7
+  </script>
+
+  <script>
+    const CATEGORIES = ["Grocery & Daily Needs","Rice, Flour & Pulses","Oil & Spices","Snacks & Biscuits","Chocolate & Candy","Beverages & Juices","Dairy & Frozen Food","Cosmetics & Beauty","Personal Care","Baby Care","Household Products","Cleaning Products","Kitchen Essentials","Stationery","Electronics & Accessories","Pet Care"];
+    const ZONES = [
+      { id: 'madaripur-town', label: 'Madaripur Town (Sadar)', fee: 40, freeAt: 2000, eta: 'Same-day (2–4 hrs)' },
+      { id: 'madaripur-upazila', label: 'Madaripur District Upazilas', fee: 80, eta: 'Next-day delivery' },
+      { id: 'nationwide', label: 'Outside Madaripur (All Bangladesh)', fee: 130, eta: '2–3 business days' }
+    ];
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function fmtBDT(n) { return '৳ ' + Number(n).toLocaleString('en-US'); }
+
+    function splitLines(text, max) {
+      const words = text.split(' '), out = [];
+      let cur = '';
+      for (const w of words) {
+        if ((cur + ' ' + w).trim().length <= max) cur = (cur + ' ' + w).trim();
+        else { if (cur) out.push(cur); cur = w; }
+      }
+      if (cur) out.push(cur);
+      return out.slice(0, 2);
+    }
+
+    function motifSvg(m, x, y, c1, c2) {
+      if (m === 'oil') return '<g transform="translate('+x+','+y+')"><circle cx="0" cy="0" r="19" fill="'+c2+'" opacity="0.24"/><path d="M0 -13 C7 -4 10 2 10 7 A10 10 0 1 1 -10 7 C-10 2 -7 -4 0 -13 Z" fill="#F59E0B" stroke="#92400E" stroke-width="1.2"/></g>';
+      if (m === 'rice' || m === 'wheat') return '<g transform="translate('+x+','+y+')"><ellipse cx="0" cy="2" rx="21" ry="14" fill="#FEF3C7"/><ellipse cx="-7" cy="2" rx="4" ry="2" fill="#D97706"/><ellipse cx="2" cy="-2" rx="4" ry="2" fill="#B45309"/><ellipse cx="7" cy="4" rx="4" ry="2" fill="#D97706"/></g>';
+      if (m === 'chili') return '<g transform="translate('+x+','+y+')"><circle cx="0" cy="0" r="18" fill="#FEE2E2"/><path d="M-9 -5 C-4 -9 10 -2 11 9 C3 11 -9 4 -9 -5 Z" fill="#DC2626"/></g>';
+      if (m === 'choco') return '<g transform="translate('+x+','+y+')"><rect x="-17" y="-11" width="34" height="22" rx="4" fill="#451A03"/><rect x="-13" y="-7" width="11" height="6" rx="1" fill="#78350F"/><rect x="2" y="-7" width="11" height="6" rx="1" fill="#78350F"/><rect x="-13" y="2" width="11" height="6" rx="1" fill="#78350F"/><rect x="2" y="2" width="11" height="6" rx="1" fill="#78350F"/></g>';
+      if (m === 'shield') return '<g transform="translate('+x+','+y+')"><path d="M0 -15 L14 -9 V2 C14 10 7 15 0 18 C-7 15 -14 10 -14 2 V-9 Z" fill="'+c1+'" stroke="#FFF" stroke-width="1.5"/><path d="M-5 0 H5 M0 -5 V5" stroke="#FFF" stroke-width="2.4" stroke-linecap="round"/></g>';
+      if (m === 'dove') return '<g transform="translate('+x+','+y+')"><path d="M-15 2 C-9 -11 4 -11 15 -4 C7 0 6 9 -6 9 C-11 9 -14 6 -15 2 Z" fill="#D97706"/></g>';
+      if (m === 'cat') return '<g transform="translate('+x+','+y+')"><circle cx="0" cy="4" r="13" fill="#1E293B"/><polygon points="-12,-3 -8,-15 -2,-6" fill="#1E293B"/><polygon points="12,-3 8,-15 2,-6" fill="#1E293B"/><circle cx="-4" cy="2" r="2" fill="#FDE047"/><circle cx="4" cy="2" r="2" fill="#FDE047"/></g>';
+      if (m === 'dog' || m === 'paw') return '<g transform="translate('+x+','+y+')"><circle cx="0" cy="5" r="7" fill="'+c1+'"/><circle cx="-9" cy="-3" r="3" fill="'+c1+'"/><circle cx="-3" cy="-7" r="3" fill="'+c1+'"/><circle cx="3" cy="-7" r="3" fill="'+c1+'"/><circle cx="9" cy="-3" r="3" fill="'+c1+'"/></g>';
+      if (m === 'lemon' || m === 'orange' || m === 'mango') {
+        const fc = m === 'lemon' ? '#FACC15' : m === 'orange' ? '#F97316' : '#F59E0B';
+        return '<g transform="translate('+x+','+y+')"><circle cx="0" cy="2" r="14" fill="'+fc+'"/><path d="M0 -12 C5 -18 12 -15 10 -9 Z" fill="#16A34A"/></g>';
+      }
+      if (m === 'tea') return '<g transform="translate('+x+','+y+')"><path d="M-13 -4 H13 V6 C13 12 7 16 0 16 C-7 16 -13 12 -13 6 Z" fill="#FFF" stroke="'+c1+'" stroke-width="1.8"/><path d="M13 -1 C18 -1 18 7 13 7" stroke="'+c1+'" stroke-width="1.8" fill="none"/></g>';
+      if (m === 'milk' || m === 'drop') return '<g transform="translate('+x+','+y+')"><path d="M0 -14 C8 -3 11 3 11 8 A11 11 0 1 1 -11 8 C-11 3 -8 -3 0 -14 Z" fill="#FFF" stroke="'+c1+'" stroke-width="1.5"/></g>';
+      return '<g transform="translate('+x+','+y+')"><circle cx="0" cy="0" r="14" fill="'+c1+'" opacity="0.16"/><path d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3 Z" fill="'+c1+'"/></g>';
+    }
+
+    function sealSvg(logo, x, y, c1) {
+      const txt = esc(logo);
+      const w = Math.min(130, Math.max(76, txt.length * 8.5 + 22));
+      const rx = (logo === 'PRAN' || logo === 'Coca-Cola') ? 14 : 6;
+      return '<g transform="translate('+x+','+y+')"><rect x="'+(-w/2)+'" y="-14" width="'+w+'" height="28" rx="'+rx+'" fill="'+c1+'" stroke="#FFF" stroke-width="1.6"/><text x="0" y="5" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="12.5" font-weight="800" fill="#FFF">'+txt+'</text></g>';
+    }
+
+    function buildProductDataUrl(p) {
+      const id = p.id, c1 = p.c1, c2 = p.c2, sh = p.shape, m = p.motif, logo = p.subLogo;
+      const lines = splitLines(p.name, 19);
+      const tSvg = (cx, by, col, sz) => lines.map((l, i) => '<text x="'+cx+'" y="'+(by+i*14)+'" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="'+sz+'" font-weight="700" fill="'+col+'">'+esc(l)+'</text>').join('');
+      let art = '';
+      if (sh === 'oil_gallon') {
+        art = '<rect x="136" y="42" width="38" height="20" rx="4" fill="#DC2626"/><path d="M132 62 H178 L216 92 C226 102 228 120 228 140 V278 C228 292 218 300 202 300 H108 C94 300 84 292 84 278 V116 C84 96 104 76 132 62 Z" fill="url(#oil-'+id+')" stroke="#B45309" stroke-width="1.5"/><path d="M190 112 C204 112 208 120 208 134 V178 C208 190 202 196 190 196 C182 196 180 188 180 178 V130 C180 118 182 112 190 112 Z" fill="#F6F5F1" stroke="#B45309" stroke-width="1.5"/><rect x="94" y="138" width="96" height="126" rx="10" fill="#FFF" stroke="'+c1+'" stroke-width="2"/>'+sealSvg(logo,142,156,c1)+motifSvg(m,142,198,c1,c2)+tSvg(142,232,'#141816',10)+'<text x="142" y="258" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+c1+'">'+esc(p.unit)+'</text>';
+      } else if (sh === 'soda_bottle') {
+        art = '<rect x="144" y="34" width="32" height="18" rx="4" fill="'+c1+'"/><path d="M142 52 H178 L184 74 C196 96 206 116 206 144 C206 164 198 180 198 196 C198 214 206 232 206 266 C206 288 194 298 160 298 C126 298 114 288 114 266 C114 232 122 214 122 196 C122 180 114 164 114 144 C114 116 124 96 136 74 Z" fill="url(#vg-'+id+')" stroke="'+c1+'" stroke-width="1.5"/><rect x="114" y="138" width="92" height="92" rx="4" fill="'+c1+'"/><path d="M114 178 Q160 158 206 178 V192 Q160 172 114 192 Z" fill="#FFF" opacity="0.92"/>'+sealSvg(logo,160,155,'#141816')+motifSvg(m,160,206,'#FFF',c2)+'<rect x="106" y="250" width="108" height="38" rx="8" fill="#FFF" opacity="0.96"/>'+tSvg(160,264,'#141816',9.5)+'<text x="160" y="284" text-anchor="middle" font-size="9" font-weight="700" fill="'+c1+'">'+esc(p.unit)+'</text>';
+      } else if (sh === 'soap_bar') {
+        art = '<rect x="68" y="84" width="168" height="162" rx="10" fill="url(#cyl-'+id+')" stroke="'+c1+'" stroke-width="1.5"/><rect x="78" y="96" width="148" height="114" rx="8" fill="#FFF" opacity="0.96"/>'+sealSvg(logo,152,118,c1)+motifSvg(m,152,158,c1,c2)+tSvg(152,186,'#141816',10)+'<ellipse cx="182" cy="252" rx="76" ry="34" fill="#FFF" stroke="'+c1+'" stroke-width="2"/><ellipse cx="182" cy="247" rx="72" ry="29" fill="'+c2+'"/><text x="182" y="251" text-anchor="middle" font-size="13" font-weight="800" fill="'+c1+'">'+esc(logo)+'</text><text x="118" y="238" text-anchor="middle" font-size="9" font-weight="700" fill="#FFF">'+esc(p.unit)+'</text>';
+      } else if (sh === 'chocolate_bar') {
+        art = '<rect x="52" y="102" width="216" height="140" rx="12" fill="url(#cyl-'+id+')"/><rect x="202" y="108" width="58" height="128" rx="6" fill="#451A03"/><rect x="208" y="114" width="21" height="34" rx="2" fill="#78350F"/><rect x="233" y="114" width="21" height="34" rx="2" fill="#78350F"/><rect x="208" y="154" width="21" height="34" rx="2" fill="#78350F"/><rect x="233" y="154" width="21" height="34" rx="2" fill="#78350F"/><rect x="208" y="194" width="21" height="34" rx="2" fill="#78350F"/><rect x="233" y="194" width="21" height="34" rx="2" fill="#78350F"/><polygon points="194,102 212,102 198,242 186,242" fill="#E2E8F0"/><rect x="64" y="114" width="122" height="116" rx="8" fill="#FFF" opacity="0.96"/>'+sealSvg(logo,125,136,c1)+motifSvg(m,125,174,c1,c2)+tSvg(125,204,'#141816',9.5)+'<text x="125" y="224" text-anchor="middle" font-size="9" font-weight="700" fill="'+c1+'">'+esc(p.unit)+'</text>';
+      } else if (sh === 'toilet_cleaner') {
+        art = '<path d="M148 40 L182 48 L174 74 L142 66 Z" fill="#FFF" stroke="'+c1+'" stroke-width="1.5"/><path d="M138 68 C110 86 98 122 98 164 V280 C98 294 110 302 160 302 C210 302 222 294 222 280 V142 C222 104 202 84 176 72 Z" fill="url(#cyl-'+id+')"/><rect x="108" y="132" width="104" height="136" rx="10" fill="#FFF" opacity="0.97"/>'+sealSvg(logo,160,152,c1)+motifSvg(m,160,194,c1,c2)+tSvg(160,228,'#141816',10)+'<text x="160" y="258" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+c1+'">'+esc(p.unit)+'</text>';
+      } else if (sh === 'trigger_spray') {
+        art = '<path d="M134 44 H196 L204 54 H176 L168 72 H142 L144 58 L126 68 Z" fill="#FFF" stroke="'+c1+'" stroke-width="1.5"/><path d="M138 72 L106 126 V282 C106 294 118 302 160 302 C202 302 214 294 214 282 V126 L178 72 Z" fill="url(#cyl-'+id+')"/><rect x="114" y="142" width="92" height="122" rx="8" fill="#FFF" opacity="0.96"/>'+sealSvg(logo,160,160,c1)+motifSvg(m,160,200,c1,c2)+tSvg(160,232,'#141816',9.5)+'<text x="160" y="258" text-anchor="middle" font-size="9" font-weight="700" fill="'+c1+'">'+esc(p.unit)+'</text>';
+      } else if (sh === 'cookware') {
+        let dev = '<rect x="64" y="146" width="28" height="14" rx="5" fill="#1E293B"/><rect x="228" y="146" width="28" height="14" rx="5" fill="#1E293B"/><path d="M88 138 H232 V232 C232 252 210 262 160 262 C110 262 88 252 88 232 Z" fill="url(#st-'+id+')" stroke="#334155" stroke-width="1.5"/><path d="M88 138 Q160 104 232 138 Z" fill="#CBD5E1" stroke="#475569" stroke-width="1.5"/>';
+        if (m === 'frypan') dev = '<rect x="206" y="156" width="84" height="18" rx="9" fill="#0F172A"/><ellipse cx="144" cy="172" rx="88" ry="60" fill="#0F172A"/><ellipse cx="144" cy="162" rx="84" ry="52" fill="#334155" stroke="#94A3B8" stroke-width="3"/><ellipse cx="144" cy="162" rx="66" ry="38" fill="#1E293B"/>';
+        if (m === 'kettle') dev = '<path d="M206 122 C240 122 242 204 206 218" stroke="#1E293B" stroke-width="14" stroke-linecap="round" fill="none"/><polygon points="94,116 74,108 94,154" fill="#94A3B8"/><rect x="112" y="74" width="90" height="20" rx="6" fill="#1E293B"/><path d="M100 94 H210 L218 248 H92 Z" fill="url(#st-'+id+')" stroke="#475569" stroke-width="1.5"/>';
+        if (m === 'blender') dev = '<rect x="116" y="62" width="88" height="16" rx="4" fill="#1E293B"/><path d="M114 78 H206 L196 184 H124 Z" fill="url(#st-'+id+')" stroke="#475569" stroke-width="1.5"/><rect x="96" y="184" width="128" height="74" rx="14" fill="'+c1+'"/><circle cx="160" cy="222" r="15" fill="#FFF"/>';
+        if (m === 'mop') dev = '<line x1="205" y1="42" x2="178" y2="210" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/><path d="M84 134 H222 L208 242 H98 Z" fill="url(#cyl-'+id+')" stroke="#334155" stroke-width="1.5"/><ellipse cx="153" cy="134" rx="69" ry="12" fill="#FFF" stroke="'+c1+'" stroke-width="2"/>';
+        art = dev + '<rect x="68" y="246" width="184" height="72" rx="10" fill="#FFF" stroke="'+c1+'" stroke-width="1.5"/>'+sealSvg(logo,160,248,c1)+tSvg(160,278,'#141816',10)+'<text x="160" y="309" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+c1+'">'+esc(p.unit)+'</text>';
+      } else if (sh === 'tech_gadget') {
+        let dev = '<rect x="106" y="82" width="108" height="118" rx="16" fill="'+c1+'" stroke="#475569" stroke-width="2"/><rect x="134" y="58" width="10" height="24" rx="2" fill="#94A3B8"/><rect x="176" y="58" width="10" height="24" rx="2" fill="#94A3B8"/><rect x="136" y="160" width="48" height="14" rx="7" fill="#38BDF8"/>';
+        if (m === 'earbuds') dev = '<rect x="98" y="80" width="124" height="132" rx="36" fill="'+c1+'"/><rect x="108" y="90" width="104" height="58" rx="24" fill="#0F172A"/><circle cx="136" cy="120" r="14" fill="#E2E8F0"/><circle cx="184" cy="120" r="14" fill="#E2E8F0"/>';
+        if (m === 'bulb') dev = '<circle cx="160" cy="118" r="54" fill="#FEF9C3" stroke="#EAB308" stroke-width="2"/><path d="M124 160 H196 L186 190 H134 Z" fill="#E2E8F0"/><rect x="138" y="190" width="44" height="28" rx="4" fill="#94A3B8"/>';
+        if (m === 'powerbank') dev = '<rect x="96" y="64" width="128" height="162" rx="14" fill="'+c1+'" stroke="#475569" stroke-width="2"/><rect x="114" y="84" width="92" height="32" rx="6" fill="#020617"/><text x="160" y="105" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#38BDF8">100%</text>';
+        if (m === 'cable') dev = '<circle cx="160" cy="136" r="54" fill="none" stroke="'+c1+'" stroke-width="14"/><rect x="104" y="174" width="22" height="32" rx="4" fill="#0F172A"/><rect x="194" y="174" width="22" height="32" rx="4" fill="#0F172A"/>';
+        art = dev + '<rect x="68" y="232" width="184" height="84" rx="10" fill="#FFF" stroke="'+c1+'" stroke-width="1.5"/>'+sealSvg(logo,160,236,c1)+tSvg(160,268,'#141816',10)+'<text x="160" y="303" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+c1+'">'+esc(p.unit)+'</text>';
+      } else if (sh === 'stationery') {
+        art = m === 'notebook'
+          ? '<rect x="86" y="64" width="148" height="210" rx="8" fill="'+c1+'"/><rect x="86" y="64" width="22" height="210" rx="4" fill="#0F172A" opacity="0.35"/><rect x="116" y="98" width="102" height="118" rx="6" fill="#FFF" opacity="0.96"/>'+sealSvg(logo,167,118,c1)+tSvg(167,152,'#141816',10)+'<text x="167" y="202" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+c1+'">'+esc(p.unit)+'</text>'
+          : '<rect x="76" y="54" width="168" height="252" rx="12" fill="#FFF" stroke="'+c1+'" stroke-width="2"/><rect x="76" y="54" width="168" height="44" rx="10" fill="'+c1+'"/>'+sealSvg(logo,160,76,'#0F172A')+'<rect x="98" y="112" width="11" height="118" rx="3" fill="#2563EB"/><rect x="122" y="112" width="11" height="118" rx="3" fill="#DC2626"/><rect x="146" y="112" width="11" height="118" rx="3" fill="#16A34A"/><rect x="170" y="112" width="11" height="118" rx="3" fill="#EAB308"/><rect x="194" y="112" width="11" height="118" rx="3" fill="#7C3AED"/><rect x="84" y="248" width="152" height="52" rx="6" fill="#F8FAFC"/>'+tSvg(160,265,'#141816',9.5)+'<text x="160" y="293" text-anchor="middle" font-size="9" font-weight="700" fill="'+c1+'">'+esc(p.unit)+'</text>';
+      } else if (sh === 'rice_sack') {
+        art = '<rect x="94" y="54" width="132" height="20" rx="6" fill="'+c1+'"/><line x1="100" y1="64" x2="220" y2="64" stroke="#FFF" stroke-width="2" stroke-dasharray="5 4"/><path d="M88 74 C78 135 78 220 88 292 C92 302 110 306 160 306 C210 306 228 302 232 292 C242 220 242 135 232 74 Z" fill="url(#cyl-'+id+')"/><rect x="98" y="96" width="124" height="178" rx="10" fill="#FFF" opacity="0.96"/>'+sealSvg(logo,160,118,c1)+motifSvg(m,160,162,c1,c2)+tSvg(160,198,'#141816',10.5)+'<rect x="116" y="226" width="88" height="36" rx="8" fill="#FEF9C3" stroke="'+c1+'" stroke-width="1.5"/><text x="160" y="248" text-anchor="middle" font-size="11" font-weight="800" fill="'+c1+'">'+esc(p.unit)+'</text>';
+      } else if (sh === 'diaper_pack') {
+        art = '<path d="M126 52 H194 C202 52 206 58 206 66 H114 C114 58 118 52 126 52 Z" fill="none" stroke="'+c1+'" stroke-width="5"/><rect x="64" y="66" width="192" height="232" rx="18" fill="url(#cyl-'+id+')"/><rect x="76" y="84" width="168" height="194" rx="12" fill="#FFF" opacity="0.97"/>'+sealSvg(logo,160,110,c1)+motifSvg(m,160,158,c1,c2)+tSvg(160,202,'#141816',11)+'<rect x="104" y="242" width="112" height="24" rx="12" fill="'+c1+'"/><text x="160" y="258" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFF">'+esc(p.unit)+'</text>';
+      } else if (sh === 'pump' || sh === 'bottle') {
+        const cap = sh === 'pump' ? '<path d="M136 38 H194 C200 38 202 42 202 46 L176 48 V70 H144 V48 H136 Z" fill="#1E293B"/>' : '<rect x="140" y="46" width="40" height="26" rx="5" fill="#1E293B"/>';
+        art = cap + '<path d="M138 72 C112 90 104 114 104 142 V282 C104 296 116 304 160 304 C204 304 216 296 216 282 V142 C216 114 208 90 182 72 Z" fill="url(#cyl-'+id+')"/><rect x="110" y="138" width="100" height="136" rx="10" fill="#FFF" opacity="0.97"/>'+sealSvg(logo,160,158,c1)+motifSvg(m,160,198,c1,c2)+tSvg(160,232,'#141816',9.5)+'<text x="160" y="262" text-anchor="middle" font-size="9" font-weight="700" fill="'+c1+'">'+esc(p.unit)+'</text>';
+      } else if (sh === 'jar' || sh === 'tin_can') {
+        art = '<rect x="106" y="70" width="108" height="28" rx="6" fill="#1E293B"/><rect x="94" y="96" width="132" height="204" rx="20" fill="url(#cyl-'+id+')"/><rect x="102" y="122" width="116" height="148" rx="10" fill="#FFF" opacity="0.97"/>'+sealSvg(logo,160,144,c1)+motifSvg(m,160,186,c1,c2)+tSvg(160,222,'#141816',10)+'<text x="160" y="256" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+c1+'">'+esc(p.unit)+'</text>';
+      } else if (sh === 'carton') {
+        art = '<polygon points="104,96 160,52 216,96" fill="'+c1+'"/><rect x="148" y="60" width="24" height="16" rx="4" fill="#FFF"/><rect x="104" y="96" width="112" height="206" rx="6" fill="url(#cyl-'+id+')"/><rect x="110" y="120" width="100" height="150" rx="8" fill="#FFF" opacity="0.97"/>'+sealSvg(logo,160,142,c1)+motifSvg(m,160,184,c1,c2)+tSvg(160,220,'#141816',9.5)+'<text x="160" y="256" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+c1+'">'+esc(p.unit)+'</text>';
+      } else if (sh === 'tube') {
+        art = '<rect x="114" y="60" width="92" height="14" rx="3" fill="'+c1+'"/><path d="M116 74 L134 268 H186 L204 74 Z" fill="url(#cyl-'+id+')"/><rect x="140" y="268" width="40" height="32" rx="4" fill="#FFF" stroke="'+c1+'" stroke-width="2"/><rect x="126" y="106" width="68" height="138" rx="8" fill="#FFF" opacity="0.97"/>'+sealSvg(logo,160,126,c1)+motifSvg(m,160,168,c1,c2)+tSvg(160,204,'#141816',9)+'<text x="160" y="234" text-anchor="middle" font-size="8.5" font-weight="700" fill="'+c1+'">'+esc(p.unit)+'</text>';
+      } else {
+        art = '<rect x="78" y="72" width="164" height="228" rx="14" fill="url(#cyl-'+id+')"/><rect x="90" y="96" width="140" height="178" rx="10" fill="#FFF" opacity="0.97"/>'+sealSvg(logo,160,120,c1)+motifSvg(m,160,168,c1,c2)+tSvg(160,214,'#141816',10)+'<text x="160" y="256" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+c1+'">'+esc(p.unit)+'</text>';
+      }
+
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340"><defs>'
+        + '<radialGradient id="bg-'+id+'" cx="50%" cy="44%" r="65%"><stop offset="0%" stop-color="#FFF"/><stop offset="100%" stop-color="'+c2+'" stop-opacity="0.28"/></radialGradient>'
+        + '<linearGradient id="cyl-'+id+'" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="'+c1+'"/><stop offset="30%" stop-color="'+c1+'" stop-opacity="0.82"/><stop offset="75%" stop-color="'+c1+'"/><stop offset="100%" stop-color="#0F172A" stop-opacity="0.85"/></linearGradient>'
+        + '<linearGradient id="vg-'+id+'" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="'+c2+'"/><stop offset="35%" stop-color="'+c1+'"/><stop offset="100%" stop-color="'+c1+'"/></linearGradient>'
+        + '<linearGradient id="oil-'+id+'" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="45%" stop-color="#FACC15"/><stop offset="100%" stop-color="#D97706"/></linearGradient>'
+        + '<linearGradient id="st-'+id+'" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#94A3B8"/><stop offset="35%" stop-color="#F1F5F9"/><stop offset="75%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#64748B"/></linearGradient>'
+        + '</defs><rect width="320" height="340" fill="#F6F5F1"/><rect width="320" height="340" fill="url(#bg-'+id+')"/><ellipse cx="160" cy="308" rx="86" ry="13" fill="#0F172A" opacity="0.14"/>'
+        + art + '</svg>';
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function renderHeroFallback(img) {
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F5132"/><stop offset="100%" stop-color="#092E1C"/></linearGradient></defs><rect width="800" height="560" fill="url(#hg)"/><rect x="60" y="90" width="680" height="320" rx="18" fill="#FFF" opacity="0.08"/><rect x="95" y="130" width="140" height="220" rx="10" fill="#FACC15" opacity="0.9"/><rect x="265" y="110" width="140" height="240" rx="10" fill="#FFF" opacity="0.92"/><rect x="435" y="140" width="140" height="210" rx="10" fill="#FB923C" opacity="0.9"/><rect x="605" y="120" width="100" height="230" rx="10" fill="#38BDF8" opacity="0.9"/><text x="400" y="455" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="30" font-weight="800" fill="#FFF">MADARIPUR SUPER SHOP</text><text x="400" y="492" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="18" fill="#D1FAE5">416+ Authentic Products · Call / WhatsApp: 01571389569</text></svg>';
+      img.onerror = null;
+      img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // Parse all 416 unique products
+    const rawLines = document.getElementById('catalog-data').textContent.trim().split(/\r?\n/);
+    const PRODUCTS = rawLines.map(line => {
+      const [id, catIdx, name, brand, price, unit, shape, c1, c2, motif, subLogo, tag, rating] = line.split('|');
+      const p = {
+        id,
+        category: CATEGORIES[Number(catIdx)],
+        name,
+        brand,
+        price: Number(price),
+        unit,
+        shape,
+        c1,
+        c2,
+        motif,
+        subLogo,
+        tag,
+        rating: Number(rating),
+        description: 'Authentic ' + brand + ' ' + name + ' (' + unit + ') stocked fresh at Madaripur Super Shop.'
+      };
+      p.image = buildProductDataUrl(p);
+      return p;
+    });
+
+    const state = {
+      search: '',
+      category: 'All',
+      brand: 'All',
+      showcase: 'all',
+      sort: 'featured',
+      page: 1,
+      perPage: 24,
+      zoneId: ZONES[0].id,
+      cart: JSON.parse(localStorage.getItem('mss_standalone_cart') || '[]'),
+      fbUrl: localStorage.getItem('mss_standalone_fb') || 'https://www.facebook.com/MadaripurSuperShop',
+      checkoutItems: null,
+      checkoutSource: 'cart',
+      checkoutStep: 'form',
+      customer: { name: '', mobile: '', address: '', notes: '' }
+    };
+
+    function saveCart() {
+      localStorage.setItem('mss_standalone_cart', JSON.stringify(state.cart));
+      updateHeaderBag();
+    }
+
+    function updateHeaderBag() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      const sub = state.cart.reduce((s, i) => s + i.product.price * i.qty, 0);
+      document.getElementById('header-cart-count').textContent = count;
+      document.getElementById('header-cart-total').textContent = sub > 0 ? ' · ' + fmtBDT(sub) : '';
+    }
+
+    function syncSearch(val) {
+      state.search = val;
+      state.page = 1;
+      document.getElementById('hero-search').value = val;
+      document.getElementById('catalog-search').value = val;
+      renderCatalog();
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      state.brand = 'All';
+      state.page = 1;
+      renderCategories();
+      renderCatalog();
+    }
+
+    function jumpCat(cat) {
+      showHome();
+      selectCategory(cat);
+      goCatalog();
+    }
+
+    function selectBrand(b) {
+      state.brand = b;
+      state.page = 1;
+      renderCatalog();
+    }
+
+    function setShowcase(t) {
+      state.showcase = t;
+      state.page = 1;
+      renderCatalog();
+    }
+
+    function setSort(s) {
+      state.sort = s;
+      state.page = 1;
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      state.search = '';
+      state.category = 'All';
+      state.brand = 'All';
+      state.showcase = 'all';
+      state.sort = 'featured';
+      state.page = 1;
+      document.getElementById('hero-search').value = '';
+      document.getElementById('catalog-search').value = '';
+      document.getElementById('sort-select').value = 'featured';
+      renderCategories();
+      renderCatalog();
+    }
+
+    function goCatalog() {
+      showHome();
+      document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function goCategories() {
+      showHome();
+      document.getElementById('categories-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showHome() {
+      document.getElementById('storefront-view').classList.remove('hidden');
+      document.getElementById('info-view').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCategories() {
+      const counts = {};
+      PRODUCTS.forEach(p => counts[p.category] = (counts[p.category] || 0) + 1);
+      document.getElementById('category-grid').innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat;
+        return '<button onclick="jumpCat(\'' + cat.replace(/'/g, "\\'") + '\')" class="flex items-center justify-between gap-2 rounded-lg border px-3 py-2.5 text-left text-xs sm:text-sm font-semibold transition-colors ' + (active ? 'border-[#0F5132] bg-[#0F5132] text-white' : 'border-black/10 bg-[#FAFAF8] text-[#141816] hover:border-[#0F5132]/40') + '"><span class="truncate">' + esc(cat) + '</span><span class="tabular-nums text-[11px] opacity-80">' + counts[cat] + '</span></button>';
+      }).join('');
+
+      document.getElementById('category-select').innerHTML = '<option value="All">All 16 Categories (' + PRODUCTS.length + ')</option>' +
+        CATEGORIES.map(cat => '<option value="' + esc(cat) + '"' + (state.category === cat ? ' selected' : '') + '>' + esc(cat) + '</option>').join('');
+    }
+
+    function renderCatalog() {
+      // Showcase tabs
+      const tabs = [['all', 'All Products'], ['Featured', 'Featured Products'], ['Best Selling', 'Best Selling'], ['New Arrival', 'New Arrivals']];
+      document.getElementById('showcase-tabs').innerHTML = tabs.map(([k, lbl]) =>
+        '<button onclick="setShowcase(\'' + k + '\')" class="rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ' + (state.showcase === k ? 'bg-white text-[#0F5132] shadow-sm' : 'text-[#4B524E] hover:text-[#141816]') + '">' + lbl + '</button>'
+      ).join('');
+
+      // Brand sub-categories
+      const scope = state.category === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.category === state.category);
+      const bMap = {};
+      scope.forEach(p => bMap[p.brand] = (bMap[p.brand] || 0) + 1);
+      const brands = Object.entries(bMap).sort((a, b) => a[0].localeCompare(b[0]));
+      document.getElementById('brand-heading').textContent = state.category === 'All' ? 'Brands across store (Sub-Categories):' : 'Brands in ' + state.category + ':';
+      document.getElementById('brand-chips').innerHTML =
+        '<button onclick="selectBrand(\'All\')" class="rounded-md px-2.5 py-1 text-xs font-semibold ' + (state.brand === 'All' ? 'bg-[#0F5132] text-white' : 'bg-[#F3F2EE] text-[#464E49]') + '">All Brands</button>' +
+        brands.map(([b, c]) => '<button onclick="selectBrand(\'' + b.replace(/'/g, "\\'") + '\')" class="rounded-md px-2.5 py-1 text-xs font-medium ' + (state.brand === b ? 'bg-[#0F5132] text-white' : 'bg-[#F3F2EE] text-[#464E49] hover:bg-[#E6E3DA]') + '">' + esc(b) + ' (' + c + ')</button>').join('');
+
+      // Filter & sort
+      const q = state.search.trim().toLowerCase();
+      let list = PRODUCTS.filter(p => {
+        if (state.showcase !== 'all' && p.tag !== state.showcase) return false;
+        if (state.category !== 'All' && p.category !== state.category) return false;
+        if (state.brand !== 'All' && p.brand !== state.brand) return false;
+        if (q && !(p.name + ' ' + p.brand + ' ' + p.category + ' ' + p.unit).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (state.sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
+      else if (state.sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+      else if (state.sort === 'name-asc') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+
+      document.getElementById('result-count').textContent = list.length;
+
+      const totalPages = Math.max(1, Math.ceil(list.length / state.perPage));
+      if (state.page > totalPages) state.page = 1;
+      const slice = list.slice((state.page - 1) * state.perPage, state.page * state.perPage);
+
+      const grid = document.getElementById('product-grid');
+      if (slice.length === 0) {
+        grid.innerHTML = '<div class="col-span-full rounded-2xl border border-black/10 bg-white p-10 text-center"><p class="font-display text-lg font-bold">No matching products found</p><button onclick="resetFilters()" class="mt-4 h-10 rounded-lg bg-[#0F5132] px-5 text-xs font-semibold text-white">Show All 416 Products</button></div>';
+      } else {
+        grid.innerHTML = slice.map(p =>
+          '<article class="flex flex-col justify-between overflow-hidden rounded-xl border border-black/10 bg-white transition-all hover:-translate-y-0.5 hover:shadow-md">' +
+            '<button onclick="openProduct(\'' + p.id + '\')" class="block w-full aspect-[4/3] bg-[#F6F5F1] p-2"><img src="' + p.image + '" alt="' + esc(p.name) + '" class="h-full w-full object-contain"/></button>' +
+            '<div class="flex flex-1 flex-col justify-between p-4">' +
+              '<div>' +
+                '<div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#5B635E]"><span>' + esc(p.brand) + '</span><span class="text-[#0F5132]">' + (p.tag !== 'Standard' ? esc(p.tag) : '★ ' + p.rating) + '</span></div>' +
+                '<button onclick="openProduct(\'' + p.id + '\')" class="mt-1.5 text-left"><h3 class="font-display text-[15px] font-semibold leading-snug text-[#141816] hover:text-[#0F5132]">' + esc(p.name) + '</h3></button>' +
+                '<p class="mt-1 text-xs text-[#5B635E]">' + esc(p.unit) + ' · ' + esc(p.category) + '</p>' +
+              '</div>' +
+              '<div class="mt-4 border-t border-black/5 pt-3">' +
+                '<div class="flex items-center justify-between"><span class="tabular-nums font-display text-lg font-bold">' + fmtBDT(p.price) + '</span>' +
+                  '<div class="flex items-center rounded-lg border border-black/10 bg-[#FAFAF8]">' +
+                    '<button onclick="stepCardQty(\'' + p.id + '\',-1)" class="h-8 w-8 font-bold">&minus;</button>' +
+                    '<span id="qty-' + p.id + '" class="tabular-nums w-6 text-center text-xs font-semibold">1</span>' +
+                    '<button onclick="stepCardQty(\'' + p.id + '\',1)" class="h-8 w-8 font-bold">+</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="mt-3 grid grid-cols-2 gap-2">' +
+                  '<button id="addbtn-' + p.id + '" onclick="addToCart(\'' + p.id + '\')" class="h-10 rounded-lg border border-black/15 text-xs font-semibold hover:border-[#0F5132] hover:text-[#0F5132]">Add to Cart</button>' +
+                  '<button onclick="buyNow(\'' + p.id + '\')" class="h-10 rounded-lg bg-[#0F5132] text-xs font-semibold text-white hover:bg-[#0B3E26]">Buy Now</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        ).join('');
+      }
+
+      // Pagination
+      const pBar = document.getElementById('pagination-bar');
+      if (totalPages <= 1) { pBar.innerHTML = ''; return; }
+      let btns = '';
+      for (let i = 1; i <= totalPages; i++) {
+        if (i === 1 || i === totalPages || Math.abs(i - state.page) <= 1) {
+          btns += '<button onclick="goPage(' + i + ')" class="tabular-nums h-9 min-w-[34px] rounded-lg px-2.5 text-xs font-semibold ' + (i === state.page ? 'bg-[#0F5132] text-white' : 'border border-black/10 bg-white') + '">' + i + '</button>';
+        } else if (Math.abs(i - state.page) === 2) {
+          btns += '<span class="px-1 text-xs text-[#78807B]">...</span>';
+        }
+      }
+      pBar.innerHTML = '<p class="tabular-nums text-xs text-[#5B635E]">Page ' + state.page + ' of ' + totalPages + '</p><div class="flex flex-wrap gap-1.5">' +
+        '<button ' + (state.page === 1 ? 'disabled' : '') + ' onclick="goPage(' + (state.page - 1) + ')" class="h-9 rounded-lg border border-black/10 bg-white px-3 text-xs font-semibold disabled:opacity-40">Prev</button>' +
+        btns +
+        '<button ' + (state.page === totalPages ? 'disabled' : '') + ' onclick="goPage(' + (state.page + 1) + ')" class="h-9 rounded-lg border border-black/10 bg-white px-3 text-xs font-semibold disabled:opacity-40">Next</button></div>';
+    }
+
+    function goPage(n) { state.page = n; renderCatalog(); goCatalog(); }
+
+    function stepCardQty(id, d) {
+      const el = document.getElementById('qty-' + id);
+      if (!el) return;
+      el.textContent = Math.max(1, Math.min(99, Number(el.textContent) + d));
+    }
+
+    function addToCart(id, overrideQty) {
+      const p = PRODUCTS.find(x => x.id === id);
+      const qty = overrideQty || Number(document.getElementById('qty-' + id)?.textContent || 1);
+      const ex = state.cart.find(c => c.product.id === id);
+      if (ex) ex.qty = Math.min(99, ex.qty + qty);
+      else state.cart.push({ product: p, qty });
+      saveCart();
+      const btn = document.getElementById('addbtn-' + id);
+      if (btn) { btn.textContent = 'Added ✓'; setTimeout(() => { if (btn) btn.textContent = 'Add to Cart'; }, 1000); }
+    }
+
+    function buyNow(id, overrideQty) {
+      const p = PRODUCTS.find(x => x.id === id);
+      const qty = overrideQty || Number(document.getElementById('qty-' + id)?.textContent || 1);
+      state.checkoutSource = 'buy-now';
+      state.checkoutItems = [{ product: p, qty }];
+      state.checkoutStep = 'form';
+      closeModal('pdp-modal');
+      renderCheckout();
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function openProduct(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      document.getElementById('pdp-body').innerHTML =
+        '<button onclick="closeModal(\'pdp-modal\')" class="absolute right-4 top-4 h-9 w-9 rounded-lg border border-black/10 bg-white text-lg">&times;</button>' +
+        '<div class="grid grid-cols-1 md:grid-cols-12">' +
+          '<div class="md:col-span-5 bg-[#F6F5F1] p-6 flex items-center justify-center"><img src="' + p.image + '" alt="' + esc(p.name) + '" class="max-h-64 object-contain"/></div>' +
+          '<div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">' +
+            '<div><p class="text-xs font-semibold uppercase tracking-wider text-[#0F5132]">' + esc(p.brand) + ' · ' + esc(p.category) + '</p>' +
+            '<h2 class="mt-2 font-display text-2xl font-bold">' + esc(p.name) + '</h2>' +
+            '<p class="mt-1 text-xs text-[#5B635E]">' + esc(p.unit) + ' · ★ ' + p.rating + ' · In Stock</p>' +
+            '<p class="mt-4 tabular-nums font-display text-3xl font-extrabold text-[#0F5132]">' + fmtBDT(p.price) + '</p>' +
+            '<p class="mt-3 text-sm text-[#464E49]">' + esc(p.description) + '</p></div>' +
+            '<div class="mt-6 grid grid-cols-2 gap-3 pt-4 border-t border-black/10">' +
+              '<button onclick="addToCart(\'' + p.id + '\', 1); closeModal(\'pdp-modal\'); toggleCart(true);" class="h-11 rounded-lg border border-black/15 text-sm font-semibold">Add to Cart</button>' +
+              '<button onclick="buyNow(\'' + p.id + '\', 1)" class="h-11 rounded-lg bg-[#0F5132] text-sm font-semibold text-white">Buy Now</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      document.getElementById('pdp-modal').classList.remove('hidden');
+    }
+
+    function deliveryFee(sub) {
+      if (sub <= 0) return 0;
+      const z = ZONES.find(x => x.id === state.zoneId) || ZONES[0];
+      return (z.freeAt && sub >= z.freeAt) ? 0 : z.fee;
+    }
+
+    function toggleCart(open) {
+      const el = document.getElementById('cart-drawer');
+      if (open) { renderCart(); el.classList.remove('hidden'); }
+      else el.classList.add('hidden');
+    }
+
+    function updateCartQty(id, q) {
+      if (q <= 0) state.cart = state.cart.filter(i => i.product.id !== id);
+      else state.cart = state.cart.map(i => i.product.id === id ? { product: i.product, qty: Math.min(99, q) } : i);
+      saveCart(); renderCart();
+    }
+
+    function clearCart() { state.cart = []; saveCart(); renderCart(); }
+
+    function renderCart() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      const sub = state.cart.reduce((s, i) => s + i.product.price * i.qty, 0);
+      const fee = deliveryFee(sub);
+      document.getElementById('drawer-count').textContent = count;
+      const wrap = document.getElementById('cart-items-wrap');
+      const foot = document.getElementById('cart-footer');
+      if (state.cart.length === 0) {
+        wrap.innerHTML = '<div class="py-16 text-center"><p class="font-display text-base font-bold">Your shopping bag is empty</p><p class="mt-1 text-xs text-[#5B635E]">Add items from our 416+ products to get started.</p></div>';
+        foot.innerHTML = '';
+        return;
+      }
+      wrap.innerHTML = state.cart.map(({ product, qty }) =>
+        '<div class="flex gap-3 py-3.5 border-b border-black/5">' +
+          '<img src="' + product.image + '" class="h-16 w-16 rounded-lg bg-[#F6F5F1] object-contain p-1 shrink-0"/>' +
+          '<div class="flex-1 min-w-0">' +
+            '<p class="text-[11px] font-semibold uppercase text-[#5B635E]">' + esc(product.brand) + '</p>' +
+            '<p class="truncate text-sm font-semibold">' + esc(product.name) + '</p>' +
+            '<p class="text-xs text-[#5B635E]">' + fmtBDT(product.price) + ' each</p>' +
+            '<div class="mt-2 flex items-center justify-between">' +
+              '<div class="flex items-center rounded border border-black/10"><button onclick="updateCartQty(\'' + product.id + '\',' + (qty - 1) + ')" class="h-7 w-7">&minus;</button><span class="tabular-nums w-6 text-center text-xs font-semibold">' + qty + '</span><button onclick="updateCartQty(\'' + product.id + '\',' + (qty + 1) + ')" class="h-7 w-7">+</button></div>' +
+              '<span class="tabular-nums text-sm font-bold">' + fmtBDT(product.price * qty) + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+      foot.innerHTML =
+        '<select onchange="state.zoneId=this.value; renderCart();" class="h-9 w-full rounded-lg border border-black/15 bg-white px-2.5 text-xs font-medium">' +
+          ZONES.map(z => '<option value="' + z.id + '"' + (state.zoneId === z.id ? ' selected' : '') + '>' + z.label + ' — ' + fmtBDT(z.fee) + ' (' + z.eta + ')</option>').join('') +
+        '</select>' +
+        '<div class="text-sm space-y-1 pt-2"><div class="flex justify-between"><span>Subtotal</span><span class="tabular-nums font-semibold">' + fmtBDT(sub) + '</span></div>' +
+        '<div class="flex justify-between"><span>Delivery Charge</span><span class="tabular-nums font-semibold">' + (fee === 0 ? 'FREE (৳ 0)' : fmtBDT(fee)) + '</span></div>' +
+        '<div class="flex justify-between border-t border-black/10 pt-2 text-base font-bold"><span>Total Bill</span><span class="tabular-nums text-[#0F5132]">' + fmtBDT(sub + fee) + '</span></div></div>' +
+        '<button onclick="startCartCheckout()" class="h-11 w-full rounded-lg bg-[#0F5132] text-sm font-semibold text-white hover:bg-[#0B3E26]">Proceed to Order &amp; WhatsApp</button>';
+    }
+
+    function startCartCheckout() {
+      toggleCart(false);
+      state.checkoutSource = 'cart';
+      state.checkoutItems = [...state.cart];
+      state.checkoutStep = 'form';
+      renderCheckout();
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function buildWhatsAppMsg() {
+      const items = state.checkoutItems || [];
+      const sub = items.reduce((s, i) => s + i.product.price * i.qty, 0);
+      const fee = deliveryFee(sub);
+      const z = ZONES.find(x => x.id === state.zoneId) || ZONES[0];
+      const totalQty = items.reduce((s, i) => s + i.qty, 0);
+      const lines = [
+        '*New Order - Madaripur Super Shop*',
+        '',
+        'Customer Name: ' + state.customer.name,
+        'Mobile: ' + state.customer.mobile,
+        'Delivery Area: ' + z.label,
+        'Full Address: ' + state.customer.address,
+        state.customer.notes ? 'Notes: ' + state.customer.notes : '',
+        '',
+        '*Products (' + totalQty + ' items):*',
+        ...items.map((i, idx) => (idx + 1) + '. ' + i.product.name + ' (' + i.product.brand + ') — Qty: ' + i.qty + ' × ' + fmtBDT(i.product.price) + ' = ' + fmtBDT(i.product.price * i.qty)),
+        '',
+        'Subtotal: ' + fmtBDT(sub),
+        'Delivery Charge: ' + (fee === 0 ? 'FREE (৳ 0)' : fmtBDT(fee)),
+        '*Total Price: ' + fmtBDT(sub + fee) + '*',
+        'Payment: Cash on Delivery'
+      ].filter(Boolean);
+      return lines.join('\n');
+    }
+
+    function renderCheckout() {
+      const items = state.checkoutItems || [];
+      const sub = items.reduce((s, i) => s + i.product.price * i.qty, 0);
+      const fee = deliveryFee(sub);
+      const total = sub + fee;
+      const body = document.getElementById('checkout-body');
+
+      if (state.checkoutStep === 'form') {
+        body.innerHTML =
+          '<div class="flex items-center justify-between border-b border-black/10 px-6 py-4"><h2 class="font-display text-lg font-bold">Order Details (WhatsApp: 01571389569)</h2><button onclick="closeModal(\'checkout-modal\')" class="h-8 w-8 rounded-lg border border-black/10 text-lg">&times;</button></div>' +
+          '<form onsubmit="submitOrderReview(event)" class="overflow-y-auto p-6 space-y-4">' +
+            '<div class="rounded-xl bg-[#FAFAF8] border border-black/10 p-3.5 text-xs space-y-1">' +
+              items.map(i => '<div class="flex justify-between"><span>' + esc(i.product.name) + ' &times; ' + i.qty + '</span><span class="tabular-nums font-bold">' + fmtBDT(i.product.price * i.qty) + '</span></div>').join('') +
+              '<div class="flex justify-between border-t border-black/10 pt-1.5 font-bold text-sm text-[#0F5132]"><span>Total (incl. delivery ' + fmtBDT(fee) + ')</span><span class="tabular-nums">' + fmtBDT(total) + '</span></div>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+              '<div><label class="block text-xs font-semibold mb-1">Customer Name *</label><input id="co-name" required value="' + esc(state.customer.name) + '" placeholder="Your full name" class="h-10 w-full rounded-lg border border-black/15 px-3 text-sm"/></div>' +
+              '<div><label class="block text-xs font-semibold mb-1">Mobile Number *</label><input id="co-mobile" required value="' + esc(state.customer.mobile) + '" placeholder="017XXXXXXXX" class="h-10 w-full rounded-lg border border-black/15 px-3 text-sm tabular-nums"/></div>' +
+            '</div>' +
+            '<div><label class="block text-xs font-semibold mb-1">Delivery Area *</label><select onchange="state.zoneId=this.value; renderCheckout();" class="h-10 w-full rounded-lg border border-black/15 px-3 text-sm">' +
+              ZONES.map(z => '<option value="' + z.id + '"' + (state.zoneId === z.id ? ' selected' : '') + '>' + z.label + ' — ' + fmtBDT(z.fee) + '</option>').join('') +
+            '</select></div>' +
+            '<div><label class="block text-xs font-semibold mb-1">Full Delivery Address *</label><textarea id="co-addr" required rows="2" placeholder="House, Road/Para, Thana, District" class="w-full rounded-lg border border-black/15 p-3 text-sm">' + esc(state.customer.address) + '</textarea></div>' +
+            '<div id="co-err" class="hidden text-xs font-semibold text-red-700"></div>' +
+            '<button type="submit" class="h-11 w-full rounded-lg bg-[#0F5132] text-sm font-semibold text-white hover:bg-[#0B3E26]">Review &amp; Confirm WhatsApp Message</button>' +
+          '</form>';
+      } else {
+        const msg = buildWhatsAppMsg();
+        const url = 'https://wa.me/8801571389569?text=' + encodeURIComponent(msg);
+        body.innerHTML =
+          '<div class="flex items-center justify-between border-b border-black/10 px-6 py-4"><h2 class="font-display text-lg font-bold">Confirm Order Before Sending to WhatsApp</h2><button onclick="closeModal(\'checkout-modal\')" class="h-8 w-8 rounded-lg border border-black/10 text-lg">&times;</button></div>' +
+          '<div class="overflow-y-auto p-6 space-y-4">' +
+            '<pre class="whitespace-pre-wrap rounded-xl border border-black/10 bg-[#FAFAF8] p-4 text-xs leading-relaxed">' + esc(msg) + '</pre>' +
+            '<label class="flex items-start gap-2.5 text-xs font-medium cursor-pointer"><input id="wa-confirm-chk" type="checkbox" onchange="document.getElementById(\'wa-send-btn\').classList.toggle(\'pointer-events-none\', !this.checked); document.getElementById(\'wa-send-btn\').classList.toggle(\'opacity-40\', !this.checked);" class="mt-0.5"/><span>I confirm these order details are correct and want to send this order to WhatsApp (01571389569).</span></label>' +
+            '<div class="flex justify-between gap-3 pt-2">' +
+              '<button onclick="state.checkoutStep=\'form\'; renderCheckout();" class="h-11 rounded-lg border border-black/15 px-4 text-sm font-semibold">Edit Details</button>' +
+              '<a id="wa-send-btn" href="' + url + '" target="_blank" rel="noopener noreferrer" onclick="finishOrder()" class="pointer-events-none opacity-40 inline-flex h-11 items-center justify-center rounded-lg bg-[#0F5132] px-6 text-sm font-semibold text-white">Confirm &amp; Send on WhatsApp</a>' +
+            '</div>' +
+          '</div>';
+      }
+    }
+
+    function submitOrderReview(e) {
+      e.preventDefault();
+      state.customer.name = document.getElementById('co-name').value.trim();
+      state.customer.mobile = document.getElementById('co-mobile').value.trim();
+      state.customer.address = document.getElementById('co-addr').value.trim();
+      if (!/^(\+?88)?01[3-9]\d{8}$/.test(state.customer.mobile.replace(/[\s-]/g, ''))) {
+        const err = document.getElementById('co-err');
+        err.textContent = 'Please enter a valid Bangladeshi mobile number (e.g. 017XXXXXXXX).';
+        err.classList.remove('hidden');
+        return;
+      }
+      state.checkoutStep = 'confirm';
+      renderCheckout();
+    }
+
+    function finishOrder() {
+      if (state.checkoutSource === 'cart') { state.cart = []; saveCart(); }
+      setTimeout(() => closeModal('checkout-modal'), 400);
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function toggleFbEdit() {
+      const form = document.getElementById('fb-edit-form');
+      const input = document.getElementById('fb-input');
+      input.value = state.fbUrl;
+      form.classList.toggle('hidden');
+    }
+
+    function saveFacebook(e) {
+      e.preventDefault();
+      const next = document.getElementById('fb-input').value.trim();
+      if (next) {
+        state.fbUrl = next.startsWith('http') ? next : 'https://' + next;
+        localStorage.setItem('mss_standalone_fb', state.fbUrl);
+        const a = document.getElementById('fb-link');
+        a.href = state.fbUrl;
+        a.textContent = state.fbUrl.replace(/^https?:\/\//, '');
+      }
+      document.getElementById('fb-edit-form').classList.add('hidden');
+    }
+
+    function openInfo(page) {
+      const pages = {
+        about: '<h1 class="font-display text-3xl font-bold">About Madaripur Super Shop</h1><p class="mt-3 text-sm leading-relaxed text-[#464E49]">Founded by <strong>Md Zubaer Molla</strong> in Madaripur, Bangladesh, Madaripur Super Shop offers 416+ genuine daily groceries, Unilever personal care, baby essentials, kitchenware, stationery &amp; electronics in Bangladeshi Taka (৳ BDT).</p>',
+        contact: '<h1 class="font-display text-3xl font-bold">Contact Us</h1><p class="mt-3 text-sm">Proprietor: <strong>Md Zubaer Molla</strong></p><p class="text-sm tabular-nums">Phone / WhatsApp: <strong>01571389569</strong></p><p class="text-sm">Address: Puran Bazar Main Road, Madaripur Sadar, Madaripur-7900, Bangladesh</p><a href="https://wa.me/8801571389569" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex h-10 items-center rounded-lg bg-[#0F5132] px-5 text-xs font-semibold text-white">Chat on WhatsApp</a>',
+        delivery: '<h1 class="font-display text-3xl font-bold">Delivery Information</h1><ul class="mt-4 space-y-2 text-sm"><li><strong>Madaripur Town (Sadar):</strong> ৳ 40 (Free on orders ৳ 2,000+) · Same-day (2–4 hrs)</li><li><strong>Madaripur District Upazilas:</strong> ৳ 80 · Next-day delivery</li><li><strong>Outside Madaripur (All Bangladesh):</strong> ৳ 130 · 2–3 business days</li></ul>',
+        returns: '<h1 class="font-display text-3xl font-bold">Return &amp; Refund Policy</h1><p class="mt-3 text-sm leading-relaxed text-[#464E49]">Damaged, expired, or incorrect products can be returned immediately upon delivery or reported via WhatsApp on 01571389569 within 24 hours for replacement or refund.</p>',
+        privacy: '<h1 class="font-display text-3xl font-bold">Privacy Policy</h1><p class="mt-3 text-sm leading-relaxed text-[#464E49]">Your Name, Mobile Number, and Delivery Address are sent directly via WhatsApp only after your confirmation to 01571389569. No Google Sheets or third-party spreadsheets are used.</p>',
+        support: '<h1 class="font-display text-3xl font-bold">Customer Support</h1><p class="mt-3 text-sm">Support Hours: Daily 8:00 AM – 10:30 PM · Call or WhatsApp: <strong class="tabular-nums">01571389569</strong></p>'
+      };
+      document.getElementById('storefront-view').classList.add('hidden');
+      document.getElementById('info-view').classList.remove('hidden');
+      document.getElementById('info-content').innerHTML = pages[page] || pages.about;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Boot
+    const fbA = document.getElementById('fb-link');
+    fbA.href = state.fbUrl;
+    fbA.textContent = state.fbUrl.replace(/^https?:\/\//, '');
+    renderCategories();
+    renderCatalog();
+    updateHeaderBag();
+  </script>
+</body>
+</html>
