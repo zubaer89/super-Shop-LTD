@@ -8,17 +8,27 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'DM Sans', 'Noto Sans Bengali', system-ui, sans-serif; background: #FAFAF8; color: #141816; }
-    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Playfair Display', 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, serif; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
+    /* Luxury gold rule under headings */
+    .gold-rule { height: 3px; width: 3.5rem; background: #C9A227; border-radius: 9999px; }
+    /* Product card hover: subtle lift (Tailwind) + image zoom */
+    .product-card img { transition: transform .35s ease; }
+    .product-card:hover img { transform: scale(1.07); }
+    /* Featured products marquee: seamless loop, pause on hover */
+    .marquee-track { display: flex; gap: 1rem; width: max-content; animation: marquee-scroll 45s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Slim Promo Strip -->
-  <div id="promo-bar" class="bg-[#0F5132] text-white text-xs">
+  <div id="promo-bar" class="bg-[#0F172A] text-white text-xs">
     <div class="max-w-[1360px] mx-auto px-4 py-1.5 flex items-center justify-between gap-3">
       <p class="truncate font-medium">Same-day delivery in Madaripur · Nationwide Bangladesh courier · WhatsApp Order: <span class="tabular-nums font-semibold">01571389569</span></p>
       <button onclick="document.getElementById('promo-bar').remove()" class="px-1.5 text-white/80 hover:text-white" aria-label="Dismiss">&times;</button>
@@ -28,15 +38,15 @@
   <!-- 3-Zone Top Header -->
   <header class="sticky top-0 z-40 border-b border-black/10 bg-[#FAFAF8]/95 backdrop-blur-md">
     <div class="max-w-[1360px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-6">
-      <button onclick="showHome()" class="font-display text-base sm:text-xl font-bold tracking-tight text-[#141816] hover:text-[#0F5132] whitespace-nowrap shrink-0">Madaripur Super Shop</button>
+      <button onclick="showHome()" class="font-display text-base sm:text-xl font-bold tracking-tight text-[#141816] hover:text-[#0F172A] whitespace-nowrap shrink-0">Madaripur Super Shop</button>
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#464E49]">
-        <button onclick="showHome()" class="hover:text-[#0F5132] whitespace-nowrap">Home</button>
-        <button onclick="goCatalog()" class="hover:text-[#0F5132] whitespace-nowrap">Catalog</button>
-        <button onclick="goCategories()" class="hover:text-[#0F5132] whitespace-nowrap">Categories</button>
-        <button onclick="openInfo('delivery')" class="hover:text-[#0F5132] whitespace-nowrap">Delivery</button>
-        <button onclick="openInfo('contact')" class="hover:text-[#0F5132] whitespace-nowrap">Contact</button>
+        <button onclick="showHome()" class="hover:text-[#0F172A] whitespace-nowrap">Home</button>
+        <button onclick="goCatalog()" class="hover:text-[#0F172A] whitespace-nowrap">Catalog</button>
+        <button onclick="goCategories()" class="hover:text-[#0F172A] whitespace-nowrap">Categories</button>
+        <button onclick="openInfo('delivery')" class="hover:text-[#0F172A] whitespace-nowrap">Delivery</button>
+        <button onclick="openInfo('contact')" class="hover:text-[#0F172A] whitespace-nowrap">Contact</button>
       </nav>
-      <button onclick="toggleCart(true)" class="inline-flex h-10 items-center gap-2 rounded-lg bg-[#0F5132] px-3 sm:px-4 text-sm font-semibold text-white hover:bg-[#0B3E26] whitespace-nowrap shrink-0">
+      <button onclick="toggleCart(true)" class="inline-flex h-10 items-center gap-2 rounded-lg bg-[#0F172A] px-3 sm:px-4 text-sm font-semibold text-white hover:bg-[#C9A227] hover:text-[#0F172A] whitespace-nowrap shrink-0">
         <span>Bag (<span id="header-cart-count" class="tabular-nums">0</span>)</span>
         <span id="header-cart-total" class="tabular-nums hidden sm:inline"></span>
       </button>
@@ -46,29 +56,31 @@
   <!-- Main Storefront -->
   <main id="storefront-view" class="flex-1">
     <!-- Hero Section -->
-    <section class="border-b border-black/10 bg-[#FAFAF8]">
+    <section class="border-b border-black/10 bg-[#FAFAF8]" style="background: linear-gradient(180deg, rgba(15,23,42,0.07) 0%, #FAFAF8 32%);">
       <div class="max-w-[1360px] mx-auto px-4 sm:px-6 py-8 lg:py-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div class="lg:col-span-7 flex flex-col justify-center">
-            <p class="text-xs font-medium text-[#5B635E] mb-3">Madaripur, Bangladesh · Proprietor: Md Zubaer Molla · 416 Unique Items</p>
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#C9A227] mb-3">Premium quality &middot; Genuine brands</p>
+            <p class="text-xs font-medium text-[#5B635E] mb-3">Madaripur, Bangladesh &middot; Proprietor: Md Zubaer Molla &middot; 416 Unique Items</p>
             <h1 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold leading-tight tracking-tight text-[#141816]">Every daily essential for Madaripur homes, delivered fresh.</h1>
+            <div class="gold-rule mt-4"></div>
             <p class="mt-4 max-w-2xl text-base text-[#4B524E]">Shop authentic groceries, rice, cooking oils, Unilever personal care, baby essentials, kitchenware, stationery &amp; electronics in Bangladeshi Taka (৳ BDT) with direct WhatsApp checkout.</p>
 
             <!-- Large Search Bar -->
             <form onsubmit="event.preventDefault(); goCatalog();" class="relative mt-6 max-w-2xl flex items-center">
-              <input id="hero-search" type="text" oninput="syncSearch(this.value)" placeholder="Search 416+ products by name, brand (Unilever, PRAN, ACI) or category..." class="h-12 w-full rounded-xl border border-black/15 bg-white pl-4 pr-28 text-sm text-[#141816] outline-none focus:border-[#0F5132]" />
-              <button type="submit" class="absolute right-1.5 h-9 rounded-lg bg-[#0F5132] px-4 text-sm font-semibold text-white hover:bg-[#0B3E26]">Search</button>
+              <input id="hero-search" type="text" oninput="syncSearch(this.value)" placeholder="Search 416+ products by name, brand (Unilever, PRAN, ACI) or category..." class="h-12 w-full rounded-xl border border-black/15 bg-white pl-4 pr-28 text-sm text-[#141816] outline-none focus:border-[#0F172A]" />
+              <button type="submit" class="absolute right-1.5 h-9 rounded-lg bg-[#0F172A] px-4 text-sm font-semibold text-white hover:bg-[#C9A227] hover:text-[#0F172A]">Search</button>
             </form>
 
             <div class="mt-6 flex flex-wrap items-center gap-3">
-              <button onclick="goCatalog()" class="h-11 rounded-lg bg-[#0F5132] px-6 text-sm font-semibold text-white hover:bg-[#0B3E26]">Browse All 416 Products</button>
+              <button onclick="goCatalog()" class="h-11 rounded-lg bg-[#0F172A] px-6 text-sm font-semibold text-white hover:bg-[#C9A227] hover:text-[#0F172A]">Browse All 416 Products</button>
               <a href="https://wa.me/8801571389569?text=Hello%20Madaripur%20Super%20Shop%2C%20I%20would%20like%20to%20order." target="_blank" rel="noopener noreferrer" class="inline-flex h-11 items-center rounded-lg border border-black/15 bg-white px-5 text-sm font-semibold text-[#141816] hover:bg-[#F3F2EE]">WhatsApp: 01571389569</a>
             </div>
           </div>
 
           <!-- Storefront Hero Photo -->
           <div class="lg:col-span-5">
-            <div class="relative h-full min-h-[260px] sm:min-h-[340px] overflow-hidden rounded-2xl border border-black/10 bg-[#0F5132]">
+            <div class="relative h-full min-h-[260px] sm:min-h-[340px] overflow-hidden rounded-2xl border border-black/10 bg-[#0F172A]">
               <img id="hero-store-img" src="https://ais-pre-4nm6kmpqg43bvbatcpo466-511233823101.asia-east1.run.app/assets/aistudio/images_566ececd.jpeg" alt="Madaripur Super Shop Aisles" class="h-full w-full object-cover" onerror="renderHeroFallback(this)" />
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-6 sm:px-8 pb-8 pt-12 text-white">
                 <p class="text-xs text-white/80">In-Store Aisles &amp; Weekly Value Offers</p>
@@ -85,6 +97,36 @@
           <div><p class="text-sm font-semibold">WhatsApp Order Support</p><p class="text-[#5B635E] tabular-nums">Direct confirmation on 01571389569</p></div>
           <div><p class="text-sm font-semibold">Cash on Delivery</p><p class="text-[#5B635E]">Transparent BDT pricing with itemized receipt</p></div>
         </div>
+
+        <!-- Featured Products Marquee -->
+        <div class="mt-8 border-t border-black/10 pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display text-lg font-bold text-[#141816]">Featured Products</h2>
+            <span class="text-xs font-semibold text-[#C9A227]">&#9733; Best Selling &middot; Featured</span>
+          </div>
+          <div class="marquee mt-4 overflow-hidden" aria-label="Featured products, scrolling">
+            <div id="featured-marquee" class="marquee-track"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet the Owner -->
+    <section id="owner-section" class="border-b border-black/10 bg-[#0F172A] py-10 text-white">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-10">
+          <div class="relative h-36 w-36 sm:h-44 sm:w-44 shrink-0">
+            <span class="absolute inset-0 flex items-center justify-center rounded-full bg-[#C9A227] font-display text-4xl font-bold text-[#0F172A]" aria-hidden="true">ZM</span>
+            <img src="https://zegoist.kesug.com/wp-content/uploads/2026/10/%E0%A6%AA%E0%A7%87%E0%A6%B6%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B0-%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%8B-%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%9F%E0%A7%87-%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%A1%E0%A6%BF%E0%A6%93-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%95%E0%A7%83%E0%A6%A4%E0%A6%BF-1.png" alt="Md Zubaer Molla, owner of Madaripur Super Shop" class="relative h-36 w-36 sm:h-44 sm:w-44 rounded-full border-4 border-[#C9A227] object-cover object-top" onerror="this.remove()" />
+          </div>
+          <div class="text-center sm:text-left">
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#C9A227]">Meet the Owner</p>
+            <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold">Md Zubaer Molla</h2>
+            <p class="mt-2 text-sm text-white/80">Proprietor, Madaripur Super Shop &mdash; serving Madaripur homes with 416+ genuine groceries, personal care and daily essentials, with same-day town delivery and honest BDT pricing.</p>
+            <p class="mt-3 text-sm text-white/80">Puran Bazar Main Road, Madaripur-7900</p>
+            <a href="https://wa.me/8801571389569?text=Hello%20Madaripur%20Super%20Shop%2C%20I%20would%20like%20to%20order." target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex h-11 items-center rounded-lg bg-[#C9A227] px-5 text-sm font-semibold text-[#0F172A] hover:bg-[#D9B64A]">WhatsApp the Owner: 01571389569</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -94,9 +136,10 @@
         <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
           <div>
             <h2 class="font-display text-2xl font-bold text-[#141816]">Shop by Department (16 Categories)</h2>
-            <p class="text-sm text-[#5B635E]">Click any category to explore brand sub-categories &amp; authentic products.</p>
+            <div class="gold-rule mt-2"></div>
+            <p class="mt-2 text-sm text-[#5B635E]">Click any category to explore brand sub-categories &amp; authentic products.</p>
           </div>
-          <button onclick="selectCategory('All')" class="text-xs font-semibold text-[#0F5132] underline">Show All Categories</button>
+          <button onclick="selectCategory('All')" class="text-xs font-semibold text-[#0F172A] underline">Show All Categories</button>
         </div>
         <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
       </div>
@@ -108,7 +151,8 @@
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-black/10 pb-5">
           <div>
             <h2 class="font-display text-2xl font-bold text-[#141816]">Super Shop Product Catalog</h2>
-            <p class="text-sm text-[#5B635E]">Showing <span id="result-count" class="tabular-nums font-semibold text-[#141816]">416</span> unique products in Bangladeshi Taka (৳ BDT)</p>
+            <div class="gold-rule mt-2"></div>
+            <p class="mt-2 text-sm text-[#5B635E]">Showing <span id="result-count" class="tabular-nums font-semibold text-[#141816]">416</span> unique products in Bangladeshi Taka (&#2547; BDT)</p>
           </div>
           <div id="showcase-tabs" class="flex flex-wrap gap-1 rounded-xl bg-[#ECEAE4] p-1"></div>
         </div>
@@ -116,9 +160,9 @@
         <!-- Filters -->
         <div class="mt-5 rounded-xl border border-black/10 bg-white p-4 space-y-3">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-            <input id="catalog-search" type="text" oninput="syncSearch(this.value)" placeholder="Filter by product name, brand, or weight..." class="md:col-span-5 h-10 rounded-lg border border-black/15 bg-[#FAFAF8] px-3.5 text-sm outline-none focus:border-[#0F5132]" />
-            <select id="category-select" onchange="selectCategory(this.value)" class="md:col-span-4 h-10 rounded-lg border border-black/15 bg-[#FAFAF8] px-3 text-sm font-medium outline-none focus:border-[#0F5132]"></select>
-            <select id="sort-select" onchange="setSort(this.value)" class="md:col-span-3 h-10 rounded-lg border border-black/15 bg-[#FAFAF8] px-3 text-sm font-medium outline-none focus:border-[#0F5132]">
+            <input id="catalog-search" type="text" oninput="syncSearch(this.value)" placeholder="Filter by product name, brand, or weight..." class="md:col-span-5 h-10 rounded-lg border border-black/15 bg-[#FAFAF8] px-3.5 text-sm outline-none focus:border-[#0F172A]" />
+            <select id="category-select" onchange="selectCategory(this.value)" class="md:col-span-4 h-10 rounded-lg border border-black/15 bg-[#FAFAF8] px-3 text-sm font-medium outline-none focus:border-[#0F172A]"></select>
+            <select id="sort-select" onchange="setSort(this.value)" class="md:col-span-3 h-10 rounded-lg border border-black/15 bg-[#FAFAF8] px-3 text-sm font-medium outline-none focus:border-[#0F172A]">
               <option value="featured">Sort: Featured Order</option>
               <option value="price-asc">Price: Low to High (৳)</option>
               <option value="price-desc">Price: High to Low (৳)</option>
@@ -128,7 +172,7 @@
           <div class="border-t border-black/5 pt-3">
             <div class="flex items-center justify-between mb-2">
               <span id="brand-heading" class="text-xs font-semibold text-[#5B635E]">Brands (Sub-Categories):</span>
-              <button onclick="resetFilters()" class="text-xs font-semibold text-[#0F5132] hover:underline">Reset filters</button>
+              <button onclick="resetFilters()" class="text-xs font-semibold text-[#0F172A] hover:underline">Reset filters</button>
             </div>
             <div id="brand-chips" class="flex flex-wrap gap-1.5"></div>
           </div>
@@ -157,7 +201,7 @@
       <div>
         <h3 class="font-display text-lg font-bold">Madaripur Super Shop</h3>
         <p class="mt-2 text-sm text-white/75">Online &amp; neighborhood super shop in Bangladesh offering 416+ authentic essentials in BDT.</p>
-        <p class="mt-3 text-xs text-white/80">Owner: Md Zubaer Molla</p>
+        <p class="mt-3 flex items-center gap-2 text-xs text-white/80"><span class="relative inline-flex h-8 w-8 shrink-0"><span class="absolute inset-0 flex items-center justify-center rounded-full bg-[#C9A227] text-[10px] font-bold text-[#0F172A]" aria-hidden="true">ZM</span><img src="https://zegoist.kesug.com/wp-content/uploads/2026/10/%E0%A6%AA%E0%A7%87%E0%A6%B6%E0%A6%BE%E0%A6%A6%E0%A6%BE%E0%A6%B0-%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%8B-%E0%A6%B8%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%9F%E0%A7%87-%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A7%81%E0%A6%A1%E0%A6%BF%E0%A6%93-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%95%E0%A7%83%E0%A6%A4%E0%A6%BF-1.png" alt="Md Zubaer Molla, owner of Madaripur Super Shop" class="relative h-8 w-8 rounded-full border border-[#C9A227] object-cover object-top" onerror="this.remove()" /></span>Owner: Md Zubaer Molla</p>
         <p class="text-xs text-white/80 tabular-nums">Contact / WhatsApp: 01571389569</p>
         <p class="text-xs text-white/80">Puran Bazar Main Road, Madaripur-7900</p>
       </div>
@@ -186,7 +230,7 @@
       <div>
         <h4 class="text-xs font-semibold uppercase tracking-wider text-white/60">Connect With Us</h4>
         <div class="mt-3 space-y-2.5">
-          <a href="https://wa.me/8801571389569" target="_blank" rel="noopener noreferrer" class="flex h-10 items-center justify-center rounded-lg bg-[#0F5132] text-xs font-semibold hover:bg-[#146C43]">WhatsApp: 01571389569</a>
+          <a href="https://wa.me/8801571389569" target="_blank" rel="noopener noreferrer" class="flex h-10 items-center justify-center rounded-lg bg-[#0F172A] text-xs font-semibold hover:bg-[#C9A227] hover:text-[#0F172A]">WhatsApp: 01571389569</a>
           <div class="rounded-xl border border-white/15 bg-white/5 p-3">
             <p class="text-xs font-semibold mb-1.5">Facebook Page</p>
             <a id="fb-link" href="https://www.facebook.com/MadaripurSuperShop" target="_blank" rel="noopener noreferrer" class="block truncate rounded bg-white/10 px-2.5 py-1.5 text-xs hover:bg-white/15">facebook.com/MadaripurSuperShop</a>
@@ -758,13 +802,13 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
     }
 
     function renderHeroFallback(img) {
-      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F5132"/><stop offset="100%" stop-color="#092E1C"/></linearGradient></defs><rect width="800" height="560" fill="url(#hg)"/><rect x="60" y="90" width="680" height="320" rx="18" fill="#FFF" opacity="0.08"/><rect x="95" y="130" width="140" height="220" rx="10" fill="#FACC15" opacity="0.9"/><rect x="265" y="110" width="140" height="240" rx="10" fill="#FFF" opacity="0.92"/><rect x="435" y="140" width="140" height="210" rx="10" fill="#FB923C" opacity="0.9"/><rect x="605" y="120" width="100" height="230" rx="10" fill="#38BDF8" opacity="0.9"/><text x="400" y="455" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="30" font-weight="800" fill="#FFF">MADARIPUR SUPER SHOP</text><text x="400" y="492" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="18" fill="#D1FAE5">416+ Authentic Products · Call / WhatsApp: 01571389569</text></svg>';
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F172A"/><stop offset="100%" stop-color="#1E293B"/></linearGradient></defs><rect width="800" height="560" fill="url(#hg)"/><rect x="60" y="90" width="680" height="320" rx="18" fill="#FFF" opacity="0.08"/><rect x="95" y="130" width="140" height="220" rx="10" fill="#FACC15" opacity="0.9"/><rect x="265" y="110" width="140" height="240" rx="10" fill="#FFF" opacity="0.92"/><rect x="435" y="140" width="140" height="210" rx="10" fill="#FB923C" opacity="0.9"/><rect x="605" y="120" width="100" height="230" rx="10" fill="#38BDF8" opacity="0.9"/><text x="400" y="455" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="30" font-weight="800" fill="#FFF">MADARIPUR SUPER SHOP</text><text x="400" y="492" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="18" fill="#D1FAE5">416+ Authentic Products · Call / WhatsApp: 01571389569</text></svg>';
       img.onerror = null;
       img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
     // Real brand pack photos (collected from brand/retailer listings, 2026-12-11).
-    // Only the 11 verified products are listed; all others keep the generated illustration.
+    // 21 verified products are listed; all others keep the generated illustration.
     // Note: most URLs are hotlinked retailer images — download and self-host before publishing.
     const PRODUCT_PHOTOS = {
       'mss-001': 'https://mydailyshop.jp/image/cache/catalog/Products/chicken_corn_soup_knorr-759x800.jpg',
@@ -776,8 +820,18 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       'mss-008': 'https://www.mgi.org/assets/images/sku/fresh-refined-sugar-1-kg.jpg',
       'mss-010': 'https://obak.com.bd/wp-content/uploads/2025/03/Teer-Sugar-1-kg.jpg',
       'mss-015': 'https://purnoghor.com/public/uploads/all/AbV53UUq3vkiWf3VMpYeT6lNZs2Wz9RjITD2L4lc.jpg',
+      'mss-019': 'https://shopnobajbd.com/wp-content/uploads/2025/02/nestle-maggi-2-minute-masala-instant-noodles-8-pack.webp',
       'mss-021': 'https://www.babycare.com.bd/image/cache/catalog/nido/nestle-nido-fortigrow-full-cream-milk-powder-700-gm-1200x630.jpg',
-      'mss-029': 'https://ecomm2.ctp.com.bd/public/uploads/all/hWwwEKhIEjMWHfgkAj2X9rXd3Q6Y7v3LCy3J56GJ.jpg'
+      'mss-029': 'https://ecomm2.ctp.com.bd/public/uploads/all/hWwwEKhIEjMWHfgkAj2X9rXd3Q6Y7v3LCy3J56GJ.jpg',
+      'mss-030': 'https://smartgrocerybd.com/wp-content/uploads/2026/08/aci-pure-flour-atta-2-kg-1-430x430.webp',
+      'mss-053': 'https://splagro.com/wp-content/uploads/2022/03/Rupchanda-Soyabean-Oil-5ltr.jpg',
+      'mss-057': 'https://i.chaldn.com/_mpimage/teer-fortified-soyabean-oil-1-ltr?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D136109&q=best&v=1&m=1600',
+      'mss-059': 'https://kotchandpurbazar.com/wp-content/uploads/2021/08/fresh-soyabean-oil-2-ltr.png',
+      'mss-133': 'https://myshopsuki.shop/images/myshopsuki.shop/images/product/sprite-1-25l-1.jpg',
+      'mss-141': 'https://images.othoba.com/images/thumbs/0526114_frooto-1000ml.webp',
+      'mss-212': 'http://alfouadpharmacies.com/cdn/shop/files/dove_original_beauty_bar_1615x1615_3646469a-3ff0-4e60-9556-bb7e778c260c.webp?v=1773150342',
+      'mss-216': 'https://i.chaldn.com/_mpimage/clear-shampoo-complete-active-care-anti-dandruff-330-ml?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D128548&q=best&v=1&m=400&m=400',
+      'mss-287': 'https://www.mystore.in/s/62ea2c599d1398fa16dbae0a/67b394a966000236395433dc/8901030735240_1.png'
     };
 
     // If a real photo fails to load, fall back to the generated pack illustration.
@@ -915,7 +969,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       PRODUCTS.forEach(p => counts[p.category] = (counts[p.category] || 0) + 1);
       document.getElementById('category-grid').innerHTML = CATEGORIES.map(cat => {
         const active = state.category === cat;
-        return '<button onclick="jumpCat(\'' + cat.replace(/'/g, "\\'") + '\')" class="flex items-center justify-between gap-2 rounded-lg border px-3 py-2.5 text-left text-xs sm:text-sm font-semibold transition-colors ' + (active ? 'border-[#0F5132] bg-[#0F5132] text-white' : 'border-black/10 bg-[#FAFAF8] text-[#141816] hover:border-[#0F5132]/40') + '"><span class="truncate">' + esc(cat) + '</span><span class="tabular-nums text-[11px] opacity-80">' + counts[cat] + '</span></button>';
+        return '<button onclick="jumpCat(\'' + cat.replace(/'/g, "\\'") + '\')" class="flex items-center justify-between gap-2 rounded-lg border px-3 py-2.5 text-left text-xs sm:text-sm font-semibold transition-colors ' + (active ? 'border-[#0F172A] bg-[#0F172A] text-white' : 'border-black/10 bg-[#FAFAF8] text-[#141816] hover:border-[#0F172A]/40') + '"><span class="truncate">' + esc(cat) + '</span><span class="tabular-nums text-[11px] opacity-80">' + counts[cat] + '</span></button>';
       }).join('');
 
       document.getElementById('category-select').innerHTML = '<option value="All">All 16 Categories (' + PRODUCTS.length + ')</option>' +
@@ -926,7 +980,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       // Showcase tabs
       const tabs = [['all', 'All Products'], ['Featured', 'Featured Products'], ['Best Selling', 'Best Selling'], ['New Arrival', 'New Arrivals']];
       document.getElementById('showcase-tabs').innerHTML = tabs.map(([k, lbl]) =>
-        '<button onclick="setShowcase(\'' + k + '\')" class="rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ' + (state.showcase === k ? 'bg-white text-[#0F5132] shadow-sm' : 'text-[#4B524E] hover:text-[#141816]') + '">' + lbl + '</button>'
+        '<button onclick="setShowcase(\'' + k + '\')" class="rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ' + (state.showcase === k ? 'bg-white text-[#0F172A] shadow-sm' : 'text-[#4B524E] hover:text-[#141816]') + '">' + lbl + '</button>'
       ).join('');
 
       // Brand sub-categories
@@ -936,8 +990,8 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       const brands = Object.entries(bMap).sort((a, b) => a[0].localeCompare(b[0]));
       document.getElementById('brand-heading').textContent = state.category === 'All' ? 'Brands across store (Sub-Categories):' : 'Brands in ' + state.category + ':';
       document.getElementById('brand-chips').innerHTML =
-        '<button onclick="selectBrand(\'All\')" class="rounded-md px-2.5 py-1 text-xs font-semibold ' + (state.brand === 'All' ? 'bg-[#0F5132] text-white' : 'bg-[#F3F2EE] text-[#464E49]') + '">All Brands</button>' +
-        brands.map(([b, c]) => '<button onclick="selectBrand(\'' + b.replace(/'/g, "\\'") + '\')" class="rounded-md px-2.5 py-1 text-xs font-medium ' + (state.brand === b ? 'bg-[#0F5132] text-white' : 'bg-[#F3F2EE] text-[#464E49] hover:bg-[#E6E3DA]') + '">' + esc(b) + ' (' + c + ')</button>').join('');
+        '<button onclick="selectBrand(\'All\')" class="rounded-md px-2.5 py-1 text-xs font-semibold ' + (state.brand === 'All' ? 'bg-[#0F172A] text-white' : 'bg-[#F3F2EE] text-[#464E49]') + '">All Brands</button>' +
+        brands.map(([b, c]) => '<button onclick="selectBrand(\'' + b.replace(/'/g, "\\'") + '\')" class="rounded-md px-2.5 py-1 text-xs font-medium ' + (state.brand === b ? 'bg-[#0F172A] text-white' : 'bg-[#F3F2EE] text-[#464E49] hover:bg-[#E6E3DA]') + '">' + esc(b) + ' (' + c + ')</button>').join('');
 
       // Filter & sort
       const q = state.search.trim().toLowerCase();
@@ -960,15 +1014,15 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
 
       const grid = document.getElementById('product-grid');
       if (slice.length === 0) {
-        grid.innerHTML = '<div class="col-span-full rounded-2xl border border-black/10 bg-white p-10 text-center"><p class="font-display text-lg font-bold">No matching products found</p><button onclick="resetFilters()" class="mt-4 h-10 rounded-lg bg-[#0F5132] px-5 text-xs font-semibold text-white">Show All 416 Products</button></div>';
+        grid.innerHTML = '<div class="col-span-full rounded-2xl border border-black/10 bg-white p-10 text-center"><p class="font-display text-lg font-bold">No matching products found</p><button onclick="resetFilters()" class="mt-4 h-10 rounded-lg bg-[#0F172A] px-5 text-xs font-semibold text-white">Show All 416 Products</button></div>';
       } else {
         grid.innerHTML = slice.map(p =>
-          '<article class="flex flex-col justify-between overflow-hidden rounded-xl border border-black/10 bg-white transition-all hover:-translate-y-0.5 hover:shadow-md">' +
+          '<article class="product-card flex flex-col justify-between overflow-hidden rounded-xl border border-black/10 bg-white transition-all hover:-translate-y-0.5 hover:shadow-md">' +
             '<button onclick="openProduct(\'' + p.id + '\')" class="block w-full aspect-[4/3] bg-[#F6F5F1] p-2"><img src="' + p.image + '" alt="' + esc(p.name) + '" data-pid="' + p.id + '" onerror="imgFallback(this)" class="h-full w-full object-contain"/></button>' +
             '<div class="flex flex-1 flex-col justify-between p-4">' +
               '<div>' +
-                '<div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#5B635E]"><span>' + esc(p.brand) + '</span><span class="text-[#0F5132]">' + (p.tag !== 'Standard' ? esc(p.tag) : '★ ' + p.rating) + '</span></div>' +
-                '<button onclick="openProduct(\'' + p.id + '\')" class="mt-1.5 text-left"><h3 class="font-display text-[15px] font-semibold leading-snug text-[#141816] hover:text-[#0F5132]">' + esc(p.name) + '</h3></button>' +
+                '<div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#5B635E]"><span>' + esc(p.brand) + '</span><span class="text-[#0F172A]">' + (p.tag !== 'Standard' ? esc(p.tag) : '★ ' + p.rating) + '</span></div>' +
+                '<button onclick="openProduct(\'' + p.id + '\')" class="mt-1.5 text-left"><h3 class="font-display text-[15px] font-semibold leading-snug text-[#141816] hover:text-[#0F172A]">' + esc(p.name) + '</h3></button>' +
                 '<p class="mt-1 text-xs text-[#5B635E]">' + esc(p.unit) + ' · ' + esc(p.category) + '</p>' +
                 '<p class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]"><span class="inline-flex items-center gap-1 rounded-full bg-[#E6F4EA] px-2 py-0.5 font-semibold text-[#0F5132]"><span class="h-1.5 w-1.5 rounded-full bg-[#0F5132]"></span>In Stock</span><span class="text-[#5B635E]">Same-day in Madaripur</span></p>' +
               '</div>' +
@@ -981,8 +1035,8 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
                   '</div>' +
                 '</div>' +
                 '<div class="mt-3 grid grid-cols-2 gap-2">' +
-                  '<button id="addbtn-' + p.id + '" onclick="addToCart(\'' + p.id + '\')" class="h-10 rounded-lg border border-black/15 text-xs font-semibold hover:border-[#0F5132] hover:text-[#0F5132]">Add to Cart</button>' +
-                  '<button onclick="buyNow(\'' + p.id + '\')" class="h-10 rounded-lg bg-[#0F5132] text-xs font-semibold text-white hover:bg-[#0B3E26]">Buy Now</button>' +
+                  '<button id="addbtn-' + p.id + '" onclick="addToCart(\'' + p.id + '\')" class="h-10 rounded-lg border border-black/15 text-xs font-semibold hover:border-[#0F172A] hover:text-[#0F172A]">Add to Cart</button>' +
+                  '<button onclick="buyNow(\'' + p.id + '\')" class="h-10 rounded-lg bg-[#0F172A] text-xs font-semibold text-white hover:bg-[#C9A227] hover:text-[#0F172A]">Buy Now</button>' +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -996,7 +1050,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       let btns = '';
       for (let i = 1; i <= totalPages; i++) {
         if (i === 1 || i === totalPages || Math.abs(i - state.page) <= 1) {
-          btns += '<button onclick="goPage(' + i + ')" class="tabular-nums h-9 min-w-[34px] rounded-lg px-2.5 text-xs font-semibold ' + (i === state.page ? 'bg-[#0F5132] text-white' : 'border border-black/10 bg-white') + '">' + i + '</button>';
+          btns += '<button onclick="goPage(' + i + ')" class="tabular-nums h-9 min-w-[34px] rounded-lg px-2.5 text-xs font-semibold ' + (i === state.page ? 'bg-[#0F172A] text-white' : 'border border-black/10 bg-white') + '">' + i + '</button>';
         } else if (Math.abs(i - state.page) === 2) {
           btns += '<span class="px-1 text-xs text-[#78807B]">...</span>';
         }
@@ -1005,6 +1059,26 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
         '<button ' + (state.page === 1 ? 'disabled' : '') + ' onclick="goPage(' + (state.page - 1) + ')" class="h-9 rounded-lg border border-black/10 bg-white px-3 text-xs font-semibold disabled:opacity-40">Prev</button>' +
         btns +
         '<button ' + (state.page === totalPages ? 'disabled' : '') + ' onclick="goPage(' + (state.page + 1) + ')" class="h-9 rounded-lg border border-black/10 bg-white px-3 text-xs font-semibold disabled:opacity-40">Next</button></div>';
+    }
+
+    // Featured products marquee: Featured/Best Selling items first, real-photo items first.
+    // Content is duplicated once so the CSS loop (-50% translate) is seamless.
+    function renderMarquee() {
+      const el = document.getElementById('featured-marquee');
+      if (!el) return;
+      const featured = PRODUCTS.filter(p => p.tag === 'Featured' || p.tag === 'Best Selling');
+      const withPhoto = featured.filter(p => PRODUCT_PHOTOS[p.id]);
+      const withoutPhoto = featured.filter(p => !PRODUCT_PHOTOS[p.id]);
+      const items = withPhoto.concat(withoutPhoto).slice(0, 24);
+      const card = p =>
+        '<button onclick="openProduct(\'' + p.id + '\')" class="flex w-60 shrink-0 items-center gap-3 rounded-xl border border-black/10 bg-white p-2 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md hover:border-[#C9A227]/60">' +
+          '<img src="' + p.image + '" alt="' + esc(p.name) + '" data-pid="' + p.id + '" onerror="imgFallback(this)" class="h-14 w-14 shrink-0 rounded-lg bg-[#F6F5F1] object-contain" />' +
+          '<span class="min-w-0"><span class="block truncate text-xs font-semibold text-[#141816]">' + esc(p.name) + '</span>' +
+          '<span class="tabular-nums mt-0.5 block text-xs font-bold text-[#0F172A]">' + fmtBDT(p.price) + '</span>' +
+          '<span class="mt-0.5 block text-[10px] font-semibold uppercase tracking-wider text-[#C9A227]">' + esc(p.tag) + '</span></span>' +
+        '</button>';
+      const half = items.map(card).join('');
+      el.innerHTML = half + half;
     }
 
     function goPage(n) { state.page = n; renderCatalog(); goCatalog(); }
@@ -1044,14 +1118,14 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
         '<div class="grid grid-cols-1 md:grid-cols-12">' +
           '<div class="md:col-span-5 bg-[#F6F5F1] p-6 flex items-center justify-center"><img src="' + p.image + '" alt="' + esc(p.name) + '" data-pid="' + p.id + '" onerror="imgFallback(this)" class="max-h-64 object-contain"/></div>' +
           '<div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">' +
-            '<div><p class="text-xs font-semibold uppercase tracking-wider text-[#0F5132]">' + esc(p.brand) + ' · ' + esc(p.category) + '</p>' +
+            '<div><p class="text-xs font-semibold uppercase tracking-wider text-[#0F172A]">' + esc(p.brand) + ' · ' + esc(p.category) + '</p>' +
             '<h2 class="mt-2 font-display text-2xl font-bold">' + esc(p.name) + '</h2>' +
             '<p class="mt-1 text-xs text-[#5B635E]">' + esc(p.unit) + ' · ★ ' + p.rating + ' · In Stock · Same-day in Madaripur</p>' +
-            '<p class="mt-4 tabular-nums font-display text-3xl font-extrabold text-[#0F5132]">' + fmtBDT(p.price) + '</p>' +
+            '<p class="mt-4 tabular-nums font-display text-3xl font-extrabold text-[#0F172A]">' + fmtBDT(p.price) + '</p>' +
             '<p class="mt-3 text-sm text-[#464E49]">' + esc(p.description) + '</p></div>' +
             '<div class="mt-6 grid grid-cols-2 gap-3 pt-4 border-t border-black/10">' +
               '<button onclick="addToCart(\'' + p.id + '\', 1); closeModal(\'pdp-modal\'); toggleCart(true);" class="h-11 rounded-lg border border-black/15 text-sm font-semibold">Add to Cart</button>' +
-              '<button onclick="buyNow(\'' + p.id + '\', 1)" class="h-11 rounded-lg bg-[#0F5132] text-sm font-semibold text-white">Buy Now</button>' +
+              '<button onclick="buyNow(\'' + p.id + '\', 1)" class="h-11 rounded-lg bg-[#0F172A] text-sm font-semibold text-white">Buy Now</button>' +
             '</div>' +
           '</div>' +
         '</div>';
@@ -1110,8 +1184,8 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
         '</select>' +
         '<div class="text-sm space-y-1 pt-2"><div class="flex justify-between"><span>Subtotal</span><span class="tabular-nums font-semibold">' + fmtBDT(sub) + '</span></div>' +
         '<div class="flex justify-between"><span>Delivery Charge</span><span class="tabular-nums font-semibold">' + (fee === 0 ? 'FREE (৳ 0)' : fmtBDT(fee)) + '</span></div>' +
-        '<div class="flex justify-between border-t border-black/10 pt-2 text-base font-bold"><span>Total Bill</span><span class="tabular-nums text-[#0F5132]">' + fmtBDT(sub + fee) + '</span></div></div>' +
-        '<button onclick="startCartCheckout()" class="h-11 w-full rounded-lg bg-[#0F5132] text-sm font-semibold text-white hover:bg-[#0B3E26]">Proceed to Order &amp; WhatsApp</button>';
+        '<div class="flex justify-between border-t border-black/10 pt-2 text-base font-bold"><span>Total Bill</span><span class="tabular-nums text-[#0F172A]">' + fmtBDT(sub + fee) + '</span></div></div>' +
+        '<button onclick="startCartCheckout()" class="h-11 w-full rounded-lg bg-[#0F172A] text-sm font-semibold text-white hover:bg-[#C9A227] hover:text-[#0F172A]">Proceed to Order &amp; WhatsApp</button>';
     }
 
     function startCartCheckout() {
@@ -1162,7 +1236,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
           '<form onsubmit="submitOrderReview(event)" class="overflow-y-auto p-6 space-y-4">' +
             '<div class="rounded-xl bg-[#FAFAF8] border border-black/10 p-3.5 text-xs space-y-1">' +
               items.map(i => '<div class="flex justify-between"><span>' + esc(i.product.name) + ' &times; ' + i.qty + '</span><span class="tabular-nums font-bold">' + fmtBDT(i.product.price * i.qty) + '</span></div>').join('') +
-              '<div class="flex justify-between border-t border-black/10 pt-1.5 font-bold text-sm text-[#0F5132]"><span>Total (incl. delivery ' + fmtBDT(fee) + ')</span><span class="tabular-nums">' + fmtBDT(total) + '</span></div>' +
+              '<div class="flex justify-between border-t border-black/10 pt-1.5 font-bold text-sm text-[#0F172A]"><span>Total (incl. delivery ' + fmtBDT(fee) + ')</span><span class="tabular-nums">' + fmtBDT(total) + '</span></div>' +
             '</div>' +
             '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
               '<div><label class="block text-xs font-semibold mb-1">Customer Name *</label><input id="co-name" required value="' + esc(state.customer.name) + '" placeholder="Your full name" class="h-10 w-full rounded-lg border border-black/15 px-3 text-sm"/></div>' +
@@ -1173,7 +1247,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
             '</select></div>' +
             '<div><label class="block text-xs font-semibold mb-1">Full Delivery Address *</label><textarea id="co-addr" required rows="2" placeholder="House, Road/Para, Thana, District" class="w-full rounded-lg border border-black/15 p-3 text-sm">' + esc(state.customer.address) + '</textarea></div>' +
             '<div id="co-err" class="hidden text-xs font-semibold text-red-700"></div>' +
-            '<button type="submit" class="h-11 w-full rounded-lg bg-[#0F5132] text-sm font-semibold text-white hover:bg-[#0B3E26]">Review &amp; Confirm WhatsApp Message</button>' +
+            '<button type="submit" class="h-11 w-full rounded-lg bg-[#0F172A] text-sm font-semibold text-white hover:bg-[#C9A227] hover:text-[#0F172A]">Review &amp; Confirm WhatsApp Message</button>' +
           '</form>';
       } else {
         const msg = buildWhatsAppMsg();
@@ -1185,7 +1259,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
             '<label class="flex items-start gap-2.5 text-xs font-medium cursor-pointer"><input id="wa-confirm-chk" type="checkbox" onchange="document.getElementById(\'wa-send-btn\').classList.toggle(\'pointer-events-none\', !this.checked); document.getElementById(\'wa-send-btn\').classList.toggle(\'opacity-40\', !this.checked);" class="mt-0.5"/><span>I confirm these order details are correct and want to send this order to WhatsApp (01571389569).</span></label>' +
             '<div class="flex flex-wrap justify-between gap-3 pt-2">' +
               '<button onclick="state.checkoutStep=\'form\'; renderCheckout();" class="h-11 rounded-lg border border-black/15 px-4 text-sm font-semibold">Edit Details</button>' +
-              '<a id="wa-send-btn" href="' + url + '" target="_blank" rel="noopener noreferrer" onclick="finishOrder()" class="pointer-events-none opacity-40 inline-flex h-11 items-center justify-center rounded-lg bg-[#0F5132] px-6 text-sm font-semibold text-white">Confirm &amp; Send on WhatsApp</a>' +
+              '<a id="wa-send-btn" href="' + url + '" target="_blank" rel="noopener noreferrer" onclick="finishOrder()" class="pointer-events-none opacity-40 inline-flex h-11 items-center justify-center rounded-lg bg-[#0F172A] px-6 text-sm font-semibold text-white">Confirm &amp; Send on WhatsApp</a>' +
             '</div>' +
           '</div>';
       }
@@ -1216,7 +1290,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
     function openInfo(page) {
       const pages = {
         about: '<h1 class="font-display text-3xl font-bold">About Madaripur Super Shop</h1><p class="mt-3 text-sm leading-relaxed text-[#464E49]">Founded by <strong>Md Zubaer Molla</strong> in Madaripur, Bangladesh, Madaripur Super Shop offers 416+ genuine daily groceries, Unilever personal care, baby essentials, kitchenware, stationery &amp; electronics in Bangladeshi Taka (৳ BDT).</p>',
-        contact: '<h1 class="font-display text-3xl font-bold">Contact Us</h1><p class="mt-3 text-sm">Proprietor: <strong>Md Zubaer Molla</strong></p><p class="text-sm tabular-nums">Phone / WhatsApp: <strong>01571389569</strong></p><p class="text-sm">Address: Puran Bazar Main Road, Madaripur Sadar, Madaripur-7900, Bangladesh</p><a href="https://wa.me/8801571389569" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex h-10 items-center rounded-lg bg-[#0F5132] px-5 text-xs font-semibold text-white">Chat on WhatsApp</a>',
+        contact: '<h1 class="font-display text-3xl font-bold">Contact Us</h1><p class="mt-3 text-sm">Proprietor: <strong>Md Zubaer Molla</strong></p><p class="text-sm tabular-nums">Phone / WhatsApp: <strong>01571389569</strong></p><p class="text-sm">Address: Puran Bazar Main Road, Madaripur Sadar, Madaripur-7900, Bangladesh</p><a href="https://wa.me/8801571389569" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex h-10 items-center rounded-lg bg-[#0F172A] px-5 text-xs font-semibold text-white">Chat on WhatsApp</a>',
         delivery: '<h1 class="font-display text-3xl font-bold">Delivery Information</h1><ul class="mt-4 space-y-2 text-sm"><li><strong>Madaripur Town (Sadar):</strong> ৳ 40 (Free on orders ৳ 2,000+) · Same-day (2–4 hrs)</li><li><strong>Madaripur District Upazilas:</strong> ৳ 80 · Next-day delivery</li><li><strong>Outside Madaripur (All Bangladesh):</strong> ৳ 130 · 2–3 business days</li></ul>',
         returns: '<h1 class="font-display text-3xl font-bold">Return &amp; Refund Policy</h1><p class="mt-3 text-sm leading-relaxed text-[#464E49]">Damaged, expired, or incorrect products can be returned immediately upon delivery or reported via WhatsApp on 01571389569 within 24 hours for replacement or refund.</p>',
         privacy: '<h1 class="font-display text-3xl font-bold">Privacy Policy</h1><p class="mt-3 text-sm leading-relaxed text-[#464E49]">Your Name, Mobile Number, and Delivery Address are sent directly via WhatsApp only after your confirmation to 01571389569. No Google Sheets or third-party spreadsheets are used.</p>',
@@ -1234,6 +1308,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
     fbA.textContent = state.fbUrl.replace(/^https?:\/\//, '');
     renderCategories();
     renderCatalog();
+    renderMarquee();
     updateHeaderBag();
   </script>
 </body>
