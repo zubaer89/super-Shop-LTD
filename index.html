@@ -27,8 +27,8 @@
 
   <!-- 3-Zone Top Header -->
   <header class="sticky top-0 z-40 border-b border-black/10 bg-[#FAFAF8]/95 backdrop-blur-md">
-    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
-      <button onclick="showHome()" class="font-display text-lg sm:text-xl font-bold tracking-tight text-[#141816] hover:text-[#0F5132] whitespace-nowrap shrink-0">Madaripur Super Shop</button>
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-6">
+      <button onclick="showHome()" class="font-display text-base sm:text-xl font-bold tracking-tight text-[#141816] hover:text-[#0F5132] whitespace-nowrap shrink-0">Madaripur Super Shop</button>
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#464E49]">
         <button onclick="showHome()" class="hover:text-[#0F5132] whitespace-nowrap">Home</button>
         <button onclick="goCatalog()" class="hover:text-[#0F5132] whitespace-nowrap">Catalog</button>
@@ -36,7 +36,7 @@
         <button onclick="openInfo('delivery')" class="hover:text-[#0F5132] whitespace-nowrap">Delivery</button>
         <button onclick="openInfo('contact')" class="hover:text-[#0F5132] whitespace-nowrap">Contact</button>
       </nav>
-      <button onclick="toggleCart(true)" class="inline-flex h-10 items-center gap-2 rounded-lg bg-[#0F5132] px-4 text-sm font-semibold text-white hover:bg-[#0B3E26] whitespace-nowrap shrink-0">
+      <button onclick="toggleCart(true)" class="inline-flex h-10 items-center gap-2 rounded-lg bg-[#0F5132] px-3 sm:px-4 text-sm font-semibold text-white hover:bg-[#0B3E26] whitespace-nowrap shrink-0">
         <span>Bag (<span id="header-cart-count" class="tabular-nums">0</span>)</span>
         <span id="header-cart-total" class="tabular-nums hidden sm:inline"></span>
       </button>
@@ -70,7 +70,7 @@
           <div class="lg:col-span-5">
             <div class="relative h-full min-h-[260px] sm:min-h-[340px] overflow-hidden rounded-2xl border border-black/10 bg-[#0F5132]">
               <img id="hero-store-img" src="https://ais-pre-4nm6kmpqg43bvbatcpo466-511233823101.asia-east1.run.app/assets/aistudio/images_566ececd.jpeg" alt="Madaripur Super Shop Aisles" class="h-full w-full object-cover" onerror="renderHeroFallback(this)" />
-              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5 text-white">
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-6 sm:px-8 pb-8 pt-12 text-white">
                 <p class="text-xs text-white/80">In-Store Aisles &amp; Weekly Value Offers</p>
                 <p class="font-display text-base font-bold">Madaripur Super Shop · Bangladesh</p>
               </div>
@@ -188,15 +188,8 @@
         <div class="mt-3 space-y-2.5">
           <a href="https://wa.me/8801571389569" target="_blank" rel="noopener noreferrer" class="flex h-10 items-center justify-center rounded-lg bg-[#0F5132] text-xs font-semibold hover:bg-[#146C43]">WhatsApp: 01571389569</a>
           <div class="rounded-xl border border-white/15 bg-white/5 p-3">
-            <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
-              <span>Facebook Page</span>
-              <button type="button" onclick="toggleFbEdit()" class="text-[11px] text-white/70 hover:text-white">Edit Link</button>
-            </div>
+            <p class="text-xs font-semibold mb-1.5">Facebook Page</p>
             <a id="fb-link" href="https://www.facebook.com/MadaripurSuperShop" target="_blank" rel="noopener noreferrer" class="block truncate rounded bg-white/10 px-2.5 py-1.5 text-xs hover:bg-white/15">facebook.com/MadaripurSuperShop</a>
-            <form id="fb-edit-form" onsubmit="saveFacebook(event)" class="hidden mt-2 flex gap-1.5">
-              <input id="fb-input" type="text" placeholder="facebook.com/YourPage" class="h-8 flex-1 min-w-0 rounded bg-white/10 border border-white/20 px-2 text-xs text-white placeholder:text-white/50 outline-none" />
-              <button type="submit" class="h-8 rounded bg-[#0F5132] px-2.5 text-xs font-semibold text-white">Save</button>
-            </form>
           </div>
         </div>
       </div>
@@ -770,6 +763,29 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
+    // Real brand pack photos (collected from brand/retailer listings, 2026-12-11).
+    // Only the 11 verified products are listed; all others keep the generated illustration.
+    // Note: most URLs are hotlinked retailer images — download and self-host before publishing.
+    const PRODUCT_PHOTOS = {
+      'mss-001': 'https://mydailyshop.jp/image/cache/catalog/Products/chicken_corn_soup_knorr-759x800.jpg',
+      'mss-002': 'https://bongobaba.com/public/uploads/all/UUtgPU7cgwH0c3Fj6aAha3E85IWkQ7aSyIXekoa1.jpg',
+      'mss-003': 'https://www.desiclik.com/images/P/horlicksclassic.jpg',
+      'mss-004': 'https://cdn.quicklly.com/upload_images/product/8901030820014.jpg',
+      'mss-005': 'https://media.antmascot.com/images/products/H87076.jpg',
+      'mss-006': 'https://obak.com.bd/wp-content/uploads/2024/09/ACI-Pure-Salt-1-kg.jpg',
+      'mss-008': 'https://www.mgi.org/assets/images/sku/fresh-refined-sugar-1-kg.jpg',
+      'mss-010': 'https://obak.com.bd/wp-content/uploads/2025/03/Teer-Sugar-1-kg.jpg',
+      'mss-015': 'https://purnoghor.com/public/uploads/all/AbV53UUq3vkiWf3VMpYeT6lNZs2Wz9RjITD2L4lc.jpg',
+      'mss-021': 'https://www.babycare.com.bd/image/cache/catalog/nido/nestle-nido-fortigrow-full-cream-milk-powder-700-gm-1200x630.jpg',
+      'mss-029': 'https://ecomm2.ctp.com.bd/public/uploads/all/hWwwEKhIEjMWHfgkAj2X9rXd3Q6Y7v3LCy3J56GJ.jpg'
+    };
+
+    // If a real photo fails to load, fall back to the generated pack illustration.
+    function imgFallback(el) {
+      const p = PRODUCTS.find(x => x.id === el.dataset.pid);
+      if (p && el.src !== p.fallbackImage) { el.onerror = null; el.src = p.fallbackImage; }
+    }
+
     // Parse all 416 unique products
     const rawLines = document.getElementById('catalog-data').textContent.trim().split(/\r?\n/);
     const PRODUCTS = rawLines.map(line => {
@@ -790,7 +806,8 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
         rating: Number(rating),
         description: 'Authentic ' + brand + ' ' + name + ' (' + unit + ') stocked fresh at Madaripur Super Shop.'
       };
-      p.image = buildProductDataUrl(p);
+      p.fallbackImage = buildProductDataUrl(p);
+      p.image = PRODUCT_PHOTOS[p.id] || p.fallbackImage;
       return p;
     });
 
@@ -804,7 +821,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       perPage: 24,
       zoneId: ZONES[0].id,
       cart: JSON.parse(localStorage.getItem('mss_standalone_cart') || '[]'),
-      fbUrl: localStorage.getItem('mss_standalone_fb') || 'https://www.facebook.com/MadaripurSuperShop',
+      fbUrl: 'https://www.facebook.com/MadaripurSuperShop',
       checkoutItems: null,
       checkoutSource: 'cart',
       checkoutStep: 'form',
@@ -947,12 +964,13 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       } else {
         grid.innerHTML = slice.map(p =>
           '<article class="flex flex-col justify-between overflow-hidden rounded-xl border border-black/10 bg-white transition-all hover:-translate-y-0.5 hover:shadow-md">' +
-            '<button onclick="openProduct(\'' + p.id + '\')" class="block w-full aspect-[4/3] bg-[#F6F5F1] p-2"><img src="' + p.image + '" alt="' + esc(p.name) + '" class="h-full w-full object-contain"/></button>' +
+            '<button onclick="openProduct(\'' + p.id + '\')" class="block w-full aspect-[4/3] bg-[#F6F5F1] p-2"><img src="' + p.image + '" alt="' + esc(p.name) + '" data-pid="' + p.id + '" onerror="imgFallback(this)" class="h-full w-full object-contain"/></button>' +
             '<div class="flex flex-1 flex-col justify-between p-4">' +
               '<div>' +
                 '<div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#5B635E]"><span>' + esc(p.brand) + '</span><span class="text-[#0F5132]">' + (p.tag !== 'Standard' ? esc(p.tag) : '★ ' + p.rating) + '</span></div>' +
                 '<button onclick="openProduct(\'' + p.id + '\')" class="mt-1.5 text-left"><h3 class="font-display text-[15px] font-semibold leading-snug text-[#141816] hover:text-[#0F5132]">' + esc(p.name) + '</h3></button>' +
                 '<p class="mt-1 text-xs text-[#5B635E]">' + esc(p.unit) + ' · ' + esc(p.category) + '</p>' +
+                '<p class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]"><span class="inline-flex items-center gap-1 rounded-full bg-[#E6F4EA] px-2 py-0.5 font-semibold text-[#0F5132]"><span class="h-1.5 w-1.5 rounded-full bg-[#0F5132]"></span>In Stock</span><span class="text-[#5B635E]">Same-day in Madaripur</span></p>' +
               '</div>' +
               '<div class="mt-4 border-t border-black/5 pt-3">' +
                 '<div class="flex items-center justify-between"><span class="tabular-nums font-display text-lg font-bold">' + fmtBDT(p.price) + '</span>' +
@@ -1024,11 +1042,11 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       document.getElementById('pdp-body').innerHTML =
         '<button onclick="closeModal(\'pdp-modal\')" class="absolute right-4 top-4 h-9 w-9 rounded-lg border border-black/10 bg-white text-lg">&times;</button>' +
         '<div class="grid grid-cols-1 md:grid-cols-12">' +
-          '<div class="md:col-span-5 bg-[#F6F5F1] p-6 flex items-center justify-center"><img src="' + p.image + '" alt="' + esc(p.name) + '" class="max-h-64 object-contain"/></div>' +
+          '<div class="md:col-span-5 bg-[#F6F5F1] p-6 flex items-center justify-center"><img src="' + p.image + '" alt="' + esc(p.name) + '" data-pid="' + p.id + '" onerror="imgFallback(this)" class="max-h-64 object-contain"/></div>' +
           '<div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">' +
             '<div><p class="text-xs font-semibold uppercase tracking-wider text-[#0F5132]">' + esc(p.brand) + ' · ' + esc(p.category) + '</p>' +
             '<h2 class="mt-2 font-display text-2xl font-bold">' + esc(p.name) + '</h2>' +
-            '<p class="mt-1 text-xs text-[#5B635E]">' + esc(p.unit) + ' · ★ ' + p.rating + ' · In Stock</p>' +
+            '<p class="mt-1 text-xs text-[#5B635E]">' + esc(p.unit) + ' · ★ ' + p.rating + ' · In Stock · Same-day in Madaripur</p>' +
             '<p class="mt-4 tabular-nums font-display text-3xl font-extrabold text-[#0F5132]">' + fmtBDT(p.price) + '</p>' +
             '<p class="mt-3 text-sm text-[#464E49]">' + esc(p.description) + '</p></div>' +
             '<div class="mt-6 grid grid-cols-2 gap-3 pt-4 border-t border-black/10">' +
@@ -1074,7 +1092,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       }
       wrap.innerHTML = state.cart.map(({ product, qty }) =>
         '<div class="flex gap-3 py-3.5 border-b border-black/5">' +
-          '<img src="' + product.image + '" class="h-16 w-16 rounded-lg bg-[#F6F5F1] object-contain p-1 shrink-0"/>' +
+          '<img src="' + product.image + '" alt="' + esc(product.name) + '" data-pid="' + product.id + '" onerror="imgFallback(this)" class="h-16 w-16 rounded-lg bg-[#F6F5F1] object-contain p-1 shrink-0"/>' +
           '<div class="flex-1 min-w-0">' +
             '<p class="text-[11px] font-semibold uppercase text-[#5B635E]">' + esc(product.brand) + '</p>' +
             '<p class="truncate text-sm font-semibold">' + esc(product.name) + '</p>' +
@@ -1140,7 +1158,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
 
       if (state.checkoutStep === 'form') {
         body.innerHTML =
-          '<div class="flex items-center justify-between border-b border-black/10 px-6 py-4"><h2 class="font-display text-lg font-bold">Order Details (WhatsApp: 01571389569)</h2><button onclick="closeModal(\'checkout-modal\')" class="h-8 w-8 rounded-lg border border-black/10 text-lg">&times;</button></div>' +
+          '<div class="flex items-center justify-between border-b border-black/10 px-6 py-4"><h2 class="font-display text-base sm:text-lg font-bold">Order Details (WhatsApp: 01571389569)</h2><button onclick="closeModal(\'checkout-modal\')" class="h-8 w-8 shrink-0 rounded-lg border border-black/10 text-lg">&times;</button></div>' +
           '<form onsubmit="submitOrderReview(event)" class="overflow-y-auto p-6 space-y-4">' +
             '<div class="rounded-xl bg-[#FAFAF8] border border-black/10 p-3.5 text-xs space-y-1">' +
               items.map(i => '<div class="flex justify-between"><span>' + esc(i.product.name) + ' &times; ' + i.qty + '</span><span class="tabular-nums font-bold">' + fmtBDT(i.product.price * i.qty) + '</span></div>').join('') +
@@ -1161,11 +1179,11 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
         const msg = buildWhatsAppMsg();
         const url = 'https://wa.me/8801571389569?text=' + encodeURIComponent(msg);
         body.innerHTML =
-          '<div class="flex items-center justify-between border-b border-black/10 px-6 py-4"><h2 class="font-display text-lg font-bold">Confirm Order Before Sending to WhatsApp</h2><button onclick="closeModal(\'checkout-modal\')" class="h-8 w-8 rounded-lg border border-black/10 text-lg">&times;</button></div>' +
+          '<div class="flex items-center justify-between border-b border-black/10 px-6 py-4"><h2 class="font-display text-base sm:text-lg font-bold">Confirm Order Before Sending to WhatsApp</h2><button onclick="closeModal(\'checkout-modal\')" class="h-8 w-8 shrink-0 rounded-lg border border-black/10 text-lg">&times;</button></div>' +
           '<div class="overflow-y-auto p-6 space-y-4">' +
             '<pre class="whitespace-pre-wrap rounded-xl border border-black/10 bg-[#FAFAF8] p-4 text-xs leading-relaxed">' + esc(msg) + '</pre>' +
             '<label class="flex items-start gap-2.5 text-xs font-medium cursor-pointer"><input id="wa-confirm-chk" type="checkbox" onchange="document.getElementById(\'wa-send-btn\').classList.toggle(\'pointer-events-none\', !this.checked); document.getElementById(\'wa-send-btn\').classList.toggle(\'opacity-40\', !this.checked);" class="mt-0.5"/><span>I confirm these order details are correct and want to send this order to WhatsApp (01571389569).</span></label>' +
-            '<div class="flex justify-between gap-3 pt-2">' +
+            '<div class="flex flex-wrap justify-between gap-3 pt-2">' +
               '<button onclick="state.checkoutStep=\'form\'; renderCheckout();" class="h-11 rounded-lg border border-black/15 px-4 text-sm font-semibold">Edit Details</button>' +
               '<a id="wa-send-btn" href="' + url + '" target="_blank" rel="noopener noreferrer" onclick="finishOrder()" class="pointer-events-none opacity-40 inline-flex h-11 items-center justify-center rounded-lg bg-[#0F5132] px-6 text-sm font-semibold text-white">Confirm &amp; Send on WhatsApp</a>' +
             '</div>' +
@@ -1194,26 +1212,6 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
     }
 
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
-    function toggleFbEdit() {
-      const form = document.getElementById('fb-edit-form');
-      const input = document.getElementById('fb-input');
-      input.value = state.fbUrl;
-      form.classList.toggle('hidden');
-    }
-
-    function saveFacebook(e) {
-      e.preventDefault();
-      const next = document.getElementById('fb-input').value.trim();
-      if (next) {
-        state.fbUrl = next.startsWith('http') ? next : 'https://' + next;
-        localStorage.setItem('mss_standalone_fb', state.fbUrl);
-        const a = document.getElementById('fb-link');
-        a.href = state.fbUrl;
-        a.textContent = state.fbUrl.replace(/^https?:\/\//, '');
-      }
-      document.getElementById('fb-edit-form').classList.add('hidden');
-    }
 
     function openInfo(page) {
       const pages = {
