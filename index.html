@@ -824,6 +824,44 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5Kg Bag|pet_bag|#7
     // "salted" not legible). Round 6 (2026-12-11): 12 added; mss-306 excluded ("360" not
     // legible on the RFL spin-mop listing). If a photo cannot be verified exactly, the product keeps its illustration.
     // Note: most URLs are hotlinked retailer images — download and self-host before publishing.
+    // Official brand logos for the brand filter chips (30 of 49 brands).
+    // Hotlinked — prefer Wikimedia Commons/Wikipedia (stable, official); a few are
+    // en.wikipedia non-free files (fair-use) or third-party hosts, noted in
+    // ~/workspace/super-shop/brand-logos.md. Chips fall back to text-only if a
+    // logo fails to load (onerror removes the img). 19 brands have no verified
+    // official logo URL and stay text-only — do not guess a logo for them.
+    const BRAND_LOGOS = {
+      'ACI': 'https://upload.wikimedia.org/wikipedia/en/b/bd/ACI_logo.svg',
+      'Anker': 'https://upload.wikimedia.org/wikipedia/commons/a/a4/Anker_Innovations_Co._Ltd._Logo.png',
+      'Bashundhara': 'https://upload.wikimedia.org/wikipedia/commons/3/3e/Bashundhara_Group.svg',
+      'Cadbury': 'https://upload.wikimedia.org/wikipedia/en/a/a4/Cadbury_%282020%29.svg',
+      'Coca-Cola': 'https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg',
+      'Dabur': 'https://upload.wikimedia.org/wikipedia/en/6/65/Dabur_Logo.svg',
+      'Faber-Castell': 'https://upload.wikimedia.org/wikipedia/commons/1/15/Fabercastell_textlogo.png',
+      'Ferrero': 'https://upload.wikimedia.org/wikipedia/en/b/b9/Ferrero_logo.svg',
+      'Frutika': 'https://images.seeklogo.com/logo-png/52/1/frutika-logo-png_seeklogo-520437.png',
+      'Garnier': 'https://upload.wikimedia.org/wikipedia/en/d/d6/Garnier_Logo.PNG',
+      'Himalaya': 'https://upload.wikimedia.org/wikipedia/commons/c/c0/The_Himalaya_Drug_Company_logo.svg',
+      "Johnson & Johnson": 'https://upload.wikimedia.org/wikipedia/commons/b/be/JNJ_Logo_New.svg',
+      "L'Oreal": 'https://upload.wikimedia.org/wikipedia/commons/9/9d/L%27Or%C3%A9al_logo.svg',
+      'Marico': 'https://upload.wikimedia.org/wikipedia/en/9/90/Marico_Logo.svg',
+      'Mars': 'https://upload.wikimedia.org/wikipedia/commons/9/9c/Mars_Incorporated_2019_logo.svg',
+      'Milk Vita': 'https://upload.wikimedia.org/wikipedia/en/7/7e/Seal_of_Milk_Vita.svg',
+      'Nestle': 'https://upload.wikimedia.org/wikipedia/commons/b/bf/Nestl%C3%A9_textlogo.svg',
+      'Nivea': 'https://upload.wikimedia.org/wikipedia/commons/b/bd/Nivea_logo.svg',
+      'Pampers': 'https://upload.wikimedia.org/wikipedia/en/1/17/Pampers_logo.svg',
+      'Pedigree': 'https://upload.wikimedia.org/wikipedia/commons/9/9b/Pedigree_logo_new.svg',
+      'PepsiCo': 'https://upload.wikimedia.org/wikipedia/commons/8/82/PepsiCo_%282025%2C_wordmark%29.svg',
+      'PRAN': 'https://upload.wikimedia.org/wikipedia/commons/9/92/Pran-rfl-logo.jpg',
+      'Reckitt': 'https://upload.wikimedia.org/wikipedia/commons/1/18/Reckitt_Benckiser_2009.svg',
+      'RFL': 'https://upload.wikimedia.org/wikipedia/commons/9/92/Pran-rfl-logo.jpg',
+      'Sajeeb': 'https://en.wikipedia.org/wiki/Special:FilePath/Sajeeb_Group_logo.png',
+      'Shezan': 'https://upload.wikimedia.org/wikipedia/en/c/ce/Shezan_logo.gif',
+      'Square': 'https://upload.wikimedia.org/wikipedia/en/b/bb/Square_pharma80.png',
+      'Unilever': 'https://upload.wikimedia.org/wikipedia/commons/8/87/Unilever_text_logo.svg',
+      'Walton': 'https://upload.wikimedia.org/wikipedia/en/6/66/Walton_Group_wordmark.svg',
+      'Whiskas': 'https://images.seeklogo.com/logo-png/15/1/whiskas-logo-png_seeklogo-152598.png',
+    };
     const PRODUCT_PHOTOS = {
       'mss-002': 'https://bongobaba.com/public/uploads/all/UUtgPU7cgwH0c3Fj6aAha3E85IWkQ7aSyIXekoa1.jpg',
       'mss-003': 'https://www.desiclik.com/images/P/horlicksclassic.jpg',
@@ -1257,7 +1295,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5Kg Bag|pet_bag|#7
       document.getElementById('brand-heading').textContent = state.category === 'All' ? 'Brands across store (Sub-Categories):' : 'Brands in ' + state.category + ':';
       document.getElementById('brand-chips').innerHTML =
         '<button onclick="selectBrand(\'All\')" class="rounded-md px-2.5 py-1 text-xs font-semibold ' + (state.brand === 'All' ? 'bg-[#0F172A] text-white' : 'bg-[#F3F2EE] text-[#464E49]') + '">All Brands</button>' +
-        brands.map(([b, c]) => '<button onclick="selectBrand(\'' + b.replace(/'/g, "\\'") + '\')" class="rounded-md px-2.5 py-1 text-xs font-medium ' + (state.brand === b ? 'bg-[#0F172A] text-white' : 'bg-[#F3F2EE] text-[#464E49] hover:bg-[#E6E3DA]') + '">' + esc(b) + ' (' + c + ')</button>').join('');
+        brands.map(([b, c]) => '<button onclick="selectBrand(\'' + b.replace(/'/g, "\\'") + '\')" class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium ' + (state.brand === b ? 'bg-[#0F172A] text-white' : 'bg-[#F3F2EE] text-[#464E49] hover:bg-[#E6E3DA]') + '">' + (BRAND_LOGOS[b] ? '<img src="' + BRAND_LOGOS[b] + '" alt="' + esc(b) + ' logo" class="h-5 w-auto max-w-[70px] rounded bg-white px-1 py-px object-contain" onerror="this.remove()" />' : '') + esc(b) + ' (' + c + ')</button>').join('');
 
       // Filter & sort
       const q = state.search.trim().toLowerCase();
