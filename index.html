@@ -1357,7 +1357,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5Kg Bag|pet_bag|#7
       document.getElementById('brand-heading').textContent = state.category === 'All' ? 'Brands across store (Sub-Categories):' : 'Brands in ' + state.category + ':';
       document.getElementById('brand-chips').innerHTML =
         '<button onclick="selectBrand(\'All\')" class="rounded-md px-2.5 py-1 text-xs font-semibold ' + (state.brand === 'All' ? 'bg-[#0F172A] text-white' : 'bg-[#F3F2EE] text-[#464E49]') + '">All Brands</button>' +
-        brands.map(([b, c]) => '<button onclick="selectBrand(\'' + b.replace(/'/g, "\\'") + '\')" class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium ' + (state.brand === b ? 'bg-[#0F172A] text-white' : 'bg-[#F3F2EE] text-[#464E49] hover:bg-[#E6E3DA]') + '">' + (BRAND_LOGOS[b] ? '<img src="' + BRAND_LOGOS[b] + '" alt="' + esc(b) + ' logo" class="h-5 w-auto max-w-[70px] rounded bg-white px-1 py-px object-contain" onerror="this.remove()" />' : '') + esc(b) + ' (' + c + ')</button>').join('');
+        brands.map(([b, c]) => '<button onclick="selectBrand(\'' + b.replace(/'/g, "\\'") + '\')" title="' + esc(b) + ' (' + c + ' products)" aria-label="' + esc(b) + '" class="inline-flex items-center rounded-md px-2 py-1.5 text-xs font-medium ' + (state.brand === b ? 'bg-[#0F172A] text-white ring-2 ring-[#C9A227]' : 'bg-[#F3F2EE] text-[#464E49] hover:bg-[#E6E3DA]') + '">' + (BRAND_LOGOS[b] ? '<img src="' + BRAND_LOGOS[b] + '" alt="' + esc(b) + ' logo" class="h-7 w-auto max-w-[110px] rounded bg-white px-1.5 py-0.5 object-contain" onerror="this.outerHTML=this.parentNode.ariaLabel" />' : esc(b)) + '</button>').join('');
 
       // Filter & sort
       const q = state.search.trim().toLowerCase();
