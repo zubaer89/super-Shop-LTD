@@ -900,24 +900,24 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5Kg Bag|pet_bag|#7
       'Teer': 'brand-teer.png',
 };
     // One iconic product photo per department, taken from PRODUCT_PHOTOS (no new images).
-    // Card images render from PRODUCT_PHOTOS[CATEGORY_IMAGES[cat]] so URLs stay in one place.
+    // Department card photos are self-hosted cat-*.jpg files (photo style, chosen by owner 2026-12-11).
     const CATEGORY_IMAGES = {
-      'Grocery & Daily Needs': 'mss-006',
-      'Rice, Flour & Pulses': 'mss-027',
-      'Oil & Spices': 'mss-058',
-      'Snacks & Biscuits': 'mss-097',
-      'Chocolate & Candy': 'mss-106',
-      'Beverages & Juices': 'mss-131',
-      'Dairy & Frozen Food': 'mss-170',
-      'Cosmetics & Beauty': 'mss-191',
-      'Personal Care': 'mss-209',
-      'Baby Care': 'mss-236',
-      'Household Products': 'mss-262',
-      'Cleaning Products': 'mss-287',
-      'Kitchen Essentials': 'mss-313',
-      'Stationery': 'mss-356',
-      'Electronics & Accessories': 'mss-367',
-      'Pet Care': 'mss-391',
+      'Grocery & Daily Needs': 'cat-grocery.jpg',
+      'Rice, Flour & Pulses': 'cat-rice-flour-pulses.jpg',
+      'Oil & Spices': 'cat-oil-spices.jpg',
+      'Snacks & Biscuits': 'cat-snacks-biscuits.jpg',
+      'Chocolate & Candy': 'cat-chocolate-candy.jpg',
+      'Beverages & Juices': 'cat-beverages-juices.jpg',
+      'Dairy & Frozen Food': 'cat-dairy-frozen.jpg',
+      'Cosmetics & Beauty': 'cat-cosmetics-beauty.jpg',
+      'Personal Care': 'cat-personal-care.jpg',
+      'Baby Care': 'cat-baby-care.jpg',
+      'Household Products': 'cat-household.jpg',
+      'Cleaning Products': 'cat-cleaning.jpg',
+      'Kitchen Essentials': 'cat-kitchen.jpg',
+      'Stationery': 'cat-stationery.jpg',
+      'Electronics & Accessories': 'cat-electronics.jpg',
+      'Pet Care': 'cat-pet-care.jpg',
     };
     const PRODUCT_PHOTOS = {
       'mss-002': 'https://bongobaba.com/public/uploads/all/UUtgPU7cgwH0c3Fj6aAha3E85IWkQ7aSyIXekoa1.jpg',
@@ -1330,8 +1330,8 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5Kg Bag|pet_bag|#7
       PRODUCTS.forEach(p => counts[p.category] = (counts[p.category] || 0) + 1);
       const card = cat => {
         const active = state.category === cat;
-        const imgId = CATEGORY_IMAGES[cat];
-        const img = (imgId && PRODUCT_PHOTOS[imgId]) ? '<img src="' + PRODUCT_PHOTOS[imgId] + '" alt="' + esc(cat) + '" class="h-24 w-full object-cover" onerror="this.style.display=\'none\'" />' : '';
+        const imgSrc = CATEGORY_IMAGES[cat];
+        const img = imgSrc ? '<img src="' + imgSrc + '" alt="' + esc(cat) + '" class="h-24 w-full object-cover" onerror="this.style.display=\'none\'" />' : '';
         return '<button onclick="jumpCat(\'' + cat.replace(/'/g, "\\'") + '\')" class="w-40 sm:w-44 shrink-0 overflow-hidden rounded-xl border text-left transition-colors ' + (active ? 'border-[#0F172A] bg-[#0F172A] text-white' : 'border-black/10 bg-[#FAFAF8] text-[#141816] hover:border-[#0F172A]/40') + '">' + img + '<span class="block px-3 py-2"><span class="block truncate text-xs sm:text-sm font-semibold">' + esc(cat) + '</span><span class="tabular-nums text-[11px] opacity-80">' + counts[cat] + ' products</span></span></button>';
       };
       // Duplicate the 16 cards so the -50% marquee loop is seamless (same pattern as the featured marquee).
