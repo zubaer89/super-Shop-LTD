@@ -147,7 +147,9 @@
           </div>
           <button onclick="selectCategory('All')" class="text-xs font-semibold text-[#0F172A] underline">Show All Categories</button>
         </div>
-        <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        <div class="marquee overflow-hidden" aria-label="Shop by department, scrolling">
+          <div id="category-grid" class="marquee-track"></div>
+        </div>
       </div>
     </section>
 
@@ -862,6 +864,26 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5Kg Bag|pet_bag|#7
       'Walton': 'https://upload.wikimedia.org/wikipedia/en/6/66/Walton_Group_wordmark.svg',
       'Whiskas': 'https://images.seeklogo.com/logo-png/15/1/whiskas-logo-png_seeklogo-152598.png',
     };
+    // One iconic product photo per department, taken from PRODUCT_PHOTOS (no new images).
+    // Card images render from PRODUCT_PHOTOS[CATEGORY_IMAGES[cat]] so URLs stay in one place.
+    const CATEGORY_IMAGES = {
+      'Grocery & Daily Needs': 'mss-006',
+      'Rice, Flour & Pulses': 'mss-027',
+      'Oil & Spices': 'mss-053',
+      'Snacks & Biscuits': 'mss-097',
+      'Chocolate & Candy': 'mss-105',
+      'Beverages & Juices': 'mss-131',
+      'Dairy & Frozen Food': 'mss-170',
+      'Cosmetics & Beauty': 'mss-200',
+      'Personal Care': 'mss-216',
+      'Baby Care': 'mss-235',
+      'Household Products': 'mss-262',
+      'Cleaning Products': 'mss-287',
+      'Kitchen Essentials': 'mss-313',
+      'Stationery': 'mss-356',
+      'Electronics & Accessories': 'mss-367',
+      'Pet Care': 'mss-391',
+    };
     const PRODUCT_PHOTOS = {
       'mss-002': 'https://bongobaba.com/public/uploads/all/UUtgPU7cgwH0c3Fj6aAha3E85IWkQ7aSyIXekoa1.jpg',
       'mss-003': 'https://www.desiclik.com/images/P/horlicksclassic.jpg',
@@ -1271,10 +1293,15 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5Kg Bag|pet_bag|#7
     function renderCategories() {
       const counts = {};
       PRODUCTS.forEach(p => counts[p.category] = (counts[p.category] || 0) + 1);
-      document.getElementById('category-grid').innerHTML = CATEGORIES.map(cat => {
+      const card = cat => {
         const active = state.category === cat;
-        return '<button onclick="jumpCat(\'' + cat.replace(/'/g, "\\'") + '\')" class="flex items-center justify-between gap-2 rounded-lg border px-3 py-2.5 text-left text-xs sm:text-sm font-semibold transition-colors ' + (active ? 'border-[#0F172A] bg-[#0F172A] text-white' : 'border-black/10 bg-[#FAFAF8] text-[#141816] hover:border-[#0F172A]/40') + '"><span class="truncate">' + esc(cat) + '</span><span class="tabular-nums text-[11px] opacity-80">' + counts[cat] + '</span></button>';
-      }).join('');
+        const imgId = CATEGORY_IMAGES[cat];
+        const img = (imgId && PRODUCT_PHOTOS[imgId]) ? '<img src="' + PRODUCT_PHOTOS[imgId] + '" alt="' + esc(cat) + '" class="h-24 w-full object-cover" onerror="this.style.display=\'none\'" />' : '';
+        return '<button onclick="jumpCat(\'' + cat.replace(/'/g, "\\'") + '\')" class="w-40 sm:w-44 shrink-0 overflow-hidden rounded-xl border text-left transition-colors ' + (active ? 'border-[#0F172A] bg-[#0F172A] text-white' : 'border-black/10 bg-[#FAFAF8] text-[#141816] hover:border-[#0F172A]/40') + '">' + img + '<span class="block px-3 py-2"><span class="block truncate text-xs sm:text-sm font-semibold">' + esc(cat) + '</span><span class="tabular-nums text-[11px] opacity-80">' + counts[cat] + ' products</span></span></button>';
+      };
+      // Duplicate the 16 cards so the -50% marquee loop is seamless (same pattern as the featured marquee).
+      const cards = CATEGORIES.map(card).join('');
+      document.getElementById('category-grid').innerHTML = cards + cards;
 
       document.getElementById('category-select').innerHTML = '<option value="All">All 16 Categories (' + PRODUCTS.length + ')</option>' +
         CATEGORIES.map(cat => '<option value="' + esc(cat) + '"' + (state.category === cat ? ' selected' : '') + '>' + esc(cat) + '</option>').join('');
