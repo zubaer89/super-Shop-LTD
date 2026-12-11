@@ -1271,6 +1271,8 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       if (state.sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
       else if (state.sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
       else if (state.sort === 'name-asc') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+      // Real-photo products always show first (stable sort keeps the chosen order within each group).
+      list = [...list].sort((a, b) => (PRODUCT_PHOTOS[b.id] ? 1 : 0) - (PRODUCT_PHOTOS[a.id] ? 1 : 0));
 
       document.getElementById('result-count').textContent = list.length;
 
