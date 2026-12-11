@@ -815,13 +815,14 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
     }
 
     // Real brand pack photos (collected from brand/retailer listings, 2026-12-11).
-    // 261 verified products are listed; all others keep the generated illustration.
-    // Strict rule (Rounds 3-5): every photo matches brand + variant + size exactly.
+    // 273 verified products are listed; all others keep the generated illustration.
+    // Strict rule (Rounds 3-6): every photo matches brand + variant + size exactly.
     // Removed for failing it: mss-001 (Knorr soup size not legible), mss-015 (PRAN ketchup
     // 475g size not legible), mss-082 (pack reads "Premium Toast Biscuit", catalog variant
     // is "Foodie"), mss-183 (Pond's 50g not legible on pack), mss-185 (catalog 50g, product
     // sold as 50ml), mss-161 (Aarong butter "salted" not legible), mss-164 (Milk Vita butter
-    // "salted" not legible). If a photo cannot be verified exactly, the product keeps its illustration.
+    // "salted" not legible). Round 6 (2026-12-11): 12 added; mss-306 excluded ("360" not
+    // legible on the RFL spin-mop listing). If a photo cannot be verified exactly, the product keeps its illustration.
     // Note: most URLs are hotlinked retailer images — download and self-host before publishing.
     const PRODUCT_PHOTOS = {
       'mss-002': 'https://bongobaba.com/public/uploads/all/UUtgPU7cgwH0c3Fj6aAha3E85IWkQ7aSyIXekoa1.jpg',
@@ -835,6 +836,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       'mss-011': 'https://www.supershop.com.bd/images/detailed/39/Teer_Puffed_Rice_500g.jpg',
       'mss-012': 'https://chaldn.com/_mpimage/pran-vermicelli-shemai-200-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D108686&q=best&v=1&m=400&m=400',
       'mss-013': 'https://spicedivine.ca/cdn/shop/files/pixelcut-export-2025-05-26T181634.568_1200x1200.png?v=1748297922',
+      'mss-017': 'https://www.pranfoods.net/storage/products/05ac70f5-3ee8-429b-8527-acf22363e287.png',
       'mss-019': 'https://shopnobajbd.com/wp-content/uploads/2025/02/nestle-maggi-2-minute-masala-instant-noodles-8-pack.webp',
       'mss-021': 'https://www.babycare.com.bd/image/cache/catalog/nido/nestle-nido-fortigrow-full-cream-milk-powder-700-gm-1200x630.jpg',
       'mss-022': 'https://chaldn.com/_mpimage/bashundhara-instant-noodles-masala-496-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D125479&q=best&v=1&m=1600',
@@ -859,6 +861,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       'mss-048': 'https://m2ce.sindabad.com/pub/media/catalog/product/p/c/pcfv0600075kg02.jpg',
       'mss-053': 'https://splagro.com/wp-content/uploads/2022/03/Rupchanda-Soyabean-Oil-5ltr.jpg',
       'mss-054': 'https://chaldn.com/_mpimage/rupchanda-fortified-soyabean-oil-2-ltr?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D182965&q=best&v=1',
+      'mss-055': 'https://www.nobomela.com/img/p/1/3/5/3/1353-large_default.jpg',
       'mss-056': 'https://sohago.com/image/essentials/29/essentials-297529.jpg',
       'mss-057': 'https://i.chaldn.com/_mpimage/teer-fortified-soyabean-oil-1-ltr?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D136109&q=best&v=1&m=1600',
       'mss-058': 'https://d2t8nl1y0ie1km.cloudfront.net/images/thumbs/65fa94da115075f231ec4fa1_Fresh-Soyabean-Oil-5L_1.webp?width=1920&format=webp',
@@ -921,6 +924,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       'mss-150': 'https://shoptixs.com/public/uploads/all/ekNfWjEyyMqcQ2KbisEF4qNKfB1pUoPlQG5hF5ad.png',
       'mss-151': 'https://img.drz.lazcdn.com/static/bd/p/2b77bd576f2f44015b5b58bd87c2b73e.jpg_720x720q80.jpg',
       'mss-152': 'https://chaldn.com/_mpimage/ispahani-blenders-choice-premium-green-tea-loose-leaf-100-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D107161&q=best&v=1',
+      'mss-153': 'https://www.lugistia.net/web/image/product.template/4720/image_512/Kazi%20%26%20Kazi%20Organic%20Orthodox%20Black%20Tea%20100%20gm?unique=2cba2a0',
       'mss-155': 'https://digitalcontent.api.tesco.com/v2/media/ghs/162af850-4ccb-44aa-9d2f-4680e7934400/73e9660d-5e84-4cb2-9d33-90affd15b49a_1258439218.jpeg?h=960&w=960',
       'mss-156': 'https://down-id.img.susercontent.com/file/id-11134207-81zth-mqiomwnmmdjg4a@resize_w1920_nl.webp',
       'mss-157': 'https://moslawala.com/wp-content/uploads/2022/02/Aarong-Dairy-Pasteurized-Full-Cream-Liquid-Milk.jpg',
@@ -943,6 +947,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       'mss-190': 'https://dealderma.com/cdn/shop/files/Untitleddesign_1b057e38-739b-4071-b3e9-0b92e6eba517.jpg?v=1735223260&width=600',
       'mss-191': 'https://static.chemistwarehouse.co.nz/ams/media/pi/114922/2DF_800.jpg',
       'mss-192': 'https://www.alivepharmacy.com.au/cdn/shop/products/10206362140702_900x.jpg?v=1617077047',
+      'mss-194': 'https://souqalbuhair.com/wp-content/uploads/2025/06/8901526006328.webp',
       'mss-195': 'https://www.lorealparis.com.ph/-/media/project/loreal/brand-sites/oap/apac/ph/products/skin-care/face-care/glycolic-bright/night-cream/glyco-night-cream-50ml.png',
       'mss-196': 'http://allurebeauty.pk/cdn/shop/files/BEI87E-1-161318.jpg?v=1752168735&width=1024',
       'mss-197': 'https://www.chemistconnect.com/images/loreal-elvive-extraordinary-oil-100ml-p23045-9758_image.jpg',
@@ -953,6 +958,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       'mss-202': 'https://img.drz.lazcdn.com/static/bd/p/b8d1316573c619f99e9fcf5640e89ac9.jpg_720x720q80.jpg_.webp',
       'mss-203': 'https://cdn.dsmcdn.com/ty1723/prod/QC_PREP/20250812/13/6bdfb36c-981c-3326-9760-7546641c2757/1_org_zoom.jpg',
       'mss-204': 'https://www.letoile.by/common/img/pim/2025/04/TL_f86faf94-6262-4346-876b-f76cf27df315.jpg',
+      'mss-206': 'https://eoms.cutpricebd.com/oms_products/thumbs/61e66e8feea11736_9132.png',
       'mss-207': 'https://cdn.lica.vn/uploads/images/image/hasaki/google-shopping-dau-cham-soc-da-bio-oil-lam-giam-ran-da-mo-seo-60ml_img_358x358_843626_fit_center.jpg',
       'mss-209': 'https://trepti.com/wp-content/uploads/2023/07/Lux-150-gm-01-1.gif',
       'mss-210': 'https://www.cartpk.com/media/catalog/product/cache/ccf016c098f64509830f131aff46d4ef/l/i/lifebuoy__soap__total_1.jpg',
@@ -983,6 +989,7 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       'mss-238': 'https://www.pharmacitypinetown.co.za/images/img_64888736-7908-43c4-445f9ffa894a',
       'mss-239': 'https://www.ishopping.pk/media/catalog/product/cache/a061859b1d020a6b2a59d7edb499a3da/b/a/baby-oil-200ml.webp',
       'mss-240': 'https://ruperhat.com/wp-content/uploads/2021/02/Johnsons-Extra-Sensitive-Baby-Wipes-324x324.jpg',
+      'mss-243': 'http://pic03.babytreeimg.com/foto3/thumbs/2013/1015/70/3/284496aff212c915769d3cb_nb.jpg',
       'mss-244': 'https://i.makeup.jp/m/mv/mvwsqyzvplrj.jpg',
       'mss-245': 'https://sohago.com/image/daily-baby-needs/74/daily-baby-needs-189974.jpg',
       'mss-246': 'https://bd-srv1.adibastore.com/public/uploads/all/iF0tIqexgU1XiRU8doLgslkChUAwwLCjfBfvXOZ7.webp',
@@ -990,10 +997,12 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       'mss-250': 'https://m.media-amazon.com/images/I/81konneBVPL.jpg',
       'mss-251': 'https://m.media-amazon.com/images/I/81+lRiVlLhL.jpg',
       'mss-252': 'https://mophethonline.com/wp-content/uploads/2024/09/Nestle-Lactogen-1-Starter-Baby-Milk-Food-Formula-for-Infants-0-6-Months-400g.JPG-filenameUTF-8Nestle20Lactogen2012C20Starter20Baby20Milk20Food20Formula20for20Infants200-620Months2C20400g-1-2048x1356.jpg',
+      'mss-253': 'https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/nan/300241/1/0vR_N5zwYW-a-PUKV_ypO-RPA1VWOgJL-nan-baby-milk-2-400-gm-new-5hjpg.jpg',
       'mss-254': 'https://static.cosmenet.in.th/upload/iblock/73b/himalaya-gentle-baby-bath.jpg',
       'mss-255': 'https://souqalbuhair.com/wp-content/uploads/2023/09/8901138819712.webp',
       'mss-256': 'https://www.silkrute.com/images/detailed/4321/71HkHQ8v-nL.jpg',
       'mss-257': 'https://homemacbd.com/web/image/product.product/2165/image_1920/350x350',
+      'mss-258': 'https://i.chaldn.com/_mpimage/meril-baby-lotion-200-ml?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D185464&q=best&v=1&m=400',
       'mss-261': 'https://ayubhilltop.com/wp-content/uploads/2026/02/enh_norm_f05ebb4d-dce2-4159-81b0-99b1930deadb.png-768x768.png',
       'mss-262': 'https://www.bashundharapapermills.com/assets/upload/medium_1641288876.png',
       'mss-263': 'https://www.bashundharatissue.com/wp-content/uploads/2025/01/Bashundhara-kitchen-towel-twin-PAck-_-MRP-118-1-303x303.png',
@@ -1045,11 +1054,13 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       'mss-347': 'https://diamu.com.bd/wp-content/uploads/2022/02/Matador-Genius-Pencil-2B-Assorted-Color-Pack-of-12-3.jpg',
       'mss-351': 'https://ruperhat.com/wp-content/uploads/2022/01/Bashundhara-A4-Paper-80-GS.jpg',
       'mss-352': 'https://shopper.com.bd/uploads/products/images/product-907-m-e1261cc4-2099-4b21-9caa-7d3c5e68b17b.png',
+      'mss-353': 'https://cdn.othoba.com/images/thumbs/1568231_register-khata-register-book-best-binding-roll-register-160-page_400.jpeg',
       'mss-354': 'https://img.drz.lazcdn.com/static/bd/p/1e339e7d0afff463cabae436fceea534.jpg_720x720q80.jpg_.webp',
       'mss-356': 'https://production.wavegrocery.net/_next/image/?url=https%3A%2F%2Fwave-grocery.s3.eu-central-1.amazonaws.com%2Fthanopoulos%2Fproducts%2F7891360595564_1_1%404x.jpg&w=1920&q=50',
       'mss-357': 'https://5.imimg.com/data5/SZ/LC/RU/SELLER-62637811/faber-castell-oil-pastel-set-500x500.jpg',
       'mss-358': 'https://shop.faber-castell.com.my/cdn/shop/files/311802_Tri_Grip_2B_Pencil_1.png?v=1757331017&width=763',
       'mss-359': 'https://dojiw2m9tvv09.cloudfront.net/12806/product/M_u401602-a29882599.jpg?57&t=1774713787',
+      'mss-360': 'https://cdn.dooca.store/156476/products/qysrwngli3uc84hdjtjo93xaljpmzwi0kg0z.jpg?v=1765849298',
       'mss-365': 'https://tech4u.pk/wp-content/uploads/2023/11/1-Anker-20w-Charger-tech4u.pk_.jpg',
       'mss-366': 'https://www.tejar.pk/media/catalog/product/cache/3/image/500x/9df78eab33525d08d6e5fb8d27136e95/a/n/anker_powerline_iii_6ft_usb-c_to_usb-c_cable-black-tejar.jpg',
       'mss-367': 'https://najemstarcall.com/wp-content/uploads/2023/05/Anker-Soundcore-R50i-Earbuds-tws-earphone-true-wireless-earphone-768x768.jpg',
@@ -1061,6 +1072,8 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5L Bag|pet_bag|#7C
       'mss-373': 'https://chinthanagsm.lk/wp-content/uploads/2022/06/4-1.jpg',
       'mss-375': 'https://n11scdn.akamaized.net/a1/org/elektronik/cevirici-ve-donusturucu/baseus-4in1-usb-cogaltici-4-portlu-usb-to-usb-30-hub-adaptor-coklayici-25cm-5gbps-iletim__0655225123781333.jpg',
       'mss-378': 'https://tokyoplusbd.com/wp-content/uploads/2026/07/29.-Walton-Extension-Socket-4-Point-3-Meter-3-Pin-Black-White-2000-watt-Multiplug-WES3P4H3M-02-e.png',
+      'mss-381': 'https://www.techlandbd.com/cache/images/uploads/products/P00025066161/walton-mouse-wms022wn-cover.webp',
+      'mss-382': 'https://static-01.daraz.com.bd/p/4b1248cf366e6f94d544482087246775.jpg',
       'mss-383': 'https://waltonbd.com/image/catalog%2Ffan%2Frechargeable-fan%2Fportable-fan-angel.jpg',
       'mss-389': 'https://www.cavaraty.com/web/image/product.image/34374/image_1024/Anker%20322%20USB-C%20to%20Lightning%20Braided%20Cable%201M%20%28Black%29?unique=0e1e045',
       'mss-390': 'https://www.youlikeitstore.com/wp-content/uploads/2026/05/adaptor-otg-usb-a-4-1716287154-1000x1000.jpg',
