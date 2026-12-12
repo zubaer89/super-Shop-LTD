@@ -50,6 +50,13 @@
     .wa-float { box-shadow: 0 12px 28px -6px rgba(37,211,102,.65); transition: transform .2s ease; }
     .wa-float:hover { transform: translateY(-3px) scale(1.04); }
     @media (prefers-reduced-motion: reduce) { .hero-zoom, .fade-up, .fade-up-2, .fade-up-3 { animation: none; } }
+    /* Dynamic 3D banner */
+    .banner-3d { perspective: 1200px; overflow: hidden; position: relative; }
+    .banner-3d img { transform: scale(1.06); transition: transform .35s ease-out; will-change: transform; animation: banner-drift 16s ease-in-out infinite alternate; }
+    @keyframes banner-drift { from { transform: scale(1.06) translateX(-0.7%); } to { transform: scale(1.12) translateX(0.7%); } }
+    .banner-shine { pointer-events: none; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.16) 50%, transparent 58%); background-size: 250% 100%; animation: banner-shine 5.5s ease-in-out infinite; }
+    @keyframes banner-shine { 0% { background-position: 130% 0; } 55%, 100% { background-position: -30% 0; } }
+    @media (prefers-reduced-motion: reduce) { .banner-3d img, .banner-shine { animation: none; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -84,8 +91,9 @@
   <main id="storefront-view" class="flex-1">
     <!-- Homepage Banner -->
     <div class="bg-[#0F172A]">
-      <button onclick="goCatalog()" class="block w-full" aria-label="Shop now — browse all products">
-        <img src="banner.jpg" alt="Madaripur Super Shop — Your Trusted Supermarket in Madaripur. Fresh Products, Best Price, Great Service. Shop Now, order on WhatsApp." class="block h-auto w-full object-cover" />
+      <button onclick="goCatalog()" class="banner-3d block w-full" aria-label="Shop now — browse all products">
+        <img id="home-banner" src="banner.jpg" alt="Madaripur Super Shop — Shop Smart, Live Better. 416+ authentic products, same-day delivery in Madaripur. Shop Now, order on WhatsApp." class="block h-auto w-full object-cover" />
+        <span class="banner-shine" aria-hidden="true"></span>
       </button>
     </div>
     <!-- Hero Section -->
@@ -1706,6 +1714,21 @@ mss-416|15|Me-O Lavender Scented Clumping Cat Litter|Me-O|560|5Kg Bag|pet_bag|#7
     renderMarquee();
     updateHeaderBag();
   
+    // Dynamic 3D banner: tilt follows the mouse on desktop
+    (function () {
+      const wrap = document.querySelector('.banner-3d');
+      const img = document.getElementById('home-banner');
+      if (!wrap || !img || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      wrap.addEventListener('mousemove', e => {
+        const r = wrap.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        img.style.animation = 'none';
+        img.style.transform = 'scale(1.1) rotateY(' + (px * 5) + 'deg) rotateX(' + (-py * 5) + 'deg) translate(' + (px * -14) + 'px,' + (py * -10) + 'px)';
+      });
+      wrap.addEventListener('mouseleave', () => { img.style.transform = ''; img.style.animation = ''; });
+    })();
+
     // Gorgeous pass: animated stat counters
     (function () {
       const els = document.querySelectorAll('.count-up');
